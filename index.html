@@ -451,6 +451,8 @@
 
           <div id="game-arena" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 min-h-[340px]"></div>
         </div>
+      </section>
+
       <!-- TAB 4: VIDEO TÌNH HUỐNG -->
       <section id="panel-video" class="hidden space-y-4">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 space-y-4">
@@ -2191,7 +2193,7 @@ const DEFAULT_DATA = {
 };
 
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v12")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v13")) || DEFAULT_DATA;
 let currentGrade = 10;
 let currentLessonId = "bai-9";
 let uiLang = "vi";
@@ -2212,7 +2214,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v12", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v13", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -2398,7 +2400,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v12", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v13", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -2468,7 +2470,7 @@ function renderLessonPlanBody(lesson) {
           ${planDisplayMode === "en" ? "Date of preparation: .../.../2026 &nbsp;&middot;&nbsp; Date of teaching: .../.../2026" : "Ngày soạn: .../.../2026 &nbsp;&middot;&nbsp; Ngày dạy: .../.../2026"}
         </p>
         ${showVi ? `<h2 ${editAttr} onblur="updateLessonField('titleVi', this.innerHTML)" class="text-xl font-extrabold text-slate-900">${lesson.titleVi}</h2>` : ""}
-        ${showEn ? `<p ${editAttr} onblur="updateLessonField('titleEn', this.innerHTML)" class="${showVi ? '\\text-sm font-bold \\text-blue-800 italic' : '\\text-xl font-extrabold \\text-slate-900'}">${lesson.titleEn}</p>` : ""}
+        ${showEn ? `<p ${editAttr} onblur="updateLessonField('titleEn', this.innerHTML)" class="${showVi ? 'text-sm font-bold text-blue-800 italic' : 'text-xl font-extrabold text-slate-900'}">${lesson.titleEn}</p>` : ""}
       </div>
       <span class="text-xs bg-blue-50 border border-blue-200 text-blue-900 font-extrabold px-3 py-1.5 rounded-lg">
         ${planDisplayMode === "en" ? `(${lesson.periods} periods)` : `(${lesson.periods} tiết)`}
@@ -2518,7 +2520,7 @@ function renderLessonPlanBody(lesson) {
             ${cmVi.map((o, i) => `<li ${editAttr}>${o}</li>`).join("")}
           </ul>
           <p class="text-xs font-semibold text-amber-900 pt-1">c) Năng lực số (${lesson.selectedCompetencies.join(", ")}):</p>
-          <p ${editAttr} onblur="updateLessonField('digitalIntegration', this.innerHTML)" class="\\text-xs \\text-slate-700">${lesson.digitalIntegration}</p>
+          <p ${editAttr} onblur="updateLessonField('digitalIntegration', this.innerHTML)" class="text-xs text-slate-700">${lesson.digitalIntegration}</p>
         </div>` : ""}
         ${showEn ? `
         <div class="bg-blue-50/40 p-3.5 rounded-xl border border-blue-100 space-y-1.5">
@@ -2588,20 +2590,20 @@ function renderLessonPlanBody(lesson) {
       <div class="border border-slate-200 rounded-xl overflow-hidden shadow-xs">
         <div class="navy-header text-white px-4 py-2.5 font-bold text-sm flex flex-wrap justify-between items-center gap-2">
           ${showVi ? `<span ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].headerVi=this.innerHTML">${act.headerVi}</span>` : ""}
-          ${showEn ? `<span ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].headerEn=this.innerHTML" class="${showVi ? '\\text-xs \\text-amber-300 font-semibold' : '\\text-sm \\text-amber-300 font-bold'}">${act.headerEn}</span>` : ""}
+          ${showEn ? `<span ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].headerEn=this.innerHTML" class="${showVi ? 'text-xs text-amber-300 font-semibold' : 'text-sm text-amber-300 font-bold'}">${act.headerEn}</span>` : ""}
         </div>
 
         <div class="p-4 space-y-3 text-sm">
           <div class="font-bold text-amber-800 text-base">
             ${showVi ? `<span ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].subTitleVi=this.innerHTML">${act.subTitleVi}</span>` : ""}
-            ${showEn ? `<span ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].subTitleEn=this.innerHTML" class="${showVi ? '\\text-xs font-normal \\text-slate-500 ml-1' : '\\text-amber-800 font-bold'}">${showVi ? `(${act.subTitleEn})` : act.subTitleEn}</span>` : ""}
+            ${showEn ? `<span ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].subTitleEn=this.innerHTML" class="${showVi ? 'text-xs font-normal text-slate-500 ml-1' : 'text-amber-800 font-bold'}">${showVi ? `(${act.subTitleEn})` : act.subTitleEn}</span>` : ""}
           </div>
 
           <!-- a) Objective -->
           <div class="space-y-1">
             <strong>${planDisplayMode === "en" ? "a) Objective:" : "a) Mục tiêu:"}</strong>
             ${showVi ? `<span ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].goalVi=this.innerHTML">${act.goalVi}</span>` : ""}
-            ${showEn ? `<p ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].goalEn=this.innerHTML" class="${showVi ? '\\text-xs \\text-blue-800 italic' : 'inline \\text-slate-800'}">${act.goalEn || act.goalVi}</p>` : ""}
+            ${showEn ? `<p ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].goalEn=this.innerHTML" class="${showVi ? 'text-xs text-blue-800 italic' : 'inline text-slate-800'}">${act.goalEn || act.goalVi}</p>` : ""}
           </div>
 
           <!-- b) Content -->
@@ -2624,7 +2626,7 @@ function renderLessonPlanBody(lesson) {
           <div class="bg-amber-50/60 border-l-4 border-amber-400 p-2.5 text-slate-800 space-y-1">
             <strong class="not-italic text-amber-900">${planDisplayMode === "en" ? "Critical Thinking Question:" : "Câu hỏi phát triển tư duy:"}</strong>
             ${showVi ? `<span ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].thinkQuestionVi=this.innerHTML" class="italic">${act.thinkQuestionVi}</span>` : ""}
-            ${showEn ? `<p ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].thinkQuestionEn=this.innerHTML" class="${showVi ? '\\text-xs \\text-amber-950 italic' : 'italic inline'}">${act.thinkQuestionEn || act.thinkQuestionVi}</p>` : ""}
+            ${showEn ? `<p ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].thinkQuestionEn=this.innerHTML" class="${showVi ? 'text-xs text-amber-950 italic' : 'italic inline'}">${act.thinkQuestionEn || act.thinkQuestionVi}</p>` : ""}
           </div>
 
           <!-- Inline Vocabulary Bar -->
@@ -2650,7 +2652,7 @@ function renderLessonPlanBody(lesson) {
           <div class="space-y-1">
             <strong>${planDisplayMode === "en" ? "c) Expected Product / Output:" : "c) Sản phẩm:"}</strong>
             ${showVi ? `<div ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].productVi=this.innerHTML" class="text-slate-800">${act.productVi}</div>` : ""}
-            ${showEn ? `<div ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].productEn=this.innerHTML" class="${showVi ? '\\text-xs \\text-blue-800 italic mt-1' : '\\text-slate-800'}">${act.productEn || act.productVi}</div>` : ""}
+            ${showEn ? `<div ${editAttr} onblur="appState.lessons.find(l=>l.id==='${lesson.id}').activities[${aIdx}].productEn=this.innerHTML" class="${showVi ? 'text-xs text-blue-800 italic mt-1' : 'text-slate-800'}">${act.productEn || act.productVi}</div>` : ""}
           </div>
 
           <!-- d) Implementation Table -->
@@ -2701,7 +2703,7 @@ function renderLessonPlanBody(lesson) {
           ${planDisplayMode === "en" ? "* HOMEWORK & PREPARATION" : "* HƯỚNG DẪN VỀ NHÀ / HOMEWORK"}
         </div>
         ${showVi ? `<div ${editAttr} onblur="updateLessonField('homeworkVi', this.innerHTML)" class="text-slate-800">${lesson.homeworkVi || ""}</div>` : ""}
-        ${showEn ? `<div ${editAttr} onblur="updateLessonField('homeworkEn', this.innerHTML)" class="${showVi ? '\\text-xs \\text-blue-800 italic' : '\\text-slate-800'}">${lesson.homeworkEn || ""}</div>` : ""}
+        ${showEn ? `<div ${editAttr} onblur="updateLessonField('homeworkEn', this.innerHTML)" class="${showVi ? 'text-xs text-blue-800 italic' : 'text-slate-800'}">${lesson.homeworkEn || ""}</div>` : ""}
       </div>
     </div>
   `;
@@ -2731,7 +2733,7 @@ function renderWorksheet(lesson) {
           <div>
             <span class="inline-block bg-blue-900 text-white text-xs font-bold px-2 py-0.5 rounded mr-1.5">Câu ${idx + 1}</span>
             <span class="font-bold text-sm text-slate-900">${normalizeGameTex(q.vi)}</span>
-            ${q.en ? `<p class="\\text-xs \\text-blue-800 italic mt-1">${normalizeGameTex(q.en)}</p>` : ""}
+            ${q.en ? `<p class="text-xs text-blue-800 italic mt-1">${normalizeGameTex(q.en)}</p>` : ""}
           </div>
           ${q.en ? `<button onclick="speakText(\`${q.en.replace(/"/g, "'").replace(/\$/g, "")}\`)" class="text-xs bg-white border border-slate-300 px-2 py-1 rounded text-blue-700 font-bold shrink-0">&#128266; EN</button>` : ""}
         </div>
@@ -2741,7 +2743,7 @@ function renderWorksheet(lesson) {
               <input type="radio" name="quiz-q-${idx}" value="${oIdx}" class="accent-blue-700 mt-1" />
               <div>
                 <div><strong class="text-blue-900">${String.fromCharCode(65 + oIdx)}.</strong> <span>${normalizeGameTex(opt.vi)}</span></div>
-                ${opt.en ? `<div class="\\text-xs \\text-blue-700 italic">${normalizeGameTex(opt.en)}</div>` : ""}
+                ${opt.en ? `<div class="text-xs text-blue-700 italic">${normalizeGameTex(opt.en)}</div>` : ""}
               </div>
             </label>
           `).join("")}
@@ -2767,7 +2769,7 @@ function gradeQuiz() {
       fb.innerHTML = `<div>&#10004; <strong>Chính xác / Correct!</strong> ${expVi}</div>${expEn ? `<div class="italic text-emerald-800">${expEn}</div>` : ""}`;
     } else {
       fb.className = "text-xs p-2.5 rounded-lg font-medium bg-rose-50 border border-rose-300 text-rose-900 space-y-0.5";
-      fb.innerHTML = `<div>&#10008; <strong>Chưa đúng / Incorrect.</strong> Đáp án đúng là <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${expVi}</div>${expEn ? `<div class="italic \\text-rose-800">${expEn}</div>` : ""}`;
+      fb.innerHTML = `<div>&#10008; <strong>Chưa đúng / Incorrect.</strong> Đáp án đúng là <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${expVi}</div>${expEn ? `<div class="italic text-rose-800">${expEn}</div>` : ""}`;
     }
   });
   renderMath();
@@ -3151,7 +3153,7 @@ function renderSlideStage() {
   if (jumpPills && slidesData.length > 0) {
     jumpPills.innerHTML = slidesData.map((_, i) => {
       const active = i === currentSlideIdx;
-      return `<button type="button" onclick="jumpToSlide(${i})" title="Tới Slide ${i + 1}" class="w-6 h-6 rounded-full text-[11px] font-extrabold transition ${active ? 'bg-amber-400 \\text-slate-950 border border-amber-500 scale-110 shadow' : 'bg-white/85 hover:bg-sky-100 \\text-blue-900 border border-sky-200'}">${i + 1}</button>`;
+      return `<button type="button" onclick="jumpToSlide(${i})" title="Tới Slide ${i + 1}" class="w-6 h-6 rounded-full text-[11px] font-extrabold transition ${active ? 'bg-amber-400 text-slate-950 border border-amber-500 scale-110 shadow' : 'bg-white/85 hover:bg-sky-100 text-blue-900 border border-sky-200'}">${i + 1}</button>`;
     }).join("");
   }
 
@@ -3242,10 +3244,14 @@ function normalizeGameTex(raw) {
   let s = String(raw || "");
   // Fix stray backslash inside "angle" (e.g. ang\le -> angle)
   s = s.replace(/ang\\le/gi, "angle");
+  // Fix any double-escaped LaTeX commands at runtime (\\cmd -> \cmd)
+  s = s.replace(/\\\\(overrightarrow|widehat|sqrt|frac|text|mathbf|mathbb|cos|sin|tan|perp|neq|ne|le|ge|cdot|times|triangle|Delta|alpha|beta|pi|circ|Leftrightarrow|Rightarrow|infty|approx|left|right|in|to)\b/g, "\\$1");
+  // Fix LaTeX command placed right before $...$ (e.g., \triangle $ABC$ -> $\triangle ABC$)
+  s = s.replace(/\\(triangle|overrightarrow|widehat)\s+\$([^$]+)\$/g, "$\\$1 $2$");
   // Fix any corrupted or stray backslashes/tokens such as 0^circ or c irc -> \circ
   s = s.replace(/(\d+)\s*\^\s*\\?c\s*irc\b/g, "$1^\\circ");
   s = s.replace(/\\?c\s*irc\b/g, "\\circ");
-  // Ensure double backslash in source (single backslash at runtime) before known LaTeX commands
+  // Ensure single backslash at runtime before known LaTeX commands
   s = s.replace(/(^|[^\\a-zA-Z])(overrightarrow|widehat|sqrt|frac|text|mathbf|mathbb|cos|sin|tan|perp|neq|ne|le|ge|cdot|times|triangle|Delta|alpha|beta|pi|Leftrightarrow|Rightarrow|infty|approx)\b/g, "$1\\$2");
   return s;
 }
@@ -5548,7 +5554,7 @@ const DEFAULT_EXAMS = [
       {
         level: "TH",
         vi: "Cho tam giác $ABC$ đều cạnh $a = 4$. Tính tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$:",
-        en: "Given an equilateral \\triangle $ABC$ of side $a = 4$. Compute $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$:",
+        en: "Given an equilateral $\\triangle ABC$ of side $a = 4$. Compute $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$:",
         optionsVi: ["$-8$", "$8$", "$8\\sqrt{3}$", "$-8\\sqrt{3}$"],
         optionsEn: ["$-8$", "$8$", "$8\\sqrt{3}$", "$-8\\sqrt{3}$"],
         answer: 0,
@@ -6940,7 +6946,7 @@ function renderAssignmentTab() {
   const pillsEl = document.getElementById("exam-selector-pills");
   pillsEl.innerHTML = examState.exams.map(e => {
     const active = e.id === exam.id;
-    return `<button onclick="selectExam('${e.id}')" class="px-3 py-1.5 rounded-lg \\text-xs font-bold transition ${active ? 'pill-active' : 'pill-inactive'}">${e.titleVi}</button>`;
+    return `<button onclick="selectExam('${e.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${active ? 'pill-active' : 'pill-inactive'}">${e.titleVi}</button>`;
   }).join("");
 
   const nbCount = exam.mc12.filter(q => q.level === "NB").length + exam.short4.filter(q => q.level === "NB").length;
@@ -6974,21 +6980,21 @@ function renderAssignmentTab() {
     bar.id = "exam-anticheat-toolbar";
     bar.className = "space-y-2 no-print";
     bar.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 \\text-white rounded-xl px-4 py-3 border border-slate-700 shadow-xs">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white rounded-xl px-4 py-3 border border-slate-700 shadow-xs">
         <div class="flex items-center gap-2.5">
-          <span class="\\text-lg">&#9201;</span>
+          <span class="text-lg">&#9201;</span>
           <div>
-            <div class="\\text-[11px] uppercase tracking-wider \\text-amber-300 font-bold">Thời gian làm bài (45 phút)</div>
-            <div id="exam-countdown-timer" class="\\text-lg md:\\text-xl font-mono font-extrabold \\text-amber-400">${formatCountdownMMSS(examRemainingSeconds)}</div>
+            <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Thời gian làm bài (45 phút)</div>
+            <div id="exam-countdown-timer" class="text-lg md:text-xl font-mono font-extrabold text-amber-400">${formatCountdownMMSS(examRemainingSeconds)}</div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span id="exam-violation-badge" class="px-3 py-1 rounded-full \\text-xs font-extrabold bg-amber-100 \\text-amber-900 border border-amber-300">Thoát màn: ${screenViolationCount}/${MAX_SCREEN_VIOLATIONS}</span>
-          <button id="btn-toggle-photo-shield" type="button" onclick="toggleScreenshotShield()" class="px-2.5 py-1 rounded-full \\text-xs font-extrabold bg-emerald-100 \\text-emerald-900 border border-emerald-300 cursor-pointer">Chống chụp: BẬT</button>
-          <span class="px-3 py-1 rounded-full \\text-xs font-semibold bg-slate-800 \\text-slate-200 border border-slate-600">Thoát màn 2 lần &rarr; Tự nộp bài</span>
+          <span id="exam-violation-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">Thoát màn: ${screenViolationCount}/${MAX_SCREEN_VIOLATIONS}</span>
+          <button id="btn-toggle-photo-shield" type="button" onclick="toggleScreenshotShield()" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer">Chống chụp: BẬT</button>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-600">Thoát màn 2 lần &rarr; Tự nộp bài</span>
         </div>
       </div>
-      <div id="exam-anticheat-alert" class="${screenViolationCount > 0 && !examIsSubmitted ? '' : 'hidden'} bg-rose-50 border-2 border-rose-400 \\text-rose-950 rounded-xl px-4 py-2.5 \\text-xs md:\\text-sm font-semibold"></div>
+      <div id="exam-anticheat-alert" class="${screenViolationCount > 0 && !examIsSubmitted ? '' : 'hidden'} bg-rose-50 border-2 border-rose-400 text-rose-950 rounded-xl px-4 py-2.5 text-xs md:text-sm font-semibold"></div>
     `;
     area.parentNode.insertBefore(bar, area);
     startExamCountdownTimer();
@@ -7001,44 +7007,44 @@ function renderAssignmentTab() {
 
   // PART I: 12 MULTIPLE CHOICE
   html += `<div class="space-y-3">
-    <div class="navy-header \\text-white px-4 py-2.5 rounded-xl font-extrabold \\text-sm">
+    <div class="navy-header text-white px-4 py-2.5 rounded-xl font-extrabold text-sm">
       PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (12 CÂU · 3,0 ĐIỂM) — PART I. MULTIPLE CHOICE (12 QUESTIONS)
     </div>`;
 
   exam.mc12.forEach((q, idx) => {
     const lvlBadge = q.level === "NB"
-      ? `<span class="bg-sky-100 \\text-sky-900 \\text-[11px] font-bold px-2 py-0.5 rounded">Nhận biết (NB)</span>`
+      ? `<span class="bg-sky-100 text-sky-900 text-[11px] font-bold px-2 py-0.5 rounded">Nhận biết (NB)</span>`
       : q.level === "TH"
-      ? `<span class="bg-amber-100 \\text-amber-900 \\text-[11px] font-bold px-2 py-0.5 rounded">Thông hiểu (TH)</span>`
-      : `<span class="bg-purple-100 \\text-purple-900 \\text-[11px] font-bold px-2 py-0.5 rounded">Vận dụng cao (VD)</span>`;
+      ? `<span class="bg-amber-100 text-amber-900 text-[11px] font-bold px-2 py-0.5 rounded">Thông hiểu (TH)</span>`
+      : `<span class="bg-purple-100 text-purple-900 text-[11px] font-bold px-2 py-0.5 rounded">Vận dụng cao (VD)</span>`;
 
     html += `<div class="border border-slate-200 rounded-xl p-4 bg-slate-50/40 space-y-2.5" id="exam-mc-card-${idx}">
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div class="space-y-1">
           <div class="flex items-center gap-2">
-            <span class="bg-blue-900 \\text-white \\text-xs font-extrabold px-2 py-0.5 rounded">Câu ${idx + 1}</span>
+            <span class="bg-blue-900 text-white text-xs font-extrabold px-2 py-0.5 rounded">Câu ${idx + 1}</span>
             ${lvlBadge}
           </div>
-          <p class="font-bold \\text-sm \\text-slate-900">${q.vi}</p>
-          <p class="\\text-xs \\text-blue-800 italic">${q.en}</p>
+          <p class="font-bold text-sm text-slate-900">${q.vi}</p>
+          <p class="text-xs text-blue-800 italic">${q.en}</p>
         </div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
         ${q.optionsVi.map((ov, oIdx) => {
           const oe = (q.optionsEn && q.optionsEn[oIdx]) || "";
           const isAns = (!isStudentMode && showAllSolutionsMode) && oIdx === q.answer;
-          return `<label class="flex items-start gap-2 ${isAns ? 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-400' : 'bg-white border-slate-200'} border hover:border-blue-400 rounded-lg px-3 py-2 cursor-pointer \\text-xs md:\\text-sm">
+          return `<label class="flex items-start gap-2 ${isAns ? 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-400' : 'bg-white border-slate-200'} border hover:border-blue-400 rounded-lg px-3 py-2 cursor-pointer text-xs md:text-sm">
             <input type="radio" name="ex-mc-${idx}" value="${oIdx}" class="accent-blue-700 mt-1" />
             <div>
-              <div><strong class="\\text-blue-900">${String.fromCharCode(65 + oIdx)}.</strong> <span>${ov}</span></div>
-              ${oe ? `<div class="\\text-xs \\text-blue-700 italic">${oe}</div>` : ""}
+              <div><strong class="text-blue-900">${String.fromCharCode(65 + oIdx)}.</strong> <span>${ov}</span></div>
+              ${oe ? `<div class="text-xs text-blue-700 italic">${oe}</div>` : ""}
             </div>
           </label>`;
         }).join("")}
       </div>
-      <div id="ex-mc-fb-${idx}" class="${(!isStudentMode && showAllSolutionsMode) ? '' : 'hidden'} \\text-xs p-3 rounded-lg font-medium bg-emerald-50 border border-emerald-300 \\text-emerald-950 space-y-1">
+      <div id="ex-mc-fb-${idx}" class="${(!isStudentMode && showAllSolutionsMode) ? '' : 'hidden'} text-xs p-3 rounded-lg font-medium bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-1">
         <div>&#10004; <strong>Đáp án đúng: ${String.fromCharCode(65 + q.answer)}</strong> — <strong>Lời giải chi tiết:</strong> ${q.expVi || ""}</div>
-        ${q.expEn ? `<div class="italic \\text-emerald-800"><strong>Detailed Solution:</strong> ${q.expEn}</div>` : ""}
+        ${q.expEn ? `<div class="italic text-emerald-800"><strong>Detailed Solution:</strong> ${q.expEn}</div>` : ""}
       </div>
     </div>`;
   });
@@ -7046,72 +7052,72 @@ function renderAssignmentTab() {
 
   // PART II: 2 TRUE/FALSE QUESTIONS (4 SUB-ITEMS EACH)
   html += `<div class="space-y-3">
-    <div class="navy-header \\text-white px-4 py-2.5 rounded-xl font-extrabold \\text-sm">
+    <div class="navy-header text-white px-4 py-2.5 rounded-xl font-extrabold text-sm">
       PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (2 CÂU · MỖI CÂU 4 Ý a, b, c, d · 2,0 ĐIỂM) — PART II. TRUE / FALSE
     </div>`;
 
   exam.tf2.forEach((tfQ, qIdx) => {
     html += `<div class="border border-slate-200 rounded-xl p-4 bg-slate-50/40 space-y-3">
       <div>
-        <p class="font-extrabold \\text-sm \\text-slate-950">${tfQ.titleVi}</p>
-        <p class="\\text-xs \\text-blue-800 italic mt-0.5">${tfQ.titleEn}</p>
+        <p class="font-extrabold text-sm text-slate-950">${tfQ.titleVi}</p>
+        <p class="text-xs text-blue-800 italic mt-0.5">${tfQ.titleEn}</p>
       </div>
       <div class="space-y-2">
         ${tfQ.items.map((it, iIdx) => `
-          <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-2 \\text-xs md:\\text-sm" id="ex-tf-row-${qIdx}-${iIdx}">
+          <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-2 text-xs md:text-sm" id="ex-tf-row-${qIdx}-${iIdx}">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
               <div class="space-y-0.5">
-                <div class="font-semibold \\text-slate-900">${it.vi}</div>
-                <div class="\\text-xs \\text-blue-700 italic">${it.en}</div>
+                <div class="font-semibold text-slate-900">${it.vi}</div>
+                <div class="text-xs text-blue-700 italic">${it.en}</div>
               </div>
               <div class="flex items-center gap-3 shrink-0">
-                <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold \\text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
                   <input type="radio" name="ex-tf-${qIdx}-${iIdx}" value="true" class="accent-emerald-600" />
                   <span>Đúng (True)</span>
                 </label>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold \\text-rose-800 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-rose-800 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg">
                   <input type="radio" name="ex-tf-${qIdx}-${iIdx}" value="false" class="accent-rose-600" />
                   <span>Sai (False)</span>
                 </label>
               </div>
             </div>
-            <div class="${(!isStudentMode && showAllSolutionsMode) ? '' : 'hidden'} \\text-xs bg-blue-50/70 border-l-4 border-blue-600 px-3 py-2 \\text-blue-950 rounded-r">
-              <strong>Đáp án ý ${it.key}: ${it.answer ? "ĐÚNG (TRUE)" : "SAI (FALSE)"}.</strong> ${it.expVi || ""} ${it.expEn ? `<span class="italic \\text-blue-800">(${it.expEn})</span>` : ""}
+            <div class="${(!isStudentMode && showAllSolutionsMode) ? '' : 'hidden'} text-xs bg-blue-50/70 border-l-4 border-blue-600 px-3 py-2 text-blue-950 rounded-r">
+              <strong>Đáp án ý ${it.key}: ${it.answer ? "ĐÚNG (TRUE)" : "SAI (FALSE)"}.</strong> ${it.expVi || ""} ${it.expEn ? `<span class="italic text-blue-800">(${it.expEn})</span>` : ""}
             </div>
           </div>
         `).join("")}
       </div>
-      <div id="ex-tf-fb-${qIdx}" class="hidden \\text-xs p-3 rounded-lg font-medium space-y-1"></div>
+      <div id="ex-tf-fb-${qIdx}" class="hidden text-xs p-3 rounded-lg font-medium space-y-1"></div>
     </div>`;
   });
   html += `</div>`;
 
   // PART III: 4 SHORT ANSWER QUESTIONS
   html += `<div class="space-y-3">
-    <div class="navy-header \\text-white px-4 py-2.5 rounded-xl font-extrabold \\text-sm">
+    <div class="navy-header text-white px-4 py-2.5 rounded-xl font-extrabold text-sm">
       PHẦN III. CÂU HỎI TRẢ LỜI NGẮN (4 CÂU · 5,0 ĐIỂM) — PART III. SHORT ANSWER (4 QUESTIONS)
     </div>`;
 
   exam.short4.forEach((sq, idx) => {
     const lvlBadge = sq.level === "NB"
-      ? `<span class="bg-sky-100 \\text-sky-900 \\text-[11px] font-bold px-2 py-0.5 rounded">Nhận biết</span>`
+      ? `<span class="bg-sky-100 text-sky-900 text-[11px] font-bold px-2 py-0.5 rounded">Nhận biết</span>`
       : sq.level === "TH"
-      ? `<span class="bg-amber-100 \\text-amber-900 \\text-[11px] font-bold px-2 py-0.5 rounded">Thông hiểu</span>`
-      : `<span class="bg-purple-100 \\text-purple-900 \\text-[11px] font-bold px-2 py-0.5 rounded">Vận dụng cao</span>`;
+      ? `<span class="bg-amber-100 text-amber-900 text-[11px] font-bold px-2 py-0.5 rounded">Thông hiểu</span>`
+      : `<span class="bg-purple-100 text-purple-900 text-[11px] font-bold px-2 py-0.5 rounded">Vận dụng cao</span>`;
 
     html += `<div class="border border-slate-200 rounded-xl p-4 bg-slate-50/40 space-y-2.5">
       <div class="flex items-center gap-2">
         ${lvlBadge}
-        <span class="font-bold \\text-sm \\text-slate-900">${sq.vi}</span>
+        <span class="font-bold text-sm text-slate-900">${sq.vi}</span>
       </div>
-      <p class="\\text-xs \\text-blue-800 italic">${sq.en}</p>
+      <p class="text-xs text-blue-800 italic">${sq.en}</p>
       <div class="flex flex-wrap items-center gap-2 pt-1">
-        <span class="\\text-xs font-bold \\text-slate-700">Đáp án của em / Your answer:</span>
-        <input id="ex-short-${idx}" type="\\text" placeholder="Nhập đáp án..." class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 \\text-sm font-bold \\text-blue-950 w-56 focus:outline-none focus:border-blue-600" />
+        <span class="text-xs font-bold text-slate-700">Đáp án của em / Your answer:</span>
+        <input id="ex-short-${idx}" type="\\text" placeholder="Nhập đáp án..." class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-bold text-blue-950 w-56 focus:outline-none focus:border-blue-600" />
       </div>
-      <div id="ex-short-fb-${idx}" class="${(!isStudentMode && showAllSolutionsMode) ? '' : 'hidden'} \\text-xs p-3 rounded-lg font-medium bg-emerald-50 border border-emerald-300 \\text-emerald-950 space-y-1">
+      <div id="ex-short-fb-${idx}" class="${(!isStudentMode && showAllSolutionsMode) ? '' : 'hidden'} text-xs p-3 rounded-lg font-medium bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-1">
         <div>&#10004; <strong>Đáp số chuẩn: ${(sq.answers || [])[0] || ""}</strong> — <strong>Lời giải chi tiết:</strong> ${sq.expVi || ""}</div>
-        ${sq.expEn ? `<div class="italic \\text-emerald-800"><strong>Detailed Solution:</strong> ${sq.expEn}</div>` : ""}
+        ${sq.expEn ? `<div class="italic text-emerald-800"><strong>Detailed Solution:</strong> ${sq.expEn}</div>` : ""}
       </div>
     </div>`;
   });
@@ -7347,7 +7353,7 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
       fb.innerHTML = `<div>&#10004; <strong>Đúng / Correct!</strong> ${q.expVi || ""}</div>${q.expEn ? `<div class="italic text-emerald-800">${q.expEn}</div>` : ""}`;
     } else {
       fb.className = "text-xs p-3 rounded-lg font-medium bg-rose-50 border border-rose-300 text-rose-950 space-y-1";
-      fb.innerHTML = `<div>&#10008; <strong>Sai / Incorrect.</strong> Đáp án đúng: <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${q.expVi || ""}</div>${q.expEn ? `<div class="italic \\text-rose-800">${q.expEn}</div>` : ""}`;
+      fb.innerHTML = `<div>&#10008; <strong>Sai / Incorrect.</strong> Đáp án đúng: <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${q.expVi || ""}</div>${q.expEn ? `<div class="italic text-rose-800">${q.expEn}</div>` : ""}`;
     }
   });
 
@@ -7390,7 +7396,7 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
       fb.innerHTML = `<div>&#10004; <strong>Chính xác / Correct!</strong> ${sq.expVi || ""}</div>${sq.expEn ? `<div class="italic text-emerald-800">${sq.expEn}</div>` : ""}`;
     } else {
       fb.className = "text-xs p-3 rounded-lg font-medium bg-rose-50 border border-rose-300 text-rose-950 space-y-1";
-      fb.innerHTML = `<div>&#10008; <strong>Đáp án chuẩn: ${(sq.answers || [])[0] || ""}</strong> — ${sq.expVi || ""}</div>${sq.expEn ? `<div class="italic \\text-rose-800">${sq.expEn}</div>` : ""}`;
+      fb.innerHTML = `<div>&#10008; <strong>Đáp án chuẩn: ${(sq.answers || [])[0] || ""}</strong> — ${sq.expVi || ""}</div>${sq.expEn ? `<div class="italic text-rose-800">${sq.expEn}</div>` : ""}`;
     }
   });
 
