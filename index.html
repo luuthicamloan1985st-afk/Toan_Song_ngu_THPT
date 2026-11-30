@@ -6867,8 +6867,8 @@ function generateDynamicBai11Exam(baseExam, rng) {
       return {
         ...it,
         key: letter,
-        vi: `${letter}) ${it.vi.replace(/^[a-d]\\)\\s*/, "")}`,
-        en: `${letter}) ${it.en.replace(/^[a-d]\\)\\s*/, "")}`
+        vi: `${letter}) ${it.vi.replace(/^[a-d]\)\s*/, "")}`,
+        en: `${letter}) ${it.en.replace(/^[a-d]\)\s*/, "")}`
       };
     });
   });
