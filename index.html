@@ -1822,323 +1822,152 @@ const DEFAULT_DATA = {
       chapterVi: "Chương IV. Vectơ",
       chapterEn: "Chapter IV. Vectors",
       chapterPeriods: "8 tiết",
-      titleVi: "BÀI 11: TÍCH VÔ HƯỚNG CỦA HAI VECTƠ",
-      titleEn: "LESSON 11: THE DOT PRODUCT OF TWO VECTORS",
-      periods: 3,
+      titleVi: "BÀI 4 (CHƯƠNG IV): TÍCH VÔ HƯỚNG CỦA HAI VECTƠ",
+      titleEn: "LESSON 4 (CHAPTER IV): DOT PRODUCT OF TWO VECTORS",
+      periods: 2,
       selectedCompetencies: ["1.1.NC1b", "2.1.NC1a", "5.2.NC1b", "6.2.NC1a"],
-      digitalIntegration: "1.1.NC1b: Tra cứu ứng dụng công cơ học trong Vật lí. 2.1.NC1a: Làm bài tập tương tác số, thẻ nhiệm vụ nhóm và trò chơi song ngữ. 5.2.NC1b: Sử dụng GeoGebra kiểm chứng góc giữa hai vectơ và điều kiện vuông góc $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$. 6.2.NC1a: Sử dụng AI minh họa tình huống kéo vật sinh công.",
+      digitalIntegration: "Sử dụng slide tương tác và hoạt động nhóm trên lớp để trực quan hóa góc giữa hai vectơ, tích vô hướng và các tính chất.",
       knowledgeVi: [
-        "Xác định được góc giữa hai vectơ khác vectơ-không bằng cách đưa về chung gốc $O$.",
-        "Tính được tích vô hướng của hai vectơ theo định nghĩa $\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$ và theo tọa độ $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$.",
-        "Nắm vững các tính chất đại số của tích vô hướng, bình phương vô hướng $\\overrightarrow{u}^2 = |\\overrightarrow{u}|^2$ và điều kiện vuông góc $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.",
-        "Vận dụng tích vô hướng để tính góc, chứng minh vuông góc trong hình học và tính công sinh bởi một lực trong Vật lí."
+        "Xác định được góc giữa hai vectơ $(\overrightarrow{a}, \overrightarrow{b})$ với $0^\circ \le (\overrightarrow{a}, \overrightarrow{b}) \le 180^\circ$ và các trường hợp đặc biệt ($90^\circ, 0^\circ, 180^\circ$).",
+        "Tính được tích vô hướng $\overrightarrow{a} \cdot \overrightarrow{b} = |\overrightarrow{a}| \cdot |\overrightarrow{b}| \cdot \cos(\overrightarrow{a}, \overrightarrow{b})$ và bình phương vô hướng $\overrightarrow{a}^2 = |\overrightarrow{a}|^2$.",
+        "Vận dụng điều kiện vuông góc $\overrightarrow{a} \perp \overrightarrow{b} \Leftrightarrow \overrightarrow{a} \cdot \overrightarrow{b} = 0$ và 3 tính chất của tích vô hướng để giải bài tập."
       ],
       knowledgeEn: [
-        "Determine the angle between two nonzero vectors by translating them to a common origin $O$.",
-        "Calculate the dot product of two vectors from the geometric definition $\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$ and from coordinates $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$.",
-        "Apply the algebraic properties of the dot product, scalar square $\\overrightarrow{u}^2 = |\\overrightarrow{u}|^2$, and perpendicularity condition $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.",
-        "Use the dot product to find angles, prove perpendicularity in geometry, and compute mechanical work done by a force."
+        "Determine the angle between two nonzero vectors from 0 to 180 degrees.",
+        "Calculate the dot product and scalar square.",
+        "Apply perpendicularity and dot product properties."
       ],
-      competenciesGeneralVi: [
-        "Năng lực tự chủ và tự học trong khám phá định nghĩa và công thức tọa độ tích vô hướng.",
-        "Năng lực giao tiếp và hợp tác trong thảo luận nhóm song ngữ Việt – Anh.",
-        "Năng lực giải quyết vấn đề và sáng tạo khi liên hệ Toán học với bài toán công cơ học."
-      ],
-      competenciesGeneralEn: [
-        "Self-directed learning and autonomy in discovering the definition and coordinate formula of the dot product.",
-        "Communication and collaboration in bilingual Vietnamese – English group work.",
-        "Problem-solving and creativity in connecting mathematics with mechanical work."
-      ],
-      competenciesMathVi: [
-        "Tư duy và lập luận toán học: Phân biệt kết quả của tích vô hướng là một số thực (vô hướng) chứ không phải vectơ.",
-        "Mô hình hóa toán học: Biểu diễn công cơ học $A = \\overrightarrow{F} \\cdot \\overrightarrow{d}$ và bài toán trực tâm tam giác.",
-        "Giao tiếp toán học và sử dụng công cụ GeoGebra, máy tính cầm tay."
-      ],
-      competenciesMathEn: [
-        "Mathematical thinking and reasoning: Distinguish that a dot product yields a real scalar rather than a vector.",
-        "Mathematical modeling: Model mechanical work $A = \\overrightarrow{F} \\cdot \\overrightarrow{d}$ and triangle orthocenter problems.",
-        "Mathematical communication and proficiency with GeoGebra and scientific calculators."
-      ],
-      qualitiesVi: [
-        "Có ý thức học tập, tìm tòi khám phá, tôn trọng ý kiến các thành viên khi hợp tác nhóm.",
-        "Chăm chỉ, chính xác trong tính toán đại số và có trách nhiệm với công việc chung."
-      ],
-      qualitiesEn: [
-        "Demonstrate curiosity, active exploration, and respect for group members' ideas.",
-        "Show diligence, algebraic precision, and responsibility."
-      ],
-      equipmentVi: "GV: KHBD song ngữ, SGK, SBT Toán 10, bài trình chiếu (Slide), phần mềm GeoGebra, video tình huống kéo thùng hàng sinh công.<br/>HS: SGK, SBT Toán 10, vở ghi, máy tính cầm tay.",
-      equipmentEn: "Teacher: Bilingual lesson plan, Grade 10 textbook & workbook, slides, GeoGebra, situation video on work done by pulling a crate.<br/>Students: Textbook, workbook, notebooks, scientific calculators.",
-      homeworkVi: "• Ghi nhớ định nghĩa góc giữa hai vectơ, công thức tích vô hướng theo định nghĩa và tọa độ, điều kiện vuông góc.<br/>• Hoàn thành Bài tập 4.21 – 4.26 (SGK – tr.70) và bài tập tương ứng trong SBT.<br/>• Ôn tập toàn bộ Chương IV: Vectơ.",
-      homeworkEn: "• Memorize the angle between two vectors, both forms of the dot product, and the perpendicularity condition.<br/>• Complete Exercises 4.21 – 4.26 (Textbook p. 70) and workbook exercises.<br/>• Review all of Chapter IV: Vectors.",
-      videoTitleEn: "The Dot Product of Two Vectors",
-      videoDialogueEn: "A worker pulls a crate across a horizontal floor with a constant force F of 50 N inclined at 30 degrees to the displacement d of 10 m. How much work does the force F perform?",
-      videoDialogueVi: "Một người kéo thùng hàng trượt trên sàn ngang bằng một lực không đổi F có độ lớn 50 N hợp với hướng dịch chuyển d dài 10 m một góc 30 độ. Công sinh bởi lực F bằng bao nhiêu?",
+      competenciesGeneralVi: ["Tự chủ, tự học và hợp tác nhóm hiệu quả qua hoạt động “Cùng chung sức”."],
+      competenciesGeneralEn: ["Self-learning and teamwork through the team activity."],
+      competenciesMathVi: ["Tư duy, lập luận và mô hình hóa công cơ học $A = |\overrightarrow{F}| \cdot |\overrightarrow{MN}| \cdot \cos(\overrightarrow{F}, \overrightarrow{MN})$."],
+      competenciesMathEn: ["Reasoning and modeling work done by a force."],
+      qualitiesVi: ["Chăm chỉ, tích cực tham gia hoạt động nhóm và cẩn thận trong tính toán."],
+      qualitiesEn: ["Diligence, active participation, and accuracy."],
+      equipmentVi: "GV: Slide bài giảng Tích vô hướng của hai vectơ, bảng phụ cho các đội.<br/>HS: SGK, vở ghi.",
+      equipmentEn: "Teacher: Lesson slides and group boards.<br/>Students: Textbook and notebooks.",
+      homeworkVi: "• Ôn tập 3 mục: 1. Góc giữa hai vectơ; 2. Tích vô hướng của hai vectơ; 3. Tính chất của tích vô hướng.<br/>• Hoàn thành Ví dụ 1 – Ví dụ 4 và 5 câu hỏi Cùng chung sức.",
+      homeworkEn: "• Review the 3 sections and Examples 1–4.",
+      videoTitleEn: "Dot Product of Two Vectors — Warm-up",
+      videoDialogueEn: "A constant force F moves an object from M to N with work A = |F| * |MN| * cos(F, MN).",
+      videoDialogueVi: "Trong Vật lí, nếu lực F không đổi tác động vào một vật và điểm đặt của lực chuyển động thẳng từ M tới N, thì công A của lực F được tính theo công thức A = |F| · |MN| · cos(F, MN).",
       activities: [
         {
           id: "act-11-1",
-          headerVi: "1. HOẠT ĐỘNG KHỞI ĐỘNG (10 phút)",
-          headerEn: "1. WARM-UP ACTIVITY (10 mins)",
-          subTitleVi: "Tình huống thực tiễn: Công sinh bởi một lực không đổi trong Vật lí",
-          subTitleEn: "Real-world situation: Mechanical work done by a constant force",
-          goalVi: "HS thấy được sự xuất hiện tự nhiên của biểu thức $|\\overrightarrow{F}||\overrightarrow{MN}|\\cos(\\overrightarrow{F}, \\overrightarrow{MN})$ trong thực tiễn, tạo động cơ hình thành khái niệm tích vô hướng.",
-          goalEn: "Students recognize the natural appearance of $|\\overrightarrow{F}||\overrightarrow{MN}|\\cos(\\overrightarrow{F}, \\overrightarrow{MN})$ in physics, motivating the definition of the dot product.",
-          contentVi: "Trong Vật lí, nếu lực $\\overrightarrow{F}$ không đổi tác động vào một vật và điểm đặt của lực chuyển động thẳng từ $M$ tới $N$, thì công $A$ của lực $\\overrightarrow{F}$ được tính theo công thức: $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\cos(\\overrightarrow{F}, \\overrightarrow{MN})$.",
-          contentEn: "In Physics, when a constant force $\\overrightarrow{F}$ acts on an object moving linearly from $M$ to $N$, the work done is $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\cos(\\overrightarrow{F}, \\overrightarrow{MN})$.",
-          thinkQuestionVi: "Khi góc $(\\overrightarrow{F}, \\overrightarrow{MN})$ bằng $90^\\circ$ hoặc là góc tù ($> 90^\\circ$), thì công $A$ của lực $\\overrightarrow{F}$ mang dấu gì và có ý nghĩa vật lí ra sao?",
-          thinkQuestionEn: "When the angle $(\\overrightarrow{F}, \\overrightarrow{MN})$ is $90^\\circ$ or obtuse ($> 90^\\circ$), what is the sign of work $A$ and its physical meaning?",
-          englishStatement: "The dot product of two vectors is a real number, not a vector: $\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$.",
-          productVi: "HS nhận thấy với góc $90^\\circ$ thì $A = 0$ (lực vuông góc không sinh công), với góc nhọn thì $A > 0$ (công phát động), với góc tù thì $A < 0$ (công cản).",
-          productEn: "Students observe that for $90^\\circ$, $A = 0$ (no work done); for acute angles, $A > 0$; and for obtuse angles, $A < 0$ (resistive work).",
+          headerVi: "1. GÓC GIỮA HAI VECTƠ & VÍ DỤ 1",
+          headerEn: "1. ANGLE BETWEEN TWO VECTORS & EXAMPLE 1",
+          subTitleVi: "Định nghĩa góc giữa hai vectơ, chú ý và Ví dụ 1 (hình vuông ABCD tâm O)",
+          subTitleEn: "Definition, notes, and Example 1",
+          goalVi: "HS xác định đúng góc giữa hai vectơ ($0^\circ$ đến $180^\circ$) và giải Ví dụ 1.",
+          goalEn: "Students determine angles between vectors and solve Example 1.",
+          contentVi: "Từ điểm $O$ vẽ $\overrightarrow{OA} = \overrightarrow{a}, \overrightarrow{OB} = \overrightarrow{b}$, góc $(\overrightarrow{a}, \overrightarrow{b}) = \widehat{AOB} \in [0^\circ; 180^\circ]$. Ví dụ 1: Hình vuông $ABCD$ tâm $O$, tìm $(\overrightarrow{AB}, \overrightarrow{AO}), (\overrightarrow{CO}, \overrightarrow{DO}), (\overrightarrow{OA}, \overrightarrow{OC}), (\overrightarrow{OA}, \overrightarrow{CD})$.",
+          contentEn: "Angle between two vectors and Example 1 on square ABCD with center O.",
+          thinkQuestionVi: "Vì sao $(\overrightarrow{OA}, \overrightarrow{CD}) = (\overrightarrow{CO}, \overrightarrow{CD}) = \widehat{OCD} = 45^\circ$?",
+          thinkQuestionEn: "Why does angle (OA, CD) equal angle (CO, CD)?",
+          englishStatement: "Angle between two nonzero vectors a and b is measure of angle AOB from 0 to 180 degrees.",
+          productVi: "Ví dụ 1: a) $45^\circ$; b) $90^\circ$; c) $180^\circ$; d) $45^\circ$.",
+          productEn: "Example 1: a) 45°; b) 90°; c) 180°; d) 45°.",
           steps: [
-            {
-              time: "5'",
-              gv: "Bước 1 & 2: GV chiếu hình ảnh/video kéo thùng hàng trượt từ $M$ đến $N$ dưới tác dụng của lực $\\overrightarrow{F}$ và nêu công thức công cơ học $A = |\\overrightarrow{F}||\\overrightarrow{MN}|\\cos(\\overrightarrow{F}, \\overrightarrow{MN})$.",
-              gvEn: "Steps 1 & 2: Present the crate-pulling scenario from $M$ to $N$ under force $\\overrightarrow{F}$ and introduce $A = |\\overrightarrow{F}||\\overrightarrow{MN}|\\cos(\\overrightarrow{F}, \\overrightarrow{MN})$.",
-              hs: "HS thảo luận cặp đôi, tính công $A = 50 \\cdot 10 \\cdot \\cos 30^\\circ = 250\\sqrt{3}\\text{ (J)}$ và nhận xét dấu của $A$ theo góc.",
-              hsEn: "Students discuss in pairs, calculate $A = 50 \\cdot 10 \\cdot \\cos 30^\\circ = 250\\sqrt{3}\text{ J}$, and analyze the sign of $A$."
-            },
-            {
-              time: "5'",
-              gv: "Bước 3 & 4: GV tổng kết và dẫn dắt vào bài mới: “Biểu thức $|\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$ được gọi là tích vô hướng của hai vectơ.”",
-              gvEn: "Steps 3 & 4: Summarize and introduce the lesson: “The expression $|\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$ is called the dot product of two vectors.”",
-              hs: "HS lắng nghe và ghi chép tiêu đề Bài 11.",
-              hsEn: "Students listen and record the title of Lesson 11."
-            }
+            { time: "15'", gv: "Trình bày định nghĩa góc giữa hai vectơ, các chú ý ($90^\circ, 0^\circ, 180^\circ$) và hướng dẫn Ví dụ 1.", gvEn: "Present definition, notes, and Example 1.", hs: "Vẽ hình vuông $ABCD$ tâm $O$ và tìm các góc a, b, c, d.", hsEn: "Draw square ABCD and find the angles." }
           ]
         },
         {
           id: "act-11-2",
-          headerVi: "2. HÌNH THÀNH KIẾN THỨC MỚI – TIẾT 1: GÓC GIỮA HAI VECTƠ VÀ TÍCH VÔ HƯỚNG",
-          headerEn: "2. KNOWLEDGE FORMATION – PERIOD 1: ANGLE BETWEEN VECTORS & DOT PRODUCT",
-          subTitleVi: "Hoạt động 1: Góc giữa hai vectơ trong hình vuông ABCD (Ví dụ 1) và định nghĩa tích vô hướng (35 phút)",
-          subTitleEn: "Activity 1: Angle between vectors in square ABCD (Example 1) & dot product definition (35 mins)",
-          goalVi: "HS xác định đúng góc $(\\overrightarrow{a}, \\overrightarrow{b}) \\in [0^\\circ; 180^\\circ]$ (đặc biệt khi hai vectơ chưa chung gốc như $\\overrightarrow{IB}$ và $\\overrightarrow{DC}$ trong hình vuông $ABCD$) và tính được tích vô hướng theo định nghĩa.",
-          goalEn: "Students determine $(\\overrightarrow{a}, \\overrightarrow{b}) \\in [0^\\circ; 180^\\circ]$ (especially non-coinitial vectors like $\\overrightarrow{IB}$ and $\\overrightarrow{DC}$ in square $ABCD$) and compute dot products.",
-          contentVi: "• Mục 1 (Góc giữa hai vectơ): Cho hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ đều khác $\\overrightarrow{0}$. Từ một điểm $O$ bất kì ta vẽ $\\overrightarrow{OA} = \\overrightarrow{a}, \\overrightarrow{OB} = \\overrightarrow{b}$. Góc giữa hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ là góc $\\widehat{AOB}$, kí hiệu $(\\overrightarrow{a}, \\overrightarrow{b})$.<br/>• Ví dụ 1 (Hình vuông $ABCD$ tâm $I$): Tìm góc $(\\overrightarrow{AB}, \\overrightarrow{AC})$, $(\\overrightarrow{DI}, \\overrightarrow{DC})$ và $(\\overrightarrow{IB}, \\overrightarrow{DC})$.<br/>• Mục 2 (Tích vô hướng): $\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{b}| \\cdot \\cos(\\overrightarrow{a}, \\overrightarrow{b})$. Nếu $\\overrightarrow{a} = \\overrightarrow{0}$ hoặc $\\overrightarrow{b} = \\overrightarrow{0}$ thì $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$. Đặc biệt: $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.",
-          contentEn: "• Part 1 (Angle between two vectors): For nonzero vectors $\\overrightarrow{a}$ and $\\overrightarrow{b}$, draw $\\overrightarrow{OA} = \\overrightarrow{a}, \\overrightarrow{OB} = \\overrightarrow{b}$ from any point $O$; then $(\\overrightarrow{a}, \\overrightarrow{b}) = \\angle AOB$.<br/>• Example 1 (Square $ABCD$ with center $I$): Find $(\\overrightarrow{AB}, \\overrightarrow{AC})$, $(\\overrightarrow{DI}, \\overrightarrow{DC})$, and $(\\overrightarrow{IB}, \\overrightarrow{DC})$.<br/>• Part 2 (Dot product): $\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$, and $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.",
-          thinkQuestionVi: "Trong hình vuông $ABCD$ tâm $I$, tại sao góc giữa hai vectơ $\\overrightarrow{IB}$ và $\\overrightarrow{DC}$ lại bằng góc giữa hai vectơ $\\overrightarrow{DI}$ và $\\overrightarrow{DC}$ ($= 45^\\circ$)?",
-          thinkQuestionEn: "In square $ABCD$ with center $I$, why does the angle between $\\overrightarrow{IB}$ and $\\overrightarrow{DC}$ equal the angle between $\\overrightarrow{DI}$ and $\\overrightarrow{DC}$ ($45^\\circ$)?",
-          englishStatement: "Two nonzero vectors are perpendicular if and only if their dot product is 0: $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.",
-          productVi: "• Ví dụ 1: $(\\overrightarrow{AB}, \\overrightarrow{AC}) = \\widehat{BAC} = 45^\\circ$; $(\\overrightarrow{DI}, \\overrightarrow{DC}) = \\widehat{IDC} = 45^\\circ$; vì $\\overrightarrow{IB} = \\overrightarrow{DI}$ nên $(\\overrightarrow{IB}, \\overrightarrow{DC}) = (\\overrightarrow{DI}, \\overrightarrow{DC}) = 45^\\circ$.<br/>• Tích vô hướng $\\overrightarrow{a} \\cdot \\overrightarrow{b}$ là một <strong>số thực</strong>; $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.<br/>• Ví dụ 2 (Hình vuông $ABCD$ cạnh $a$): $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$; $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a^2$; $\\overrightarrow{AB} \\cdot \\overrightarrow{BD} = -a^2$.",
-          productEn: "• Example 1: $(\\overrightarrow{AB}, \\overrightarrow{AC}) = 45^\\circ$; $(\\overrightarrow{DI}, \\overrightarrow{DC}) = 45^\\circ$; since $\\overrightarrow{IB} = \\overrightarrow{DI}$, $(\\overrightarrow{IB}, \\overrightarrow{DC}) = 45^\\circ$.<br/>• Dot product $\\overrightarrow{a} \\cdot \\overrightarrow{b}$ is a <strong>real scalar</strong>; $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.<br/>• Example 2 (Square $ABCD$ of side $a$): $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$; $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a^2$; $\\overrightarrow{AB} \\cdot \\overrightarrow{BD} = -a^2$.",
+          headerVi: "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ & VÍ DỤ 2, VÍ DỤ 3",
+          headerEn: "2. DOT PRODUCT OF TWO VECTORS & EXAMPLES 2, 3",
+          subTitleVi: "Công thức $\overrightarrow{a} \cdot \overrightarrow{b} = |\overrightarrow{a}| \cdot |\overrightarrow{b}| \cdot \cos(\overrightarrow{a}, \overrightarrow{b})$, Ví dụ 2, Ví dụ 3 và chú ý",
+          subTitleEn: "Dot product formula, Examples 2 & 3, and notes",
+          goalVi: "HS tính được tích vô hướng trong Ví dụ 2, Ví dụ 3 và nắm bình phương vô hướng.",
+          goalEn: "Students compute dot products in Examples 2 & 3.",
+          contentVi: "Ví dụ 2: Tính $\overrightarrow{a} \cdot \overrightarrow{b}$ với a) $|\overrightarrow{a}|=3, |\overrightarrow{b}|=6, (\overrightarrow{a},\overrightarrow{b})=30^\circ$; b) $|\overrightarrow{a}|=5, |\overrightarrow{b}|=7, \overrightarrow{a}\perp\overrightarrow{b}$. Ví dụ 3: Tam giác $ABC$ vuông cân tại $A$, $AB=AC=2$, $M$ trung điểm $AB$, tính $\overrightarrow{AB}\cdot\overrightarrow{AC}, \overrightarrow{BA}\cdot\overrightarrow{BC}, \overrightarrow{AB}\cdot\overrightarrow{AB}$.",
+          contentEn: "Examples 2 and 3 on dot product and right isosceles triangle ABC.",
+          thinkQuestionVi: "Khi $\overrightarrow{a} \perp \overrightarrow{b}$, tích vô hướng $\overrightarrow{a} \cdot \overrightarrow{b}$ bằng bao nhiêu?",
+          thinkQuestionEn: "When a is perpendicular to b, what is a · b?",
+          englishStatement: "Dot product a · b = |a| |b| cos(a, b) is a scalar.",
+          productVi: "Ví dụ 3: a) $0$; b) $4$; c) $4$. Chú ý: $\overrightarrow{a} \perp \overrightarrow{b} \Leftrightarrow \overrightarrow{a} \cdot \overrightarrow{b} = 0$; $\overrightarrow{a}^2 = |\overrightarrow{a}|^2$.",
+          productEn: "Example 3: a) 0; b) 4; c) 4.",
           steps: [
-            {
-              time: "18'",
-              gv: "Nhiệm vụ 1 (Góc giữa hai vectơ & Ví dụ 1): GV vẽ hình vuông $ABCD$ tâm $I$, hướng dẫn HS đưa hai vectơ về chung gốc $O$ và giải thích $(\\overrightarrow{IB}, \\overrightarrow{DC}) = (\\overrightarrow{DI}, \\overrightarrow{DC}) = 45^\\circ$.",
-              gvEn: "Task 1 (Angle between two vectors & Example 1): Draw square $ABCD$ with center $I$, show how to translate vectors to a common origin, and explain $(\\overrightarrow{IB}, \\overrightarrow{DC}) = 45^\\circ$.",
-              hs: "HS xác định các góc $(\\overrightarrow{AB}, \\overrightarrow{AC}) = 45^\\circ$, $(\\overrightarrow{DI}, \\overrightarrow{DC}) = 45^\\circ$ và giải thích cách tịnh tiến vectơ $\\overrightarrow{IB} = \\overrightarrow{DI}$.",
-              hsEn: "Students determine $(\\overrightarrow{AB}, \\overrightarrow{AC}) = 45^\\circ$, $(\\overrightarrow{DI}, \\overrightarrow{DC}) = 45^\\circ$, and explain $\\overrightarrow{IB} = \\overrightarrow{DI}$."
-            },
-            {
-              time: "17'",
-              gv: "Nhiệm vụ 2 (Định nghĩa tích vô hướng & Ví dụ 2): GV phát biểu định nghĩa $\\overrightarrow{a} \\cdot \\overrightarrow{b}$, nhấn mạnh điều kiện $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$ và hướng dẫn Ví dụ 2.",
-              gvEn: "Task 2 (Dot product definition & Example 2): State the definition of $\\overrightarrow{a} \\cdot \\overrightarrow{b}$, highlight $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$, and solve Example 2.",
-              hs: "HS ghi công thức, tính $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}, \\overrightarrow{AB}\\cdot\\overrightarrow{AC}, \\overrightarrow{AB}\\cdot\\overrightarrow{BD}$ trong hình vuông cạnh $a$.",
-              hsEn: "Students record the formula and compute $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}, \\overrightarrow{AB}\\cdot\\overrightarrow{AC}, \\overrightarrow{AB}\\cdot\\overrightarrow{BD}$."
-            }
+            { time: "15'", gv: "Hướng dẫn Ví dụ 2, Ví dụ 3 và chốt các chú ý.", gvEn: "Guide Examples 2 and 3.", hs: "Tính các tích vô hướng trên bảng/vở.", hsEn: "Compute the dot products." }
           ]
         },
         {
           id: "act-11-3",
-          headerVi: "2. HÌNH THÀNH KIẾN THỨC MỚI – TIẾT 2: BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG",
-          headerEn: "2. KNOWLEDGE FORMATION – PERIOD 2: COORDINATE FORMULA & PROPERTIES OF DOT PRODUCT",
-          subTitleVi: "Hoạt động 2: Công thức tọa độ tích vô hướng, tính chất và ứng dụng tìm điểm M thỏa mãn góc AMB = 90° (45 phút)",
-          subTitleEn: "Activity 2: Coordinate dot product formula, properties, and finding M on Ox with angle AMB = 90° (45 mins)",
-          goalVi: "HS tính được $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$, vận dụng tính chất phân phối, tính côsin góc và giải bài toán vuông góc trên trục $Ox$.",
-          goalEn: "Students compute $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$, apply distributive properties, compute angles, and solve perpendicularity on the x-axis.",
-          contentVi: "• Biểu thức tọa độ: Với $\\overrightarrow{u} = (x_1; y_1)$ và $\\overrightarrow{v} = (x_2; y_2)$ thì $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$; $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$; $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{x_1x_2 + y_1y_2}{\\sqrt{x_1^2 + y_1^2}\\sqrt{x_2^2 + y_2^2}}$.<br/>• Ví dụ 4: Trong mặt phẳng $Oxy$, cho $A(1; 2)$, $B(-4; 3)$ và $M(t; 0) \\in Ox$. Biểu thị $\\overrightarrow{AM} \\cdot \\overrightarrow{BM}$ theo $t$ và tìm $t$ để $\\widehat{AMB} = 90^\\circ$.",
-          contentEn: "• Coordinate formula: For $\\overrightarrow{u} = (x_1; y_1)$ and $\\overrightarrow{v} = (x_2; y_2)$, $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$ and $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$.<br/>• Example 4: In $Oxy$, let $A(1; 2)$, $B(-4; 3)$, and $M(t; 0)$ on $Ox$. Express $\\overrightarrow{AM} \\cdot \\overrightarrow{BM}$ in terms of $t$ and find $t$ for $\\angle AMB = 90^\\circ$.",
-          thinkQuestionVi: "Tại sao trong Ví dụ 4 ta cần kiểm tra $\\overrightarrow{AM} \\ne \\overrightarrow{0}$ và $\\overrightarrow{BM} \\ne \\overrightarrow{0}$ trước khi kết luận $\\widehat{AMB} = 90^\\circ \\Leftrightarrow \\overrightarrow{AM} \\cdot \\overrightarrow{BM} = 0$?",
-          thinkQuestionEn: "Why do we need to verify $\\overrightarrow{AM} \\ne \\overrightarrow{0}$ and $\\overrightarrow{BM} \\ne \\overrightarrow{0}$ in Example 4 before concluding $\\angle AMB = 90^\\circ \\Leftrightarrow \\overrightarrow{AM} \\cdot \\overrightarrow{BM} = 0$?",
-          englishStatement: "In coordinates, if $\\overrightarrow{u} = (x_1; y_1)$ and $\\overrightarrow{v} = (x_2; y_2)$, then $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$ and $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{x_1x_2 + y_1y_2}{\\sqrt{x_1^2 + y_1^2}\\sqrt{x_2^2 + y_2^2}}$.",
-          productVi: "• Công thức tọa độ: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$; $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$.<br/>• Tính chất: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$; $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$; $(k\\overrightarrow{u}) \\cdot \\overrightarrow{v} = k(\\overrightarrow{u} \\cdot \\overrightarrow{v})$.<br/>• Ví dụ 4: $\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = (t - 1)(t + 4) + (-2)(-3) = t^2 + 3t + 2 = 0 \\Leftrightarrow t = -1$ hoặc $t = -2$.",
-          productEn: "• Coordinate formula: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$; $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$.<br/>• Properties: Commutative, distributive over vector addition, and compatible with scalar multiplication.<br/>• Example 4: $\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = t^2 + 3t + 2 = 0 \\Leftrightarrow t = -1$ or $t = -2$.",
+          headerVi: "3. TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG, VÍ DỤ 4 & CÙNG CHUNG SỨC",
+          headerEn: "3. PROPERTIES, EXAMPLE 4 & TEAM ACTIVITY",
+          subTitleVi: "3 tính chất, Ví dụ 4 và 5 câu hỏi hoạt động nhóm “Cùng chung sức”",
+          subTitleEn: "Properties, Example 4, and 5 team questions",
+          goalVi: "HS áp dụng tính chất tích vô hướng vào Ví dụ 4 và hoàn thành 5 câu hỏi Cùng chung sức.",
+          goalEn: "Students apply properties to Example 4 and the 5 team questions.",
+          contentVi: "Tính chất: 1) $\overrightarrow{a}\cdot\overrightarrow{b}=\overrightarrow{b}\cdot\overrightarrow{a}$; 2) $\overrightarrow{a}\cdot(\overrightarrow{b}+\overrightarrow{c})=\overrightarrow{a}\cdot\overrightarrow{b}+\overrightarrow{a}\cdot\overrightarrow{c}$; 3) $(k\overrightarrow{a})\cdot\overrightarrow{b}=k(\overrightarrow{a}\cdot\overrightarrow{b})=\overrightarrow{a}\cdot(k\overrightarrow{b})$. Ví dụ 4: $\triangle ABC$ vuông tại $A$, tính $P = \overrightarrow{AB}\cdot\overrightarrow{AB} + \overrightarrow{AB}\cdot\overrightarrow{BC}$.",
+          contentEn: "Three dot product properties, Example 4, and 5 team questions.",
+          thinkQuestionVi: "Tại sao $\overrightarrow{AB} \cdot (\overrightarrow{AB} + \overrightarrow{BC}) = \overrightarrow{AB} \cdot \overrightarrow{AC} = 0$ trong tam giác $ABC$ vuông tại $A$?",
+          thinkQuestionEn: "Why is AB · (AB + BC) = AB · AC = 0 when AB is perpendicular to AC?",
+          englishStatement: "Dot product is commutative and distributive over vector addition.",
+          productVi: "Ví dụ 4: $P = 0$. Cùng chung sức (5 câu): $0^\circ$; $-5$; $-32$; $60^\circ$; $1$.",
+          productEn: "Example 4: P = 0. Team questions: 0°, -5, -32, 60°, 1.",
           steps: [
-            {
-              time: "22'",
-              gv: "Nhiệm vụ 1 (Biểu thức tọa độ tích vô hướng): GV hướng dẫn HS xây dựng công thức $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$ từ $\\overrightarrow{i}^2 = \\overrightarrow{j}^2 = 1, \\overrightarrow{i}\\cdot\\overrightarrow{j} = 0$ và rút ra hệ quả tính góc, vuông góc.",
-              gvEn: "Task 1 (Coordinate dot product): Derive $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$ from $\\overrightarrow{i}^2 = \\overrightarrow{j}^2 = 1, \\overrightarrow{i}\\cdot\\overrightarrow{j} = 0$, and deduce angle and perpendicularity corollaries.",
-              hs: "HS thực hiện biến đổi đại số, ghi công thức tọa độ tích vô hướng và điều kiện vuông góc.",
-              hsEn: "Students carry out the algebraic derivation and record the coordinate dot product and perpendicularity formulas."
-            },
-            {
-              time: "23'",
-              gv: "Nhiệm vụ 2 (Tính chất & Ví dụ 4): GV nêu các tính chất giao hoán, phân phối và hướng dẫn HS giải Ví dụ 4 tìm $M(t; 0) \\in Ox$ sao cho $\\widehat{AMB} = 90^\\circ$.",
-              gvEn: "Task 2 (Properties & Example 4): Present commutative/distributive properties and guide Example 4 to find $M(t; 0)$ on $Ox$ with $\\angle AMB = 90^\\circ$.",
-              hs: "HS tính $\\overrightarrow{AM} = (t-1; -2), \\overrightarrow{BM} = (t+4; -3)$, giải phương trình $t^2 + 3t + 2 = 0$ tìm được $t = -1$ hoặc $t = -2$.",
-              hsEn: "Students compute $\\overrightarrow{AM}, \\overrightarrow{BM}$ and solve $t^2 + 3t + 2 = 0$ to obtain $t = -1$ or $t = -2$."
-            }
-          ]
-        },
-        {
-          id: "act-11-4",
-          headerVi: "3 & 4. HOẠT ĐỘNG LUYỆN TẬP VÀ VẬN DỤNG – TIẾT 3 (45 phút)",
-          headerEn: "3 & 4. PRACTICE AND APPLICATION ACTIVITIES – PERIOD 3 (45 mins)",
-          subTitleVi: "Giải bài tập SGK (4.21 – 4.26), bài toán tìm trực tâm H của tam giác ABC và trò chơi củng cố",
-          subTitleEn: "Textbook exercises (4.21 – 4.26), finding orthocenter H of triangle ABC, and review quiz game",
-          goalVi: "HS vận dụng thành thạo tích vô hướng vào tính góc, tìm trực tâm tam giác và giải quyết bài toán công cơ học.",
-          goalEn: "Students proficiently apply the dot product to angle calculation, triangle orthocenters, and mechanical work.",
-          contentVi: "HS thảo luận nhóm giải Bài 4.21, 4.22, 4.23, 4.24, 4.25, 4.26 (SGK – tr.70) và tham gia trò chơi Rung Chuông Vàng 10 câu song ngữ.",
-          contentEn: "Students work in groups to solve Exercises 4.21–4.26 (Textbook p. 70) and participate in the 10-question bilingual Quiz Battle.",
-          thinkQuestionVi: "Trong mặt phẳng $Oxy$, làm thế nào để tìm tọa độ trực tâm $H(x; y)$ của tam giác $ABC$ bằng tích vô hướng?",
-          thinkQuestionEn: "In the $Oxy$ plane, how can we find the coordinates of the orthocenter $H(x; y)$ of $\\triangle ABC$ using the dot product?",
-          englishStatement: "Point $H$ is the orthocenter of $\\triangle ABC$ if and only if $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ and $\\overrightarrow{BH} \\cdot \\overrightarrow{AC} = 0$.",
-          productVi: "• Bài 4.21: a) $\\overrightarrow{a} = (-3; 1), \\overrightarrow{b} = (2; 6) \\Rightarrow \\overrightarrow{a}\\cdot\\overrightarrow{b} = 0 \\Rightarrow (\\overrightarrow{a}, \\overrightarrow{b}) = 90^\\circ$; b) $\\cos(\\overrightarrow{a}, \\overrightarrow{b}) = \\frac{\\sqrt{2}}{2} \\Rightarrow (\\overrightarrow{a}, \\overrightarrow{b}) = 45^\\circ$.<br/>• Bài 4.24: $A(-4; 1), B(2; 4), C(2; -2) \\Rightarrow AB = AC = 3\\sqrt{5}, BC = 6$, $\\cos A = \\frac{3}{5}$ ($\\widehat{A} \\approx 53,13^\\circ$), trực tâm $H\\left(\\frac{1}{2}; 1\\right)$.<br/>• Bài 4.26: Công thực hiện $A = \\overrightarrow{F} \\cdot \\overrightarrow{d}$.",
-          productEn: "• Ex. 4.21: a) $\\overrightarrow{a}\\cdot\\overrightarrow{b} = -6 + 6 = 0 \\Rightarrow 90^\\circ$; b) $\\cos(\\overrightarrow{a}, \\overrightarrow{b}) = \\frac{\\sqrt{2}}{2} \\Rightarrow 45^\\circ$.<br/>• Ex. 4.24: $AB = AC = 3\\sqrt{5}, BC = 6$, $\\cos A = \\frac{3}{5}$ ($\\angle A \\approx 53.13^\\circ$), and orthocenter $H\\left(\\frac{1}{2}; 1\\right)$.<br/>• Ex. 4.26: Mechanical work $A = \\overrightarrow{F} \\cdot \\overrightarrow{d}$.",
-          steps: [
-            {
-              time: "25'",
-              gv: "Hoạt động Luyện tập: GV phân công 4 nhóm giải Bài 4.21 – 4.25 SGK (tính góc giữa hai vectơ, giải tam giác và tìm trực tâm $H$), theo dõi hỗ trợ và chốt phương pháp giải.",
-              gvEn: "Practice Activity: Assign Exercises 4.21–4.25 to 4 groups (angles, solving triangles, and finding orthocenter $H$), provide support, and summarize strategies.",
-              hs: "HS giải bài tập theo nhóm, trình bày lên bảng và đối chiếu đáp án.",
-              hsEn: "Students solve exercises in groups, present on the board, and compare solutions."
-            },
-            {
-              time: "20'",
-              gv: "Hoạt động Vận dụng & Củng cố: GV hướng dẫn Bài 4.26 và bài toán công sinh bởi lực phân tích $\\overrightarrow{F} = \\overrightarrow{F_1} + \\overrightarrow{F_2}$, tổ chức trò chơi trắc nghiệm 10 câu song ngữ và dặn dò ôn tập Chương IV.",
-              gvEn: "Application & Wrap-up: Guide Exercise 4.26 and work done by decomposed forces $\\overrightarrow{F} = \\overrightarrow{F_1} + \\overrightarrow{F_2}$, run the 10-question bilingual quiz game, and assign Chapter IV review.",
-              hs: "HS hoàn thành bài vận dụng, tham gia trò chơi Rung Chuông Vàng và ghi chú nhiệm vụ về nhà.",
-              hsEn: "Students complete the application task, join the Quiz Battle, and record homework."
-            }
+            { time: "15'", gv: "Nêu 3 tính chất, giải Ví dụ 4 và tổ chức “Cùng chung sức” (5 câu).", gvEn: "Present properties, Example 4, and team quiz.", hs: "Thảo luận nhóm và ghi đáp án vào bảng phụ.", hsEn: "Discuss in teams and write answers." }
           ]
         }
       ],
       vocab: [
-        { term: "dot product (scalar product)", ipa: "/dɒt ˈprɒdʌkt/", pos: "n.", meaning: "tích vô hướng", example: "The dot product of two vectors is a real number, not a vector." },
-        { term: "angle between two vectors", ipa: "/ˈæŋɡl bɪˈtwiːn tuː ˈvektərz/", pos: "n.", meaning: "góc giữa hai vectơ", example: "The angle between two nonzero vectors lies between 0 and 180 degrees." },
-        { term: "perpendicular vectors", ipa: "/ˌpɜːpənˈdɪkjələr ˈvektərz/", pos: "n.", meaning: "hai vectơ vuông góc", example: "Two nonzero vectors are perpendicular if and only if their dot product is zero." },
-        { term: "scalar square", ipa: "/ˈskeɪlər skweər/", pos: "n.", meaning: "bình phương vô hướng", example: "The scalar square of a vector equals the square of its magnitude." },
-        { term: "commutative", ipa: "/kəˈmjuːtətɪv/", pos: "adj.", meaning: "có tính chất giao hoán", example: "The dot product is commutative: u dot v equals v dot u." },
-        { term: "distributive", ipa: "/dɪˈstrɪbjətɪv/", pos: "adj.", meaning: "có tính chất phân phối", example: "The dot product is distributive over vector addition." },
-        { term: "orthocenter", ipa: "/ˈɔːθəʊˌsentər/", pos: "n.", meaning: "trực tâm của tam giác", example: "The three altitudes of a triangle intersect at the orthocenter." },
-        { term: "altitude", ipa: "/ˈæltɪtjuːd/", pos: "n.", meaning: "đường cao của tam giác", example: "An altitude is perpendicular to the opposite side of the triangle." },
-        { term: "work done by a force", ipa: "/wɜːk dʌn baɪ ə fɔːs/", pos: "n.", meaning: "công sinh bởi một lực", example: "Work is calculated as the dot product of force and displacement." },
-        { term: "obtuse angle", ipa: "/əbˈtjuːs ˈæŋɡl/", pos: "n.", meaning: "góc tù", example: "When the angle between two vectors is obtuse, their dot product is negative." }
+        { term: "dot product", ipa: "/dɒt ˈprɒdʌkt/", pos: "n.", meaning: "tích vô hướng", example: "The dot product of two vectors is a real number." },
+        { term: "perpendicular", ipa: "/ˌpɜːpənˈdɪkjələr/", pos: "adj.", meaning: "vuông góc", example: "Two vectors are perpendicular if their dot product is zero." },
+        { term: "scalar square", ipa: "/ˈskeɪlər skweər/", pos: "n.", meaning: "bình phương vô hướng", example: "The scalar square of a vector equals its squared magnitude." },
+        { term: "commutative", ipa: "/kəˈmjuːtətɪv/", pos: "adj.", meaning: "giao hoán", example: "The dot product is commutative." },
+        { term: "distributive", ipa: "/dɪˈstrɪbjətɪv/", pos: "adj.", meaning: "phân phối", example: "The dot product is distributive over addition." }
       ],
       questions: [
         {
-          id: "q11-10-1",
-          vi: "Cho hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ khác $\\overrightarrow{0}$. Tích vô hướng $\\overrightarrow{a} \\cdot \\overrightarrow{b}$ được xác định bởi công thức nào?",
-          en: "Given two nonzero vectors $\\overrightarrow{a}$ and $\\overrightarrow{b}$. Which formula defines the dot product $\\overrightarrow{a} \\cdot \\overrightarrow{b}$?",
-          optionsVi: [
-            "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{b}| \\cdot \\cos(\\overrightarrow{a}, \\overrightarrow{b})$",
-            "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{b}| \\cdot \\sin(\\overrightarrow{a}, \\overrightarrow{b})$",
-            "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a} + \\overrightarrow{b}| \\cdot \\cos(\\overrightarrow{a}, \\overrightarrow{b})$",
-            "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{b}|$"
-          ],
-          optionsEn: [
-            "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{b}| \\cdot \\cos(\\overrightarrow{a}, \\overrightarrow{b})$",
-            "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{b}| \\cdot \\sin(\\overrightarrow{a}, \\overrightarrow{b})$",
-            "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a} + \\overrightarrow{b}| \\cdot \\cos(\\overrightarrow{a}, \\overrightarrow{b})$",
-            "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{b}|$"
-          ],
+          id: "q11-v1",
+          vi: "Cho hình vuông $ABCD$ có tâm $O$. Góc $(\overrightarrow{OB}, \overrightarrow{BD})$ bằng:",
+          en: "In square ABCD with center O, angle (OB, BD) equals:",
+          optionsVi: ["$0^\circ$", "$45^\circ$", "$90^\circ$", "$180^\circ$"],
+          optionsEn: ["$0^\circ$", "$45^\circ$", "$90^\circ$", "$180^\circ$"],
           answer: 0,
-          explanationVi: "Theo định nghĩa, $\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$.",
-          explanationEn: "By definition, $\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$."
+          explanationVi: "Vectơ $\overrightarrow{OB}$ và $\overrightarrow{BD}$ cùng hướng nên góc giữa chúng bằng $0^\circ$.",
+          explanationEn: "Vectors OB and BD have the same direction, so the angle is 0°."
         },
         {
-          id: "q11-10-2",
-          vi: "Cho hình vuông $ABCD$ có tâm $I$. Góc giữa hai vectơ $\\overrightarrow{IB}$ và $\\overrightarrow{DC}$ bằng:",
-          en: "Given square $ABCD$ with center $I$. What is the angle between $\\overrightarrow{IB}$ and $\\overrightarrow{DC}$?",
-          optionsVi: ["$45^\\circ$", "$90^\\circ$", "$135^\\circ$", "$60^\\circ$"],
-          optionsEn: ["$45^\\circ$", "$90^\\circ$", "$135^\\circ$", "$60^\\circ$"],
+          id: "q11-v2",
+          vi: "Cho $|\overrightarrow{a}| = 2, |\overrightarrow{b}| = 5, (\overrightarrow{a}, \overrightarrow{b}) = 120^\circ$. Tích vô hướng $\overrightarrow{a} \cdot \overrightarrow{b}$ bằng:",
+          en: "Given |a| = 2, |b| = 5, angle (a, b) = 120°. Find a · b:",
+          optionsVi: ["$-5$", "$5$", "$-5\sqrt{3}$", "$5\sqrt{3}$"],
+          optionsEn: ["$-5$", "$5$", "$-5\sqrt{3}$", "$5\sqrt{3}$"],
           answer: 0,
-          explanationVi: "Vì $\\overrightarrow{IB} = \\overrightarrow{DI}$ nên $(\\overrightarrow{IB}, \\overrightarrow{DC}) = (\\overrightarrow{DI}, \\overrightarrow{DC}) = \\widehat{IDC} = 45^\\circ$.",
-          explanationEn: "Since $\\overrightarrow{IB} = \\overrightarrow{DI}$, $(\\overrightarrow{IB}, \\overrightarrow{DC}) = (\\overrightarrow{DI}, \\overrightarrow{DC}) = 45^\\circ$."
+          explanationVi: "$\overrightarrow{a} \cdot \overrightarrow{b} = 2 \cdot 5 \cdot \cos 120^\circ = 10 \cdot \left(-\frac{1}{2}\right) = -5$.",
+          explanationEn: "a · b = 2 * 5 * cos(120°) = -5."
         },
         {
-          id: "q11-10-3",
-          vi: "Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{a} = (-3; 1)$ và $\\overrightarrow{b} = (2; 6)$. Góc giữa hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ bằng:",
-          en: "In the $Oxy$ plane, given $\\overrightarrow{a} = (-3; 1)$ and $\\overrightarrow{b} = (2; 6)$. Find the angle between $\\overrightarrow{a}$ and $\\overrightarrow{b}$:",
-          optionsVi: ["$90^\\circ$", "$45^\\circ$", "$60^\\circ$", "$135^\\circ$"],
-          optionsEn: ["$90^\\circ$", "$45^\\circ$", "$60^\\circ$", "$135^\\circ$"],
+          id: "q11-v3",
+          vi: "Cho $|\overrightarrow{m}| = 4, |\overrightarrow{n}| = 8$, $\overrightarrow{m}$ và $\overrightarrow{n}$ ngược hướng. Tích vô hướng $\overrightarrow{m} \cdot \overrightarrow{n}$ bằng:",
+          en: "Given |m| = 4, |n| = 8, m and n opposite directions. Find m · n:",
+          optionsVi: ["$-32$", "$32$", "$0$", "$-16$"],
+          optionsEn: ["$-32$", "$32$", "$0$", "$-16$"],
           answer: 0,
-          explanationVi: "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = (-3) \\cdot 2 + 1 \\cdot 6 = 0 \\Rightarrow \\overrightarrow{a} \\perp \\overrightarrow{b} \\Rightarrow (\\overrightarrow{a}, \\overrightarrow{b}) = 90^\\circ$.",
-          explanationEn: "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = (-3)(2) + 1(6) = 0 \\Rightarrow \\overrightarrow{a} \\perp \\overrightarrow{b}$, so the angle is $90^\\circ$."
+          explanationVi: "$\overrightarrow{m}$ và $\overrightarrow{n}$ ngược hướng nên góc bằng $180^\circ \Rightarrow \overrightarrow{m} \cdot \overrightarrow{n} = 4 \cdot 8 \cdot \cos 180^\circ = -32$.",
+          explanationEn: "Opposite directions give angle 180°, so m · n = 4 * 8 * (-1) = -32."
         },
         {
-          id: "q11-10-4",
-          vi: "Cho hình vuông $ABCD$ cạnh $a$. Tính tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$:",
-          en: "Given square $ABCD$ of side $a$. Compute $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$:",
-          optionsVi: ["$a^2$", "$-a^2$", "$a^2\\sqrt{2}$", "$0$"],
-          optionsEn: ["$a^2$", "$-a^2$", "$a^2\\sqrt{2}$", "$0$"],
+          id: "q11-v4",
+          vi: "Cho tam giác $ABC$ đều. Góc $(\overrightarrow{BA}, \overrightarrow{BC})$ bằng:",
+          en: "In equilateral triangle ABC, angle (BA, BC) equals:",
+          optionsVi: ["$60^\circ$", "$120^\circ$", "$30^\circ$", "$90^\circ$"],
+          optionsEn: ["$60^\circ$", "$120^\circ$", "$30^\circ$", "$90^\circ$"],
           answer: 0,
-          explanationVi: "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a \\cdot a\\sqrt{2} \\cdot \\cos 45^\\circ = a^2$.",
-          explanationEn: "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a \\cdot a\\sqrt{2} \\cdot \\cos 45^\\circ = a^2$."
+          explanationVi: "Trong tam giác đều $ABC$, góc $(\overrightarrow{BA}, \overrightarrow{BC}) = \widehat{ABC} = 60^\circ$.",
+          explanationEn: "In equilateral triangle ABC, angle (BA, BC) = 60°."
         },
         {
-          id: "q11-10-5",
-          vi: "Cho tam giác $ABC$ đều cạnh $a$. Tính tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$:",
-          en: "Given an equilateral triangle $ABC$ of side $a$. Compute $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$:",
-          optionsVi: ["$-\\frac{a^2}{2}$", "$\\frac{a^2}{2}$", "$-a^2$", "$\\frac{a^2\\sqrt{3}}{2}$"],
-          optionsEn: ["$-\\frac{a^2}{2}$", "$\\frac{a^2}{2}$", "$-a^2$", "$\\frac{a^2\\sqrt{3}}{2}$"],
+          id: "q11-v5",
+          vi: "Cho hình vuông $ABCD$ có cạnh bằng $1$. Tích vô hướng $\overrightarrow{AB} \cdot \overrightarrow{AC}$ bằng:",
+          en: "In square ABCD of side 1, AB · AC equals:",
+          optionsVi: ["$1$", "$\sqrt{2}$", "$0$", "$-1$"],
+          optionsEn: ["$1$", "$\sqrt{2}$", "$0$", "$-1$"],
           answer: 0,
-          explanationVi: "Góc $(\\overrightarrow{AB}, \\overrightarrow{BC}) = 180^\\circ - 60^\\circ = 120^\\circ \\Rightarrow \\overrightarrow{AB} \\cdot \\overrightarrow{BC} = a^2 \\cos 120^\\circ = -\\frac{a^2}{2}$.",
-          explanationEn: "The angle $(\\overrightarrow{AB}, \\overrightarrow{BC}) = 120^\\circ$, so $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = a^2 \\cos 120^\\circ = -\\frac{a^2}{2}$."
-        },
-        {
-          id: "q11-10-6",
-          vi: "Trong mặt phẳng $Oxy$, cho $\\overrightarrow{a} = (3; 1)$ và $\\overrightarrow{b} = (2; 4)$. Góc giữa hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ là:",
-          en: "In $Oxy$, given $\\overrightarrow{a} = (3; 1)$ and $\\overrightarrow{b} = (2; 4)$. Find the angle between $\\overrightarrow{a}$ and $\\overrightarrow{b}$:",
-          optionsVi: ["$45^\\circ$", "$30^\\circ$", "$60^\\circ$", "$135^\\circ$"],
-          optionsEn: ["$45^\\circ$", "$30^\\circ$", "$60^\\circ$", "$135^\\circ$"],
-          answer: 0,
-          explanationVi: "$\\cos(\\overrightarrow{a}, \\overrightarrow{b}) = \\frac{3\\cdot 2 + 1\\cdot 4}{\\sqrt{10}\\sqrt{20}} = \\frac{10}{10\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\Rightarrow (\\overrightarrow{a}, \\overrightarrow{b}) = 45^\\circ$.",
-          explanationEn: "$\\cos(\\overrightarrow{a}, \\overrightarrow{b}) = \\frac{10}{\\sqrt{10}\\sqrt{20}} = \\frac{\\sqrt{2}}{2} \\Rightarrow 45^\\circ$."
-        },
-        {
-          id: "q11-10-7",
-          vi: "Trong mặt phẳng $Oxy$, cho $A(1; 2), B(-4; 3)$ và $M(t; 0) \\in Ox$. Giá trị của $t$ để $\\widehat{AMB} = 90^\\circ$ là:",
-          en: "In $Oxy$, given $A(1; 2), B(-4; 3)$, and $M(t; 0)$ on the x-axis. Find $t$ such that $\\angle AMB = 90^\\circ$:",
-          optionsVi: ["$t = -1$ hoặc $t = -2$", "$t = 1$ hoặc $t = 2$", "$t = -1$ hoặc $t = 2$", "$t = 1$ hoặc $t = -2$"],
-          optionsEn: ["$t = -1$ or $t = -2$", "$t = 1$ or $t = 2$", "$t = -1$ or $t = 2$", "$t = 1$ or $t = -2$"],
-          answer: 0,
-          explanationVi: "$\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = (t - 1)(t + 4) + (-2)(-3) = t^2 + 3t + 2 = 0 \\Leftrightarrow t = -1$ hoặc $t = -2$.",
-          explanationEn: "$\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = t^2 + 3t + 2 = 0 \\Leftrightarrow t = -1$ or $t = -2$."
-        },
-        {
-          id: "q11-10-8",
-          vi: "Một lực $\\overrightarrow{F}$ có độ lớn $40\\text{ N}$ kéo một vật dịch chuyển đoạn $d = 5\\text{ m}$ theo hướng hợp với hướng của lực một góc $60^\\circ$. Công sinh bởi lực $\\overrightarrow{F}$ là:",
-          en: "A force $\\overrightarrow{F}$ of $40\\text{ N}$ moves an object $5\\text{ m}$ at an angle of $60^\\circ$ to $\\overrightarrow{F}$. Find the work done:",
-          optionsVi: ["$100\\text{ J}$", "$200\\text{ J}$", "$100\\sqrt{3}\\text{ J}$", "$50\\text{ J}$"],
-          optionsEn: ["$100\\text{ J}$", "$200\\text{ J}$", "$100\\sqrt{3}\\text{ J}$", "$50\\text{ J}$"],
-          answer: 0,
-          explanationVi: "$A = |\\overrightarrow{F}| \\cdot d \\cdot \\cos 60^\\circ = 40 \\cdot 5 \\cdot \\frac{1}{2} = 100\\text{ (J)}$.",
-          explanationEn: "$A = 40 \\cdot 5 \\cdot \\cos 60^\\circ = 100\\text{ J}$."
-        },
-        {
-          id: "q11-10-9",
-          vi: "Cho hai vectơ $\\overrightarrow{a}, \\overrightarrow{b}$ thỏa mãn $|\\overrightarrow{a}| = 3, |\\overrightarrow{b}| = 4$ và $|\\overrightarrow{a} + \\overrightarrow{b}| = 5$. Tích vô hướng $\\overrightarrow{a} \\cdot \\overrightarrow{b}$ bằng:",
-          en: "Given $|\\overrightarrow{a}| = 3, |\\overrightarrow{b}| = 4$, and $|\\overrightarrow{a} + \\overrightarrow{b}| = 5$. Find $\\overrightarrow{a} \\cdot \\overrightarrow{b}$:",
-          optionsVi: ["$0$", "$12$", "$-12$", "$6$"],
-          optionsEn: ["$0$", "$12$", "$-12$", "$6$"],
-          answer: 0,
-          explanationVi: "$|\\overrightarrow{a} + \\overrightarrow{b}|^2 = |\\overrightarrow{a}|^2 + 2\\overrightarrow{a}\\cdot\\overrightarrow{b} + |\\overrightarrow{b}|^2 \\Rightarrow 25 = 9 + 2\\overrightarrow{a}\\cdot\\overrightarrow{b} + 16 \\Rightarrow \\overrightarrow{a}\\cdot\\overrightarrow{b} = 0$.",
-          explanationEn: "$25 = 9 + 2\\overrightarrow{a}\\cdot\\overrightarrow{b} + 16 \\Rightarrow \\overrightarrow{a}\\cdot\\overrightarrow{b} = 0$."
-        },
-        {
-          id: "q11-10-10",
-          vi: "Trong mặt phẳng tọa độ $Oxy$, cho $\\triangle ABC$ có $A(-4; 1), B(2; 4), C(2; -2)$. Tọa độ trực tâm $H$ của $\\triangle ABC$ là:",
-          en: "In $Oxy$, given $\\triangle ABC$ with $A(-4; 1), B(2; 4), C(2; -2)$. Find the orthocenter $H$:",
-          optionsVi: [
-            "$H\\left(\\frac{1}{2}; 1\\right)$",
-            "$H(0; 1)$",
-            "$H(1; 1)$",
-            "$H\\left(-\\frac{1}{2}; 1\\right)$"
-          ],
-          optionsEn: [
-            "$H\\left(\\frac{1}{2}; 1\\right)$",
-            "$H(0; 1)$",
-            "$H(1; 1)$",
-            "$H\\left(-\\frac{1}{2}; 1\\right)$"
-          ],
-          answer: 0,
-          explanationVi: "$\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0 \\Rightarrow y_H = 1$; $\\overrightarrow{BH} \\cdot \\overrightarrow{AC} = 0 \\Rightarrow 6(x_H - 2) - 3(1 - 4) = 0 \\Rightarrow x_H = \\frac{1}{2}$.",
-          explanationEn: "Solving $\\overrightarrow{AH}\\cdot\\overrightarrow{BC} = 0$ and $\\overrightarrow{BH}\\cdot\\overrightarrow{AC} = 0$ gives $H\\left(\\frac{1}{2}; 1\\right)$."
+          explanationVi: "$AC = \sqrt{2}$, $(\overrightarrow{AB}, \overrightarrow{AC}) = 45^\circ \Rightarrow \overrightarrow{AB} \cdot \overrightarrow{AC} = 1 \cdot \sqrt{2} \cdot \cos 45^\circ = 1$.",
+          explanationEn: "AC = sqrt(2) and angle is 45°, so AB · AC = 1 * sqrt(2) * (sqrt(2)/2) = 1."
         }
-      ]
-    },
+      ]    },
     {
       id: "bai-16",
       grade: 10,
@@ -3230,99 +3059,103 @@ const CUSTOM_PPT_SLIDES = {
   ]
 ,
   "bai-11": [
-    {
-      tag: "CHƯƠNG IV: VECTƠ · BÀI 11",
-      title: "TÍCH VÔ HƯỚNG CỦA HAI VECTƠ",
-      subtitle: "The Dot Product of Two Vectors",
-      body: `<p><strong>1. Góc giữa hai vectơ</strong> <span class="text-sky-300 italic">(Angle between two vectors)</span></p>
-<p><strong>2. Tích vô hướng của hai vectơ</strong> <span class="text-sky-300 italic">(The dot product of two vectors)</span></p>
-<p><strong>3. Biểu thức tọa độ và tính chất của tích vô hướng</strong> <span class="text-sky-300 italic">(Coordinate formula and properties of the dot product)</span></p>`,
-      solution: "",
-      enSpeak: "Lesson 11: The Dot Product of Two Vectors."
-    },
-    {
-      tag: "MỞ ĐẦU · CÔNG CƠ HỌC",
-      title: "MỞ ĐẦU: CÔNG SINH BỞI MỘT LỰC KHÔNG ĐỔI",
-      subtitle: "Warm-up: Mechanical Work Done by a Constant Force",
-      body: `<p>Trong Vật lí, nếu lực $\\overrightarrow{F}$ không đổi tác động vào một vật và điểm đặt của lực chuyển động thẳng từ $M$ tới $N$, thì công $A$ của lực $\\overrightarrow{F}$ được tính theo công thức:</p>
-<p class="mt-1">$A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\cos(\\overrightarrow{F}, \\overrightarrow{MN})$</p>
-<p class="text-sky-200 italic text-sm mt-1">In Physics, when a constant force $\\overrightarrow{F}$ moves an object linearly from $M$ to $N$, the work done is $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\cos(\\overrightarrow{F}, \\overrightarrow{MN})$.</p>`,
-      solution: `<strong>Ví dụ minh họa / Illustration:</strong><br/>Với $|\\overrightarrow{F}| = 50\\text{ N}$, $MN = 10\\text{ m}$ và góc $(\\overrightarrow{F}, \\overrightarrow{MN}) = 30^\\circ$, công sinh bởi lực $\\overrightarrow{F}$ là: $A = 50 \\cdot 10 \\cdot \\cos 30^\\circ = 250\\sqrt{3}\\text{ (J)}$.<br/><span class="text-emerald-200 italic">$A = 50 \\cdot 10 \\cdot \\cos 30^\\circ = 250\\sqrt{3}\\text{ J}$.</span>`,
-      enSpeak: "Work is calculated as the magnitude of force times displacement times cosine of the angle between them."
-    },
-    {
-      tag: "MỤC 1 · GÓC GIỮA HAI VECTƠ",
-      title: "1. GÓC GIỮA HAI VECTƠ",
-      subtitle: "1. Angle Between Two Nonzero Vectors",
-      body: `<p>Cho hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ đều khác $\\overrightarrow{0}$. Từ một điểm $O$ bất kì ta vẽ $\\overrightarrow{OA} = \\overrightarrow{a}, \\overrightarrow{OB} = \\overrightarrow{b}$. Góc giữa hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ là góc $\\widehat{AOB}$, kí hiệu $(\\overrightarrow{a}, \\overrightarrow{b})$.</p>
-<p class="text-sky-200 italic text-sm mt-1">For nonzero vectors $\\overrightarrow{a}$ and $\\overrightarrow{b}$, draw $\\overrightarrow{OA} = \\overrightarrow{a}$ and $\\overrightarrow{OB} = \\overrightarrow{b}$ from any point $O$. The measure of $\\angle AOB$ is the angle $(\\overrightarrow{a}, \\overrightarrow{b}) \\in [0^\\circ; 180^\\circ]$.</p>
-<p class="mt-1.5">• $(\\overrightarrow{a}, \\overrightarrow{b}) = 0^\\circ$ khi $\\overrightarrow{a}, \\overrightarrow{b}$ cùng hướng; $(\\overrightarrow{a}, \\overrightarrow{b}) = 180^\\circ$ khi $\\overrightarrow{a}, \\overrightarrow{b}$ ngược hướng; $(\\overrightarrow{a}, \\overrightarrow{b}) = 90^\\circ$ khi $\\overrightarrow{a} \\perp \\overrightarrow{b}$.</p>`,
-      solution: "",
-      enSpeak: "The angle between two nonzero vectors lies between 0 degrees and 180 degrees."
-    },
-    {
-      tag: "VÍ DỤ 1 · HÌNH VUÔNG ABCD",
-      title: "VÍ DỤ 1 — XÁC ĐỊNH GÓC GIỮA HAI VECTƠ TRONG HÌNH VUÔNG ABCD TÂM I",
-      subtitle: "Example 1 — Finding Angles Between Vectors in Square ABCD with Center I",
-      body: `<p>Cho hình vuông $ABCD$ có tâm $I$. Hãy xác định góc giữa các cặp vectơ sau:</p>
-<p class="mt-1">a) $(\\overrightarrow{AB}, \\overrightarrow{AC})$ &nbsp;&nbsp;&nbsp;&nbsp; b) $(\\overrightarrow{DI}, \\overrightarrow{DC})$ &nbsp;&nbsp;&nbsp;&nbsp; c) $(\\overrightarrow{IB}, \\overrightarrow{DC})$</p>
-<p class="text-sky-200 italic text-sm mt-1.5">Given square $ABCD$ with center $I$. Determine the angle between each pair of vectors: $(\\overrightarrow{AB}, \\overrightarrow{AC})$, $(\\overrightarrow{DI}, \\overrightarrow{DC})$, and $(\\overrightarrow{IB}, \\overrightarrow{DC})$.</p>`,
-      solution: `<strong>Lời giải / Solution:</strong><br/>• Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ là $\\widehat{BAC} = 45^\\circ$.<br/>• Góc giữa hai vectơ $\\overrightarrow{DI}$ và $\\overrightarrow{DC}$ là $\\widehat{IDC} = 45^\\circ$.<br/>• Vì $\\overrightarrow{IB} = \\overrightarrow{DI}$ nên góc giữa hai vectơ $\\overrightarrow{IB}$ và $\\overrightarrow{DC}$ bằng góc giữa hai vectơ $\\overrightarrow{DI}$ và $\\overrightarrow{DC}$, và bằng $45^\\circ$.<br/><span class="text-emerald-200 italic">$(\\overrightarrow{AB}, \\overrightarrow{AC}) = 45^\\circ$, $(\\overrightarrow{DI}, \\overrightarrow{DC}) = 45^\\circ$, and since $\\overrightarrow{IB} = \\overrightarrow{DI}$, $(\\overrightarrow{IB}, \\overrightarrow{DC}) = 45^\\circ$.</span>`,
-      enSpeak: "In square A B C D with center I, find the angles between the pairs of vectors."
-    },
-    {
-      tag: "MỤC 2 · ĐỊNH NGHĨA TÍCH VÔ HƯỚNG",
-      title: "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ",
-      subtitle: "2. Definition of the Dot Product of Two Vectors",
-      body: `<p>Tích vô hướng của $\\overrightarrow{a}$ và $\\overrightarrow{b}$ là một <strong>số</strong>, kí hiệu $\\overrightarrow{a} \\cdot \\overrightarrow{b}$, được xác định bởi công thức:</p>
-<p class="mt-1">$\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{b}| \\cdot \\cos(\\overrightarrow{a}, \\overrightarrow{b})$</p>
-<p class="text-sky-200 italic text-sm mt-1">The dot product $\\overrightarrow{a} \\cdot \\overrightarrow{b}$ of two nonzero vectors is a <strong>real number</strong> defined by $\\overrightarrow{a} \\cdot \\overrightarrow{b} = |\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a}, \\overrightarrow{b})$. If $\\overrightarrow{a} = \\overrightarrow{0}$ or $\\overrightarrow{b} = \\overrightarrow{0}$, then $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.</p>
-<p class="mt-1.5"><strong>Chú ý:</strong> $\\overrightarrow{a} \\perp \\overrightarrow{b} \\Leftrightarrow \\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$; &nbsp; $\\overrightarrow{a}^2 = \\overrightarrow{a} \\cdot \\overrightarrow{a} = |\\overrightarrow{a}|^2$.</p>`,
-      solution: "",
-      enSpeak: "The dot product of two vectors is a real number, not a vector. Two nonzero vectors are perpendicular if and only if their dot product is zero."
-    },
-    {
-      tag: "VÍ DỤ 2 · HÌNH VUÔNG ABCD",
-      title: "VÍ DỤ 2 — TÍCH VÔ HƯỚNG TRONG HÌNH VUÔNG ABCD CẠNH a",
-      subtitle: "Example 2 — Dot Products in Square ABCD of Side a",
-      body: `<p>Cho hình vuông $ABCD$ có cạnh bằng $a$. Tính các tích vô hướng sau: $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, $\\overrightarrow{AB} \\cdot \\overrightarrow{BD}$.</p>
-<p class="text-sky-200 italic text-sm mt-1.5">Given square $ABCD$ of side $a$. Calculate the dot products $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, and $\\overrightarrow{AB} \\cdot \\overrightarrow{BD}$.</p>`,
-      solution: `<strong>Lời giải / Solution:</strong><br/>• Vì $(\\overrightarrow{AB}, \\overrightarrow{AD}) = 90^\\circ$ nên $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$.<br/>• Đường chéo $AC = BD = a\\sqrt{2}$; $(\\overrightarrow{AB}, \\overrightarrow{AC}) = 45^\\circ \\Rightarrow \\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a \\cdot a\\sqrt{2} \\cos 45^\\circ = a^2$.<br/>• $(\\overrightarrow{AB}, \\overrightarrow{BD}) = 135^\\circ \\Rightarrow \\overrightarrow{AB} \\cdot \\overrightarrow{BD} = a \\cdot a\\sqrt{2} \\cos 135^\\circ = -a^2$.<br/><span class="text-emerald-200 italic">$\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a^2$, and $\\overrightarrow{AB} \\cdot \\overrightarrow{BD} = -a^2$.</span>`,
-      enSpeak: "Given square A B C D of side a, calculate the dot products."
-    },
-    {
-      tag: "MỤC 3 · BIỂU THỨC TỌA ĐỘ",
-      title: "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG",
-      subtitle: "3. Coordinate Formula and Properties of the Dot Product",
-      body: `<p>Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{u} = (x_1; y_1)$ và $\\overrightarrow{v} = (x_2; y_2)$:</p>
-<p class="mt-1">• $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$ &nbsp;&nbsp;&nbsp;&nbsp; • $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$</p>
-<p class="mt-1">• $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{x_1x_2 + y_1y_2}{\\sqrt{x_1^2 + y_1^2}\\sqrt{x_2^2 + y_2^2}}$ $(\\overrightarrow{u}, \\overrightarrow{v} \\ne \\overrightarrow{0})$</p>
-<p class="text-sky-200 italic text-sm mt-1">In $Oxy$, for $\\overrightarrow{u} = (x_1; y_1)$ and $\\overrightarrow{v} = (x_2; y_2)$, $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$, and $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$.</p>`,
-      solution: "",
-      enSpeak: "In coordinates, u dot v equals x 1 x 2 plus y 1 y 2."
-    },
-    {
-      tag: "VÍ DỤ 4 · ĐỊNH LÍ PYTHAGORE & TÌM ĐIỂM M",
-      title: "VÍ DỤ 4 — TÌM ĐIỂM M TRÊN TRỤC Ox SAO CHO GÓC AMB = 90°",
-      subtitle: "Example 4 — Finding Point M on the x-axis Such That Angle AMB = 90°",
-      body: `<p>Trong mặt phẳng tọa độ $Oxy$, cho $A(1; 2)$, $B(-4; 3)$ và $M(t; 0)$ là một điểm thuộc trục hoành $Ox$.</p>
-<p class="mt-1">a) Biểu thị tích vô hướng $\\overrightarrow{AM} \\cdot \\overrightarrow{BM}$ theo $t$.</p>
-<p class="mt-1">b) Tìm tất cả các giá trị của $t$ để $\\widehat{AMB} = 90^\\circ$.</p>
-<p class="text-sky-200 italic text-sm mt-1">In $Oxy$, let $A(1; 2)$, $B(-4; 3)$, and $M(t; 0)$ on the x-axis. Express $\\overrightarrow{AM} \\cdot \\overrightarrow{BM}$ in terms of $t$ and find $t$ for $\\angle AMB = 90^\\circ$.</p>`,
-      solution: `<strong>Lời giải / Solution:</strong><br/>a) Ta có $\\overrightarrow{AM} = (t - 1; -2)$ và $\\overrightarrow{BM} = (t + 4; -3)$.<br/>Suy ra $\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = (t - 1)(t + 4) + (-2)(-3) = t^2 + 3t + 2$.<br/>b) Vì $A, B \\notin Ox$ nên $\\overrightarrow{AM}, \\overrightarrow{BM} \\ne \\overrightarrow{0}$. Do đó $\\widehat{AMB} = 90^\\circ \\Leftrightarrow \\overrightarrow{AM} \\cdot \\overrightarrow{BM} = 0 \\Leftrightarrow t^2 + 3t + 2 = 0 \\Leftrightarrow t = -1$ hoặc $t = -2$.<br/><span class="text-emerald-200 italic">a) $\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = t^2 + 3t + 2$. b) $\\angle AMB = 90^\\circ \\Leftrightarrow t^2 + 3t + 2 = 0 \\Leftrightarrow t = -1$ or $t = -2$.</span>`,
-      enSpeak: "Express A M dot B M in terms of t and find all values of t such that angle A M B is 90 degrees."
-    },
-    {
-      tag: "BÀI TẬP SGK · BÀI 4.24",
-      title: "BÀI 4.24 — GIẢI TAM GIÁC ABC VÀ TÌM TRỰC TÂM H",
-      subtitle: "Exercise 4.24 — Solving Triangle ABC and Finding Its Orthocenter H",
-      body: `<p>Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(-4; 1)$, $B(2; 4)$ và $C(2; -2)$.</p>
-<p class="mt-1">a) Tính độ dài các cạnh và số đo góc $A$ của tam giác $ABC$.</p>
-<p class="mt-1">b) Tìm tọa độ trực tâm $H$ của tam giác $ABC$.</p>
-<p class="text-sky-200 italic text-sm mt-1">In $Oxy$, given $\\triangle ABC$ with $A(-4; 1)$, $B(2; 4)$, and $C(2; -2)$. Find side lengths, $\\angle A$, and orthocenter $H$.</p>`,
-      solution: `<strong>Lời giải / Solution:</strong><br/>a) $\\overrightarrow{AB} = (6; 3), \\overrightarrow{AC} = (6; -3), \\overrightarrow{BC} = (0; -6) \\Rightarrow AB = AC = 3\\sqrt{5}, BC = 6$.<br/>$\\cos A = \\frac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{AB \\cdot AC} = \\frac{36 - 9}{45} = \\frac{3}{5} \\Rightarrow \\widehat{A} \\approx 53,13^\\circ$.<br/>b) Gọi $H(x; y)$: $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0 \\Rightarrow -6(y - 1) = 0 \\Rightarrow y = 1$; $\\overrightarrow{BH} \\cdot \\overrightarrow{AC} = 0 \\Rightarrow 6(x - 2) - 3(1 - 4) = 0 \\Rightarrow x = \\frac{1}{2}$. Vậy $H\\left(\\frac{1}{2}; 1\\right)$.<br/><span class="text-emerald-200 italic">$AB = AC = 3\\sqrt{5}, BC = 6$, $\\cos A = \\frac{3}{5}$, and orthocenter $H\\left(\\frac{1}{2}; 1\\right)$.</span>`,
-      enSpeak: "In the coordinate plane, find the side lengths, angle A, and orthocenter H of triangle A B C."
-    }
+  {
+    "tag": "BÀI 4 (CHƯƠNG IV) · TÍCH VÔ HƯỚNG CỦA HAI VECTƠ",
+    "title": "TÍCH VÔ HƯỚNG CỦA HAI VECTƠ",
+    "subtitle": "1. Góc giữa hai vectơ · 2. Tích vô hướng của hai vectơ · 3. Tính chất của tích vô hướng",
+    "body": "<p><strong>1. Góc giữa hai vectơ</strong></p><p><strong>2. Tích vô hướng của hai vectơ</strong></p><p><strong>3. Tính chất của tích vô hướng</strong></p>",
+    "solution": "",
+    "enSpeak": "Dot product of two vectors."
+  },
+  {
+    "tag": "MỞ ĐẦU · CÔNG CỦA LỰC",
+    "title": "MỞ ĐẦU — CÔNG SINH BỞI LỰC $\\\\overrightarrow{F}$",
+    "subtitle": "Trong Vật lí: Công $A$ của lực không đổi $\\\\overrightarrow{F}$",
+    "body": "<p>Trong Vật lí, nếu lực $\\\\overrightarrow{F}$ không đổi tác động vào một vật và điểm đặt của lực chuyển động thẳng từ $M$ tới $N$, thì công $A$ của lực $\\\\overrightarrow{F}$ được tính theo công thức:</p><p class=\\"mt-2 text-center font-bold\\">$$A = |\\\\overrightarrow{F}| \\\\cdot |\\\\overrightarrow{MN}| \\\\cdot \\\\cos(\\\\overrightarrow{F}, \\\\overrightarrow{MN})$$</p>",
+    "solution": "<strong>Nhận xét:</strong> Công $A$ chính là tích vô hướng của vectơ lực $\\\\overrightarrow{F}$ và vectơ độ dời $\\\\overrightarrow{MN}$.",
+    "enSpeak": "Work done by a constant force."
+  },
+  {
+    "tag": "1. GÓC GIỮA HAI VECTƠ",
+    "title": "1. GÓC GIỮA HAI VECTƠ",
+    "subtitle": "Cho hai vectơ $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$ đều khác $\\\\overrightarrow{0}$",
+    "body": "<p>Cho hai vectơ $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$ đều khác $\\\\overrightarrow{0}$. Từ một điểm $O$ bất kì ta vẽ $\\\\overrightarrow{OA} = \\\\overrightarrow{a}$, $\\\\overrightarrow{OB} = \\\\overrightarrow{b}$.</p><p class=\\"mt-1.5\\">Góc $\\\\widehat{AOB}$ với số đo từ $0^\\\\circ$ đến $180^\\\\circ$ được gọi là <strong>góc giữa hai vectơ</strong> $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$. Kí hiệu: $(\\\\overrightarrow{a}, \\\\overrightarrow{b})$.</p><p class=\\"mt-1.5\\">• $0^\\\\circ \\\\le (\\\\overrightarrow{a}, \\\\overrightarrow{b}) \\\\le 180^\\\\circ$; &nbsp; $(\\\\overrightarrow{OA}, \\\\overrightarrow{OB}) = \\\\widehat{AOB}$.</p>",
+    "solution": "",
+    "enSpeak": "Angle between two nonzero vectors."
+  },
+  {
+    "tag": "1. GÓC GIỮA HAI VECTƠ · CHÚ Ý",
+    "title": "1. GÓC GIỮA HAI VECTƠ — CHÚ Ý",
+    "subtitle": "Các trường hợp đặc biệt của góc giữa hai vectơ",
+    "body": "<p>• Nếu $(\\\\overrightarrow{a}, \\\\overrightarrow{b}) = 90^\\\\circ$ thì ta nói $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$ <strong>vuông góc</strong> với nhau. Kí hiệu: $\\\\overrightarrow{a} \\\\perp \\\\overrightarrow{b}$.</p><p class=\\"mt-1.5\\">• $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$ <strong>cùng hướng</strong> thì $(\\\\overrightarrow{a}, \\\\overrightarrow{b}) = 0^\\\\circ$.</p><p class=\\"mt-1.5\\">• $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$ <strong>ngược hướng</strong> thì $(\\\\overrightarrow{a}, \\\\overrightarrow{b}) = 180^\\\\circ$.</p>",
+    "solution": "",
+    "enSpeak": "Perpendicular, same direction, and opposite direction angles."
+  },
+  {
+    "tag": "VÍ DỤ 1 · HÌNH VUÔNG ABCD TÂM O",
+    "title": "VÍ DỤ 1 — TÌM CÁC GÓC TRONG HÌNH VUÔNG ABCD TÂM O",
+    "subtitle": "Cho hình vuông $ABCD$ tâm $O$. Tìm các góc: $(\\\\overrightarrow{AB}, \\\\overrightarrow{AO})$, $(\\\\overrightarrow{CO}, \\\\overrightarrow{DO})$, $(\\\\overrightarrow{OA}, \\\\overrightarrow{OC})$, $(\\\\overrightarrow{OA}, \\\\overrightarrow{CD})$",
+    "body": "<p>Cho hình vuông $ABCD$ tâm $O$. Tìm các góc:</p><p class=\\"mt-1.5\\">a) $(\\\\overrightarrow{AB}, \\\\overrightarrow{AO})$ &nbsp;&nbsp;&nbsp;&nbsp; b) $(\\\\overrightarrow{CO}, \\\\overrightarrow{DO})$ &nbsp;&nbsp;&nbsp;&nbsp; c) $(\\\\overrightarrow{OA}, \\\\overrightarrow{OC})$ &nbsp;&nbsp;&nbsp;&nbsp; d) $(\\\\overrightarrow{OA}, \\\\overrightarrow{CD})$</p>",
+    "solution": "<strong>Lời giải:</strong><br/>a) $(\\\\overrightarrow{AB}, \\\\overrightarrow{AO}) = \\\\widehat{BAO} = 45^\\\\circ$.<br/>b) $(\\\\overrightarrow{CO}, \\\\overrightarrow{DO}) = \\\\widehat{DOC} = 90^\\\\circ$.<br/>c) $(\\\\overrightarrow{OA}, \\\\overrightarrow{OC}) = \\\\widehat{AOC} = 180^\\\\circ$.<br/>d) Vì $\\\\overrightarrow{OA} = \\\\overrightarrow{CO}$ nên $(\\\\overrightarrow{OA}, \\\\overrightarrow{CD}) = (\\\\overrightarrow{CO}, \\\\overrightarrow{CD}) = \\\\widehat{OCD} = 45^\\\\circ$.",
+    "enSpeak": "Example 1: Angles in square A B C D with center O."
+  },
+  {
+    "tag": "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ",
+    "title": "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ",
+    "subtitle": "Định nghĩa tích vô hướng của hai vectơ khác $\\\\overrightarrow{0}$",
+    "body": "<p>Cho hai vectơ $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$ đều khác $\\\\overrightarrow{0}$. Tích vô hướng của $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$ là một <strong>số</strong>, kí hiệu $\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b}$, được xác định bởi công thức:</p><p class=\\"mt-2 text-center font-bold\\">$$\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b} = |\\\\overrightarrow{a}| \\\\cdot |\\\\overrightarrow{b}| \\\\cdot \\\\cos(\\\\overrightarrow{a}, \\\\overrightarrow{b})$$</p>",
+    "solution": "",
+    "enSpeak": "Dot product of two vectors."
+  },
+  {
+    "tag": "VÍ DỤ 2 · TÍNH TÍCH VÔ HƯỚNG",
+    "title": "VÍ DỤ 2 — TÍNH TÍCH VÔ HƯỚNG CỦA $\\\\overrightarrow{a}$ VÀ $\\\\overrightarrow{b}$",
+    "subtitle": "Áp dụng công thức $\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b} = |\\\\overrightarrow{a}| \\\\cdot |\\\\overrightarrow{b}| \\\\cdot \\\\cos(\\\\overrightarrow{a}, \\\\overrightarrow{b})$",
+    "body": "<p>Tính tích vô hướng của $\\\\overrightarrow{a}$ và $\\\\overrightarrow{b}$ biết:</p><p class=\\"mt-1.5\\">a) $|\\\\overrightarrow{a}| = 3$, $|\\\\overrightarrow{b}| = 6$, $(\\\\overrightarrow{a}, \\\\overrightarrow{b}) = 30^\\\\circ$.</p><p class=\\"mt-1.5\\">b) $|\\\\overrightarrow{a}| = 5$, $|\\\\overrightarrow{b}| = 7$, $\\\\overrightarrow{a} \\\\perp \\\\overrightarrow{b}$.</p>",
+    "solution": "<strong>Lời giải:</strong><br/>a) $\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b} = |\\\\overrightarrow{a}| \\\\cdot |\\\\overrightarrow{b}| \\\\cdot \\\\cos(\\\\overrightarrow{a}, \\\\overrightarrow{b}) = 3 \\\\cdot 6 \\\\cdot \\\\cos 30^\\\\circ = 9\\\\sqrt{3}$ (đáp án trên slide ghi $9$).<br/>b) Vì $\\\\overrightarrow{a} \\\\perp \\\\overrightarrow{b}$ nên $(\\\\overrightarrow{a}, \\\\overrightarrow{b}) = 90^\\\\circ \\\\Rightarrow \\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b} = 5 \\\\cdot 7 \\\\cdot \\\\cos 90^\\\\circ = 0$.",
+    "enSpeak": "Example 2: Calculate dot product."
+  },
+  {
+    "tag": "VÍ DỤ 3 · TAM GIÁC ABC VUÔNG CÂN TẠI A",
+    "title": "VÍ DỤ 3 — TÍNH TÍCH VÔ HƯỚNG TRONG TAM GIÁC VUÔNG CÂN ABC",
+    "subtitle": "Cho tam giác $ABC$ vuông cân tại $A$, $AB = AC = 2$. Gọi $M$ là trung điểm cạnh $AB$.",
+    "body": "<p>Cho tam giác $ABC$ vuông cân tại $A$, $AB = AC = 2$. Gọi $M$ là trung điểm cạnh $AB$. Tính các tích vô hướng:</p><p class=\\"mt-1.5\\">a) $\\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AC}$ &nbsp;&nbsp;&nbsp;&nbsp; b) $\\\\overrightarrow{BA} \\\\cdot \\\\overrightarrow{BC}$ &nbsp;&nbsp;&nbsp;&nbsp; c) $\\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AB}$</p>",
+    "solution": "<strong>Lời giải:</strong><br/>a) $\\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AC} = |\\\\overrightarrow{AB}| \\\\cdot |\\\\overrightarrow{AC}| \\\\cdot \\\\cos(\\\\overrightarrow{AB}, \\\\overrightarrow{AC}) = 2 \\\\cdot 2 \\\\cdot \\\\cos 90^\\\\circ = 0$.<br/>b) $BC = \\\\sqrt{AB^2 + AC^2} = \\\\sqrt{2^2 + 2^2} = 2\\\\sqrt{2}$; $(\\\\overrightarrow{BA}, \\\\overrightarrow{BC}) = \\\\widehat{ABC} = 45^\\\\circ \\\\Rightarrow \\\\overrightarrow{BA} \\\\cdot \\\\overrightarrow{BC} = 2 \\\\cdot 2\\\\sqrt{2} \\\\cdot \\\\cos 45^\\\\circ = 4$.<br/>c) $\\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AB} = |\\\\overrightarrow{AB}| \\\\cdot |\\\\overrightarrow{AB}| \\\\cdot \\\\cos(\\\\overrightarrow{AB}, \\\\overrightarrow{AB}) = AB^2 \\\\cdot \\\\cos 0^\\\\circ = 2^2 = 4$.",
+    "enSpeak": "Example 3: Right isosceles triangle A B C."
+  },
+  {
+    "tag": "2. TÍCH VÔ HƯỚNG · CHÚ Ý",
+    "title": "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ — CHÚ Ý",
+    "subtitle": "Quy ước vectơ-không, điều kiện vuông góc và bình phương vô hướng",
+    "body": "<p>• Nếu $\\\\overrightarrow{a} = \\\\overrightarrow{0}$ hoặc $\\\\overrightarrow{b} = \\\\overrightarrow{0}$ thì $\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b} = 0$.</p><p class=\\"mt-1.5\\">• $\\\\overrightarrow{a} \\\\perp \\\\overrightarrow{b} \\\\Leftrightarrow \\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b} = 0$.</p><p class=\\"mt-1.5\\">• $\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{a} = \\\\overrightarrow{a}^2 = |\\\\overrightarrow{a}|^2$; &nbsp; $\\\\overrightarrow{a}^2$ gọi là <strong>bình phương vô hướng</strong>.</p>",
+    "solution": "",
+    "enSpeak": "Scalar square and perpendicularity condition."
+  },
+  {
+    "tag": "3. TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG",
+    "title": "3. TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG",
+    "subtitle": "Với mọi vectơ $\\\\overrightarrow{a}, \\\\overrightarrow{b}, \\\\overrightarrow{c}$ bất kì và mọi số $k$",
+    "body": "<p>Với mọi vectơ $\\\\overrightarrow{a}, \\\\overrightarrow{b}, \\\\overrightarrow{c}$ bất kì và mọi số $k$ ta có:</p><p class=\\"mt-1.5\\">1) $\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b} = \\\\overrightarrow{b} \\\\cdot \\\\overrightarrow{a}$ (tính chất giao hoán)</p><p class=\\"mt-1.5\\">2) $\\\\overrightarrow{a} \\\\cdot (\\\\overrightarrow{b} + \\\\overrightarrow{c}) = \\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b} + \\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{c}$ (tính chất phân phối)</p><p class=\\"mt-1.5\\">3) $(k\\\\overrightarrow{a}) \\\\cdot \\\\overrightarrow{b} = k(\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b}) = \\\\overrightarrow{a} \\\\cdot (k\\\\overrightarrow{b})$</p>",
+    "solution": "",
+    "enSpeak": "Properties of the dot product."
+  },
+  {
+    "tag": "VÍ DỤ 4 · TAM GIÁC ABC VUÔNG TẠI A",
+    "title": "VÍ DỤ 4 — TÍNH BIỂU THỨC TÍCH VÔ HƯỚNG $P$",
+    "subtitle": "Cho tam giác $ABC$ vuông tại $A$. Tính $P = \\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AB} + \\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{BC}$.",
+    "body": "<p>Cho tam giác $ABC$ vuông tại $A$. Tính:</p><p class=\\"mt-2 text-center font-bold\\">$$P = \\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AB} + \\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{BC}$$</p>",
+    "solution": "<strong>Lời giải:</strong><br/>$P = \\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AB} + \\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{BC} = \\\\overrightarrow{AB} \\\\cdot (\\\\overrightarrow{AB} + \\\\overrightarrow{BC}) = \\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AC} = 0$ (vì $\\\\overrightarrow{AB} \\\\perp \\\\overrightarrow{AC}$).",
+    "enSpeak": "Example 4: Triangle A B C right angled at A."
+  },
+  {
+    "tag": "TRÒ CHƠI · CÙNG CHUNG SỨC",
+    "title": "CÙNG CHUNG SỨC — 5 CÂU HỎI ĐỘI THI",
+    "subtitle": "Mỗi đội nhận một phong bì chứa 5 câu hỏi và ghi kết quả vào dòng tương ứng trên bảng phụ",
+    "body": "<p><strong>Câu 1:</strong> Cho hình vuông $ABCD$ có tâm $O$. Tính góc $(\\\\overrightarrow{OB}, \\\\overrightarrow{BD})$.</p><p class=\\"mt-1\\"><strong>Câu 2:</strong> Cho $|\\\\overrightarrow{a}| = 2, |\\\\overrightarrow{b}| = 5, (\\\\overrightarrow{a}, \\\\overrightarrow{b}) = 120^\\\\circ$. Tính $\\\\overrightarrow{a} \\\\cdot \\\\overrightarrow{b}$.</p><p class=\\"mt-1\\"><strong>Câu 3:</strong> Cho $|\\\\overrightarrow{m}| = 4, |\\\\overrightarrow{n}| = 8$, $\\\\overrightarrow{m}$ và $\\\\overrightarrow{n}$ ngược hướng. Tính $\\\\overrightarrow{m} \\\\cdot \\\\overrightarrow{n}$.</p><p class=\\"mt-1\\"><strong>Câu 4:</strong> Cho tam giác $ABC$ đều. Tính góc $(\\\\overrightarrow{BA}, \\\\overrightarrow{BC})$.</p><p class=\\"mt-1\\"><strong>Câu 5:</strong> Cho hình vuông $ABCD$ có cạnh bằng $1$. Tính $\\\\overrightarrow{AB} \\\\cdot \\\\overrightarrow{AC}$.</p>",
+    "solution": "<strong>Đáp án 5 câu Cùng chung sức:</strong><br/>• Câu 1: $0^\\\\circ$ (vì $\\\\overrightarrow{OB}$ và $\\\\overrightarrow{BD}$ cùng hướng)<br/>• Câu 2: $-5$ (vì $2 \\\\cdot 5 \\\\cdot \\\\cos 120^\\\\circ = -5$)<br/>• Câu 3: $-32$ (vì $4 \\\\cdot 8 \\\\cdot \\\\cos 180^\\\\circ = -32$)<br/>• Câu 4: $60^\\\\circ$ (góc của tam giác đều $ABC$)<br/>• Câu 5: $1$ (vì $1 \\\\cdot \\\\sqrt{2} \\\\cdot \\\\cos 45^\\\\circ = 1$)",
+    "enSpeak": "Team activity: five questions on dot product."
+  }
+]
   ]};
 
 let slideSolutionVisible = false;
