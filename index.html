@@ -72,7 +72,8 @@
       background-color: #ffffff;
       box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
     }
-    .katex { font-size: 1.08em !important; }
+    .katex { font-size: 1.12em !important; }
+    .slide-stage-surface .katex { font-size: 1.25em !important; }
     .katex .accent .accent-body { width: 100% !important; }
     .katex .stretchy { width: 100% !important; min-width: 100% !important; }
     @media print {
@@ -3444,11 +3445,11 @@ function renderSlideStage() {
       <h3 class="text-xl md:text-3xl font-extrabold bg-gradient-to-r from-blue-950 via-indigo-900 to-sky-800 bg-clip-text text-transparent leading-snug tracking-tight">${s.title}</h3>
       <p class="text-sm md:text-base text-amber-700 font-bold italic">${s.subtitle}</p>
     </div>
-    <div class="slide-math-card rounded-2xl p-4 md:p-6 text-sm md:text-base text-slate-800 leading-relaxed space-y-2.5">
+    <div class="slide-math-card rounded-2xl p-5 md:p-7 text-lg md:text-2xl text-slate-800 leading-relaxed space-y-3.5">
       ${brightBody}
     </div>
     ${s.solution ? `
-      <div id="slide-solution-box" class="hidden slide-solution-card rounded-2xl p-4 md:p-5 text-sm md:text-base text-emerald-950 leading-relaxed">
+      <div id="slide-solution-box" class="hidden slide-solution-card rounded-2xl p-5 md:p-6 text-base md:text-xl text-emerald-950 leading-relaxed">
         <div class="font-extrabold text-emerald-700 uppercase text-xs tracking-wider mb-1.5">&#10004; Lời giải &amp; Đáp án chi tiết</div>
         ${brightSol}
       </div>
