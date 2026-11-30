@@ -434,24 +434,22 @@
 
         <div id="classroom-game-view" class="hidden space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <button onclick="selectGameType('bell')" id="gtype-bell" class="p-3 rounded-xl border-2 border-amber-500 bg-amber-50 text-left">
-              <div class="font-extrabold text-sm text-amber-900">&#128276; Rung Chuông Vàng (Quiz Battle)</div>
-              <div class="text-xs text-slate-600 mt-0.5">Bộ 10 câu hỏi &amp; đáp án song ngữ Việt – Anh tính điểm trực tiếp.</div>
+            <button type="button" onclick="selectGameType('bell')" id="gtype-bell" class="p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition">
+              <div class="font-extrabold text-sm text-amber-950">&#128276; Golden Bell Battle (Quiz)</div>
+              <div class="text-xs text-slate-600 mt-0.5">10 English maths questions with instant scoring &amp; explanations.</div>
             </button>
-            <button onclick="selectGameType('match')" id="gtype-match" class="p-3 rounded-xl border border-slate-200 bg-white text-left hover:border-blue-400">
-              <div class="font-extrabold text-sm text-blue-900">&#129513; Ghép Đôi Thuật Ngữ (Matching)</div>
-              <div class="text-xs text-slate-600 mt-0.5">Ghép đôi 10 thuật ngữ Toán tiếng Anh với 10 nghĩa tiếng Việt.</div>
+            <button type="button" onclick="selectGameType('match')" id="gtype-match" class="p-3.5 rounded-xl border border-slate-200 bg-white text-left hover:border-blue-400 transition">
+              <div class="font-extrabold text-sm text-blue-950">&#129513; Term Matching Challenge</div>
+              <div class="text-xs text-slate-600 mt-0.5">Match 10 English maths terms with their definitions &amp; IPA audio.</div>
             </button>
-            <button onclick="selectGameType('wheel')" id="gtype-wheel" class="p-3 rounded-xl border border-slate-200 bg-white text-left hover:border-purple-400">
-              <div class="font-extrabold text-sm text-purple-900">&#127905; Vòng Quay Gọi Tên &amp; Thử Thách</div>
-              <div class="text-xs text-slate-600 mt-0.5">Quay ngẫu nhiên chọn nhóm kết hợp 10 câu hỏi &amp; đáp án song ngữ.</div>
+            <button type="button" onclick="selectGameType('wheel')" id="gtype-wheel" class="p-3.5 rounded-xl border border-slate-200 bg-white text-left hover:border-purple-400 transition">
+              <div class="font-extrabold text-sm text-purple-950">&#127905; Spin &amp; Solve Challenge</div>
+              <div class="text-xs text-slate-600 mt-0.5">Randomly pick a team and solve 10 English vector challenges.</div>
             </button>
           </div>
 
           <div id="game-arena" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 min-h-[340px]"></div>
         </div>
-      </section>
-
       <!-- TAB 4: VIDEO TÌNH HUỐNG -->
       <section id="panel-video" class="hidden space-y-4">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 space-y-4">
@@ -3235,53 +3233,204 @@ function speakCurrentSlide() {
   if (s) speakText(s.enSpeak);
 }
 
-// Classroom Interactive Games (10 questions / 10 pairs, FULL BILINGUAL QUESTIONS & ANSWERS)
+// Classroom Interactive Games (100% English UI & Questions, KaTeX Math Rendering)
 let wheelAnsweredCount = 0;
-let wheelSelectedStudent = "Sẵn sàng!";
+let wheelSelectedStudent = "Ready!";
+
+function normalizeGameTex(raw) {
+  let s = String(raw || "");
+  // Fix any corrupted or stray backslashes/tokens such as `c` followed by `irc` -> `\circ`
+  s = s.replace(/\\?c\s*irc\b/g, "\\circ");
+  // Ensure single backslash before known LaTeX commands if a single backslash was eaten by JSON/JS
+  s = s.replace(/(^|[^\\])(overrightarrow|widehat|sqrt|frac|text|mathbf|mathbb|cos|sin|tan|perp|neq|ne|le|ge|cdot|times|triangle|Delta|alpha|beta|pi|circ|Leftrightarrow|Rightarrow|infty|approx)\b/g, (m, pre, cmd) => {
+    // Do not touch normal English words like "in", "a", "is", "to"
+    return pre + "\\" + cmd;
+  });
+  return s;
+}
+
+function renderGameMathContainer(el) {
+  if (!el) return;
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(el, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false },
+        { left: "\\[", right: "\\]", display: true }
+      ],
+      throwOnError: false
+    });
+  }
+}
 
 function getGameQuestions10(lesson) {
-  const base = [...lesson.questions];
-  const extras = DEFAULT_DATA.lessons[0].questions;
-  let i = 0;
-  while (base.length < 10) {
-    base.push(extras[i % extras.length]);
-    i++;
-  }
-  return base.slice(0, 10);
+  const englishBank = [
+    {
+      vi: "",
+      en: "In square $ABCD$ with center $O$, what is the angle $(\\overrightarrow{OB}, \\overrightarrow{BD})$?",
+      optionsVi: [],
+      optionsEn: ["$0^\\circ$", "$45^\\circ$", "$90^\\circ$", "$180^\\circ$"],
+      answer: 0,
+      expVi: "",
+      expEn: "Vectors $\\overrightarrow{OB}$ and $\\overrightarrow{BD}$ point in the same direction, so $(\\overrightarrow{OB}, \\overrightarrow{BD}) = 0^\\circ$."
+    },
+    {
+      vi: "",
+      en: "Given $|\\overrightarrow{a}| = 2$, $|\\overrightarrow{b}| = 5$, and $(\\overrightarrow{a}, \\overrightarrow{b}) = 120^\\circ$. Find the dot product $\\overrightarrow{a} \\cdot \\overrightarrow{b}$.",
+      optionsVi: [],
+      optionsEn: ["$-5$", "$5$", "$-5\\sqrt{3}$", "$5\\sqrt{3}$"],
+      answer: 0,
+      expVi: "",
+      expEn: "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = 2 \\cdot 5 \\cdot \\cos 120^\\circ = 10 \\cdot \\left(-\\frac{1}{2}\\right) = -5$."
+    },
+    {
+      vi: "",
+      en: "Given $|\\overrightarrow{m}| = 4$ and $|\\overrightarrow{n}| = 8$ with opposite directions. Find $\\overrightarrow{m} \\cdot \\overrightarrow{n}$.",
+      optionsVi: [],
+      optionsEn: ["$-32$", "$32$", "$0$", "$-16$"],
+      answer: 0,
+      expVi: "",
+      expEn: "Opposite directions mean $(\\overrightarrow{m}, \\overrightarrow{n}) = 180^\\circ$, so $\\overrightarrow{m} \\cdot \\overrightarrow{n} = 4 \\cdot 8 \\cdot \\cos 180^\\circ = -32$."
+    },
+    {
+      vi: "",
+      en: "In an equilateral triangle $ABC$, what is the angle $(\\overrightarrow{BA}, \\overrightarrow{BC})$?",
+      optionsVi: [],
+      optionsEn: ["$60^\\circ$", "$120^\\circ$", "$30^\\circ$", "$90^\\circ$"],
+      answer: 0,
+      expVi: "",
+      expEn: "Every interior angle of an equilateral triangle is $60^\\circ$, so $(\\overrightarrow{BA}, \\overrightarrow{BC}) = 60^\\circ$."
+    },
+    {
+      vi: "",
+      en: "In square $ABCD$ with side length $1$, calculate the dot product $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.",
+      optionsVi: [],
+      optionsEn: ["$1$", "$\\sqrt{2}$", "$0$", "$-1$"],
+      answer: 0,
+      expVi: "",
+      expEn: "$AC = \\sqrt{2}$ and $(\\overrightarrow{AB}, \\overrightarrow{AC}) = 45^\\circ$, so $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 1 \\cdot \\sqrt{2} \\cdot \\cos 45^\\circ = 1$."
+    },
+    {
+      vi: "",
+      en: "In right isosceles triangle $ABC$ right-angled at $A$ with $AB = AC = 2$, calculate $\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$.",
+      optionsVi: [],
+      optionsEn: ["$4$", "$0$", "$-4$", "$2\\sqrt{2}$"],
+      answer: 0,
+      expVi: "",
+      expEn: "$BC = 2\\sqrt{2}$ and $(\\overrightarrow{BA}, \\overrightarrow{BC}) = 45^\\circ$, so $\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = 2 \\cdot 2\\sqrt{2} \\cdot \\cos 45^\\circ = 4$."
+    },
+    {
+      vi: "",
+      en: "Two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ are perpendicular if and only if:",
+      optionsVi: [],
+      optionsEn: [
+        "$\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$",
+        "$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|$",
+        "$\\overrightarrow{u} \\cdot \\overrightarrow{v} = -|\\overrightarrow{u}||\\overrightarrow{v}|$",
+        "$\\overrightarrow{u} + \\overrightarrow{v} = \\overrightarrow{0}$"
+      ],
+      answer: 0,
+      expVi: "",
+      expEn: "Since $\\cos 90^\\circ = 0$, $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$."
+    },
+    {
+      vi: "",
+      en: "For any vector $\\overrightarrow{a}$, what is its scalar square $\\overrightarrow{a}^2$ equal to?",
+      optionsVi: [],
+      optionsEn: ["$|\\overrightarrow{a}|^2$", "$2|\\overrightarrow{a}|$", "$0$", "$-|\\overrightarrow{a}|^2$"],
+      answer: 0,
+      expVi: "",
+      expEn: "$\\overrightarrow{a}^2 = \\overrightarrow{a} \\cdot \\overrightarrow{a} = |\\overrightarrow{a}| \\cdot |\\overrightarrow{a}| \\cdot \\cos 0^\\circ = |\\overrightarrow{a}|^2$."
+    },
+    {
+      vi: "",
+      en: "In right triangle $ABC$ right-angled at $A$, evaluate $P = \\overrightarrow{AB} \\cdot \\overrightarrow{AB} + \\overrightarrow{AB} \\cdot \\overrightarrow{BC}$.",
+      optionsVi: [],
+      optionsEn: ["$0$", "$AB^2$", "$AC^2$", "$2AB^2$"],
+      answer: 0,
+      expVi: "",
+      expEn: "$P = \\overrightarrow{AB} \\cdot (\\overrightarrow{AB} + \\overrightarrow{BC}) = \\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 0$ because $\\overrightarrow{AB} \\perp \\overrightarrow{AC}$."
+    },
+    {
+      vi: "",
+      en: "A constant force $\\overrightarrow{F}$ moves an object along $\\overrightarrow{MN}$. Which formula gives the work $A$?",
+      optionsVi: [],
+      optionsEn: [
+        "$A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\cos(\\overrightarrow{F}, \\overrightarrow{MN})$",
+        "$A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\sin(\\overrightarrow{F}, \\overrightarrow{MN})$",
+        "$A = |\\overrightarrow{F}| + |\\overrightarrow{MN}|$",
+        "$A = \\frac{|\\overrightarrow{F}|}{|\\overrightarrow{MN}|}$"
+      ],
+      answer: 0,
+      expVi: "",
+      expEn: "Work $A$ equals the dot product of force vector $\\overrightarrow{F}$ and displacement vector $\\overrightarrow{MN}$."
+    }
+  ];
+
+  const base = (lesson && lesson.id === "bai-11") ? [] : [...(lesson?.questions || [])];
+  const combined = [...base, ...englishBank];
+  return combined.slice(0, 10).map(q => {
+    const enPrompt = normalizeGameTex(q.en || q.vi || "");
+    const rawOpts = (q.optionsEn && q.optionsEn.length === 4) ? q.optionsEn : (q.optionsVi || q.options || []);
+    return {
+      en: enPrompt,
+      options: rawOpts.map(o => normalizeGameTex(o)),
+      answer: Number(q.answer) || 0,
+      expEn: normalizeGameTex(q.expEn || q.explanationEn || q.explanationVi || q.explanation || "")
+    };
+  });
 }
 
 function getGameVocab10(lesson) {
-  const base = [...lesson.vocab];
-  const extras = DEFAULT_DATA.lessons[0].vocab;
-  let i = 0;
-  while (base.length < 10) {
-    if (!base.some(v => v.term === extras[i % extras.length].term)) {
-      base.push(extras[i % extras.length]);
+  const defaultEnVocab = [
+    { term: "dot product", ipa: "/dɒt ˈprɒdʌkt/", meaning: "scalar product of two vectors: $|\\overrightarrow{a}||\\overrightarrow{b}|\\cos(\\overrightarrow{a},\\overrightarrow{b})$" },
+    { term: "angle between vectors", ipa: "/ˈæŋɡl bɪˈtwiːn ˈvektərz/", meaning: "measure of $\\widehat{AOB}$ from $0^\\circ$ to $180^\\circ$" },
+    { term: "perpendicular vectors", ipa: "/ˌpɜːpənˈdɪkjələr ˈvektərz/", meaning: "nonzero vectors whose dot product equals $0$" },
+    { term: "scalar square", ipa: "/ˈskeɪlər skweər/", meaning: "$\\overrightarrow{a}^2 = \\overrightarrow{a} \\cdot \\overrightarrow{a} = |\\overrightarrow{a}|^2$" },
+    { term: "same direction", ipa: "/seɪm dəˈrekʃn/", meaning: "angle between two nonzero vectors is $0^\\circ$" },
+    { term: "opposite direction", ipa: "/ˈɒpəzɪt dəˈrekʃn/", meaning: "angle between two nonzero vectors is $180^\\circ$" },
+    { term: "commutative property", ipa: "/kəˈmjuːtətɪv ˈprɒpərti/", meaning: "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = \\overrightarrow{b} \\cdot \\overrightarrow{a}$" },
+    { term: "distributive property", ipa: "/dɪˈstrɪbjətɪv ˈprɒpərti/", meaning: "$\\overrightarrow{a} \\cdot (\\overrightarrow{b} + \\overrightarrow{c}) = \\overrightarrow{a} \\cdot \\overrightarrow{b} + \\overrightarrow{a} \\cdot \\overrightarrow{c}$" },
+    { term: "work done by a force", ipa: "/wɜːk dʌn baɪ ə fɔːrs/", meaning: "$A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\cos(\\overrightarrow{F}, \\overrightarrow{MN})$" },
+    { term: "magnitude", ipa: "/ˈmæɡnɪtjuːd/", meaning: "length of a vector, denoted $|\\overrightarrow{a}|$" }
+  ];
+  const base = [...(lesson?.vocab || [])];
+  for (const item of defaultEnVocab) {
+    if (base.length >= 10) break;
+    if (!base.some(v => v.term.toLowerCase() === item.term.toLowerCase())) {
+      base.push(item);
     }
-    i++;
   }
-  return base.slice(0, 10);
+  return base.slice(0, 10).map(v => ({
+    term: v.term,
+    ipa: v.ipa || `/${v.term}/`,
+    meaning: normalizeGameTex(v.meaningEn || v.meaning || "")
+  }));
 }
 
 function selectGameType(type) {
   activeGame = type;
   ["bell", "match", "wheel"].forEach(t => {
     const el = document.getElementById(`gtype-${t}`);
-    el.className = t === type
-      ? "p-3 rounded-xl border-2 border-amber-500 bg-amber-50 text-left"
-      : "p-3 rounded-xl border border-slate-200 bg-white text-left hover:border-blue-400";
+    if (el) {
+      el.className = t === type
+        ? "p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition"
+        : "p-3.5 rounded-xl border border-slate-200 bg-white text-left hover:border-blue-400 transition";
+    }
   });
   gameQuestionIdx = 0;
   gameScore = 0;
   matchedPairs = [];
   selectedMatchEn = null;
   wheelAnsweredCount = 0;
-  wheelSelectedStudent = "Sẵn sàng!";
+  wheelSelectedStudent = "Ready!";
   renderGameArena();
 }
 
 function renderGameArena() {
   const arena = document.getElementById("game-arena");
+  if (!arena) return;
   const lesson = getLesson();
 
   if (activeGame === "bell") {
@@ -3290,10 +3439,10 @@ function renderGameArena() {
       arena.innerHTML = `
         <div class="text-center py-8 space-y-4">
           <div class="text-5xl">&#127942;</div>
-          <h4 class="text-2xl font-extrabold text-amber-700">CHÚC MỪNG HOÀN THÀNH 10/10 CÂU RUNG CHUÔNG VÀNG!</h4>
-          <p class="text-lg font-bold text-blue-950">Tổng điểm đạt được: <span class="text-emerald-600 text-2xl">${gameScore} / 1000 điểm</span></p>
-          <button onclick="selectGameType('bell')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow">
-            &#8635; Chơi lại từ đầu (10 câu)
+          <h4 class="text-2xl font-extrabold text-amber-700">GOLDEN BELL CHALLENGE COMPLETED!</h4>
+          <p class="text-lg font-bold text-blue-950">Total Score: <span class="text-emerald-600 text-2xl">${gameScore} / 1000 pts</span></p>
+          <button type="button" onclick="selectGameType('bell')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow">
+            &#8635; Play Again (10 Questions)
           </button>
         </div>
       `;
@@ -3301,29 +3450,25 @@ function renderGameArena() {
     }
 
     const q = qList[gameQuestionIdx];
-    const opts = getQuestionOptions(q);
     arena.innerHTML = `
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-100 px-4 py-2.5 rounded-xl">
-          <span class="font-extrabold text-amber-900 text-sm">&#128276; RUNG CHUÔNG VÀNG – CÂU ${gameQuestionIdx + 1} / ${qList.length}</span>
+          <span class="font-extrabold text-amber-950 text-sm">&#128276; GOLDEN BELL BATTLE &middot; QUESTION ${gameQuestionIdx + 1} / ${qList.length}</span>
           <div class="flex items-center gap-3">
-            <span class="font-extrabold text-blue-900 text-sm">Điểm: ${gameScore}</span>
-            <button onclick="selectGameType('bell')" class="text-xs bg-white border border-amber-300 text-amber-900 px-2.5 py-1 rounded font-bold">Làm lại</button>
+            <span class="font-extrabold text-blue-950 text-sm">Score: ${gameScore}</span>
+            <button type="button" onclick="speakText(\`${q.en.replace(/"/g, "'").replace(/\$/g, "")}\`)" class="text-xs bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded font-bold">&#128266; Read Aloud</button>
+            <button type="button" onclick="selectGameType('bell')" class="text-xs bg-white border border-amber-300 text-amber-950 px-2.5 py-1 rounded font-bold">Restart</button>
           </div>
         </div>
-        <div class="p-4 bg-slate-900 text-white rounded-xl space-y-1.5">
-          <p class="text-base md:text-lg font-bold">${q.vi}</p>
-          <p class="text-xs text-amber-300 italic">${q.en || ""}</p>
+        <div class="p-4 bg-slate-900 text-white rounded-xl">
+          <p class="text-base md:text-lg font-bold leading-relaxed">${q.en}</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${opts.map((opt, idx) => `
-            <button onclick="answerBellGame(${idx})"
-              class="p-3.5 text-left rounded-xl border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50 text-sm transition flex items-start gap-2.5">
+          ${q.options.map((opt, idx) => `
+            <button type="button" onclick="answerBellGame(${idx})"
+              class="p-3.5 text-left rounded-xl border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50 text-sm transition flex items-center gap-3">
               <span class="inline-block w-7 h-7 rounded-full bg-blue-900 text-white text-center leading-7 font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>
-              <div>
-                <div class="font-bold text-slate-900">${opt.vi}</div>
-                ${opt.en ? `<div class="text-xs text-blue-700 italic mt-0.5">${opt.en}</div>` : ""}
-              </div>
+              <span class="font-bold text-slate-900">${opt}</span>
             </button>
           `).join("")}
         </div>
@@ -3332,21 +3477,21 @@ function renderGameArena() {
     `;
   } else if (activeGame === "match") {
     const items = getGameVocab10(lesson);
-    const shuffledVi = [...items].sort((a, b) => a.meaning.localeCompare(b.meaning));
+    const shuffledDefs = [...items].sort((a, b) => a.meaning.localeCompare(b.meaning));
     const finished = matchedPairs.length === items.length;
 
     arena.innerHTML = `
       <div class="space-y-4">
         <div class="flex flex-wrap justify-between items-center gap-2 bg-blue-50 px-4 py-2.5 rounded-xl border border-blue-200">
-          <h4 class="font-extrabold text-blue-950 text-sm">&#129513; Ghép 10 cặp Thuật ngữ Tiếng Anh (cột trái) với Nghĩa Tiếng Việt (cột phải)</h4>
+          <h4 class="font-extrabold text-blue-950 text-sm">&#129513; Match 10 Maths Terms (Left) with Their Definitions (Right)</h4>
           <div class="flex items-center gap-3">
-            <span class="text-xs font-extrabold text-emerald-700 bg-white px-3 py-1 rounded-full border border-emerald-300">Đã ghép đúng: ${matchedPairs.length} / ${items.length} cặp</span>
-            <button onclick="selectGameType('match')" class="text-xs bg-blue-600 text-white px-2.5 py-1 rounded font-bold">Chơi lại</button>
+            <span class="text-xs font-extrabold text-emerald-700 bg-white px-3 py-1 rounded-full border border-emerald-300">Matched: ${matchedPairs.length} / ${items.length}</span>
+            <button type="button" onclick="selectGameType('match')" class="text-xs bg-blue-600 text-white px-2.5 py-1 rounded font-bold">Reset</button>
           </div>
         </div>
         ${finished ? `
-          <div class="p-4 bg-emerald-50 border-2 border-emerald-400 rounded-xl text-center space-y-2">
-            <p class="text-base font-extrabold text-emerald-800">&#127881; Xuất sắc! Bạn đã ghép chính xác toàn bộ 10/10 thuật ngữ Toán tiếng Anh!</p>
+          <div class="p-4 bg-emerald-50 border-2 border-emerald-400 rounded-xl text-center">
+            <p class="text-base font-extrabold text-emerald-800">&#127881; Great job! You matched all 10/10 English maths terms!</p>
           </div>
         ` : ""}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -3355,7 +3500,7 @@ function renderGameArena() {
               const done = matchedPairs.includes(v.term);
               const sel = selectedMatchEn === v.term;
               return `
-                <button ${done ? "disabled" : ""} onclick="pickMatchEn('${v.term.replace(/'/g, "\\'")}')"
+                <button type="button" ${done ? "disabled" : ""} onclick="pickMatchEn('${v.term.replace(/'/g, "\\'")}')"
                   class="w-full p-2.5 rounded-xl border text-left text-xs font-bold transition flex items-center justify-between ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-60' : sel ? 'bg-amber-100 border-amber-500 text-amber-950 ring-2 ring-amber-400' : 'bg-white border-slate-300 hover:bg-blue-50'}">
                   <span><span class="text-slate-400 mr-1">${i + 1}.</span> ${v.term} <span class="font-mono text-rose-700 font-normal">${v.ipa}</span></span>
                   <span>&#128266;</span>
@@ -3364,10 +3509,10 @@ function renderGameArena() {
             }).join("")}
           </div>
           <div class="space-y-1.5">
-            ${shuffledVi.map((v, i) => {
+            ${shuffledDefs.map((v, i) => {
               const done = matchedPairs.includes(v.term);
               return `
-                <button ${done ? "disabled" : ""} onclick="pickMatchVi('${v.term.replace(/'/g, "\\'")}')"
+                <button type="button" ${done ? "disabled" : ""} onclick="pickMatchVi('${v.term.replace(/'/g, "\\'")}')"
                   class="w-full p-2.5 rounded-xl border text-left text-xs font-semibold transition ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-60' : 'bg-slate-50 border-slate-300 hover:bg-blue-50'}">
                   <span class="text-blue-700 font-bold mr-1">${String.fromCharCode(65 + i)}.</span> ${v.meaning}
                 </button>
@@ -3380,12 +3525,11 @@ function renderGameArena() {
   } else {
     const qList = getGameQuestions10(lesson);
     const q = qList[wheelAnsweredCount % qList.length];
-    const opts = getQuestionOptions(q);
     arena.innerHTML = `
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-50 px-4 py-2.5 rounded-xl border border-purple-200">
-          <h4 class="font-extrabold text-purple-950 text-sm">&#127905; Vòng Quay Ngẫu Nhiên &amp; Ngân Hàng 10 Câu Thử Thách Song Ngữ</h4>
-          <span class="text-xs font-extrabold text-purple-800 bg-white px-3 py-1 rounded-full border border-purple-300">Câu hỏi số: ${(wheelAnsweredCount % qList.length) + 1} / ${qList.length}</span>
+          <h4 class="font-extrabold text-purple-950 text-sm">&#127905; Random Team Spinner &amp; 10-Question Maths Challenge</h4>
+          <span class="text-xs font-extrabold text-purple-800 bg-white px-3 py-1 rounded-full border border-purple-300">Question: ${(wheelAnsweredCount % qList.length) + 1} / ${qList.length}</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -3393,23 +3537,22 @@ function renderGameArena() {
             <div id="wheel-result" class="w-40 h-40 rounded-full border-8 border-purple-600 bg-white flex items-center justify-center text-base font-extrabold text-purple-950 shadow-inner px-3">
               ${wheelSelectedStudent}
             </div>
-            <button onclick="spinStudentWheel()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-5 py-2.5 rounded-full shadow">
-              &#127905; Quay chọn nhóm &amp; Mở câu hỏi
+            <button type="button" onclick="spinStudentWheel()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-5 py-2.5 rounded-full shadow">
+              &#127905; Spin Team &amp; Next Question
             </button>
           </div>
 
           <div class="md:col-span-8 space-y-3">
             <div class="p-4 bg-slate-900 text-white rounded-xl space-y-1">
-              <span class="text-[11px] font-bold uppercase text-amber-400">Thử thách ${(wheelAnsweredCount % qList.length) + 1}/10 dành cho: ${wheelSelectedStudent}</span>
-              <p class="text-sm md:text-base font-bold">${q.vi}</p>
-              <p class="text-xs text-amber-300 italic">${q.en || ""}</p>
+              <span class="text-[11px] font-bold uppercase text-amber-400">Challenge ${(wheelAnsweredCount % qList.length) + 1}/10 for: ${wheelSelectedStudent}</span>
+              <p class="text-sm md:text-base font-bold leading-relaxed">${q.en}</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${opts.map((opt, idx) => `
-                <button onclick="answerWheelGame(${idx})"
-                  class="p-2.5 text-left rounded-xl border border-slate-300 hover:border-purple-600 hover:bg-purple-50 text-xs transition">
-                  <div class="font-bold text-slate-900"><strong class="text-purple-900">${String.fromCharCode(65 + idx)}.</strong> ${opt.vi}</div>
-                  ${opt.en ? `<div class="text-[11px] text-blue-700 italic mt-0.5">${opt.en}</div>` : ""}
+              ${q.options.map((opt, idx) => `
+                <button type="button" onclick="answerWheelGame(${idx})"
+                  class="p-2.5 text-left rounded-xl border border-slate-300 hover:border-purple-600 hover:bg-purple-50 text-xs transition flex items-center gap-2">
+                  <strong class="text-purple-900">${String.fromCharCode(65 + idx)}.</strong>
+                  <span class="font-bold text-slate-900">${opt}</span>
                 </button>
               `).join("")}
             </div>
@@ -3419,7 +3562,7 @@ function renderGameArena() {
       </div>
     `;
   }
-  renderMath();
+  renderGameMathContainer(arena);
 }
 
 function answerBellGame(optIdx) {
@@ -3427,19 +3570,18 @@ function answerBellGame(optIdx) {
   const qList = getGameQuestions10(lesson);
   const q = qList[gameQuestionIdx];
   const st = document.getElementById("bell-status");
-  const expVi = q.explanationVi || q.explanation || "";
-  const expEn = q.explanationEn || "";
+  if (!st || !q) return;
   if (optIdx === q.answer) {
     gameScore += 100;
-    st.innerHTML = `<span class="text-emerald-600">&#127881; Tuyệt vời / Correct! +100 điểm. ${expVi} ${expEn ? `(${expEn})` : ""}</span>`;
+    st.innerHTML = `<span class="text-emerald-700">&#127881; Correct! +100 pts. ${q.expEn}</span>`;
   } else {
-    st.innerHTML = `<span class="text-rose-600">&#10060; Rất tiếc / Incorrect! Đáp án đúng là ${String.fromCharCode(65 + q.answer)}. ${expVi}</span>`;
+    st.innerHTML = `<span class="text-rose-700">&#10060; Incorrect! Correct answer: ${String.fromCharCode(65 + q.answer)}. ${q.expEn}</span>`;
   }
-  renderMath();
+  renderGameMathContainer(st);
   setTimeout(() => {
     gameQuestionIdx++;
     renderGameArena();
-  }, 1600);
+  }, 1800);
 }
 
 function answerWheelGame(optIdx) {
@@ -3447,15 +3589,17 @@ function answerWheelGame(optIdx) {
   const qList = getGameQuestions10(lesson);
   const q = qList[wheelAnsweredCount % qList.length];
   const st = document.getElementById("wheel-q-status");
+  if (!st || !q) return;
   if (optIdx === q.answer) {
-    st.innerHTML = `<span class="text-emerald-600">&#127881; Chính xác / Correct! Chúc mừng ${wheelSelectedStudent}!</span>`;
+    st.innerHTML = `<span class="text-emerald-700">&#127881; Correct! Well done, ${wheelSelectedStudent}! ${q.expEn}</span>`;
   } else {
-    st.innerHTML = `<span class="text-rose-600">&#10060; Chưa chính xác / Incorrect! Đáp án đúng là ${String.fromCharCode(65 + q.answer)}.</span>`;
+    st.innerHTML = `<span class="text-rose-700">&#10060; Not quite! Answer: ${String.fromCharCode(65 + q.answer)}. ${q.expEn}</span>`;
   }
+  renderGameMathContainer(st);
   setTimeout(() => {
     wheelAnsweredCount++;
     renderGameArena();
-  }, 1500);
+  }, 1700);
 }
 
 function pickMatchEn(term) {
@@ -3466,29 +3610,29 @@ function pickMatchEn(term) {
 
 function pickMatchVi(term) {
   if (!selectedMatchEn) {
-    showToast("Hãy chọn một thuật ngữ tiếng Anh ở cột bên trái trước!");
+    showToast("Select an English maths term on the left first!");
     return;
   }
   if (selectedMatchEn === term) {
     matchedPairs.push(term);
     selectedMatchEn = null;
-    showToast("Chính xác!");
+    showToast("Matched!");
   } else {
-    showToast("Chưa khớp, hãy thử lại!");
+    showToast("Not a match, try again!");
   }
   renderGameArena();
 }
 
 function spinStudentWheel() {
   const groups = [
-    "Nhóm 1 (Team Alpha)", "Nhóm 2 (Team Beta)", "Nhóm 3 (Team Gamma)",
-    "Nhóm 4 (Team Delta)", "Nhóm 5 (Team Omega)", "Nhóm 6 (Team Sigma)",
-    "Tổ 1 - Bàn đầu", "Tổ 2 - Bàn giữa", "Tổ 3 - Bàn cuối", "Xung phong cả lớp"
+    "Team Alpha", "Team Beta", "Team Gamma",
+    "Team Delta", "Team Omega", "Team Sigma",
+    "Row 1", "Row 2", "Row 3", "Whole Class"
   ];
   const box = document.getElementById("wheel-result");
   let count = 0;
   const timer = setInterval(() => {
-    box.textContent = groups[count % groups.length];
+    if (box) box.textContent = groups[count % groups.length];
     count++;
     if (count > 14) {
       clearInterval(timer);
