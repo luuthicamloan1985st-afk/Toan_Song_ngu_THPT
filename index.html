@@ -159,6 +159,51 @@
       }
     }
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+    /* Fullscreen & Enlarged Classroom Game Typography */
+    #classroom-game-view:fullscreen {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #fefce8 100%);
+      padding: 28px 36px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+    #classroom-game-view:fullscreen #game-arena {
+      flex: 1;
+      min-height: 75vh;
+      padding: 28px 32px;
+      border-radius: 20px;
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.18);
+    }
+    .game-stage-enlarged {
+      font-size: 1.08em;
+    }
+    #classroom-game-view:fullscreen .game-stage-enlarged .katex,
+    .game-enlarged-active .katex {
+      font-size: 1.45em !important;
+    }
+    #classroom-game-view:fullscreen .game-question-box {
+      padding: 24px 28px !important;
+    }
+    #classroom-game-view:fullscreen .game-question-text {
+      font-size: 1.65rem !important;
+      line-height: 1.45 !important;
+    }
+    #classroom-game-view:fullscreen .game-option-btn {
+      padding: 18px 20px !important;
+      font-size: 1.25rem !important;
+    }
+    #classroom-game-view:fullscreen .game-match-btn {
+      padding: 14px 18px !important;
+      font-size: 1.15rem !important;
+    }
+    #classroom-game-view:fullscreen .game-wheel-circle {
+      width: 220px !important;
+      height: 220px !important;
+      font-size: 1.6rem !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -434,22 +479,40 @@
         </div>
 
         <div id="classroom-game-view" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+            <div class="flex items-center gap-2 text-xs md:text-sm font-extrabold text-blue-950">
+              <span>&#127918; TRÒ CHƠI TƯƠNG TÁC LỚP HỌC</span>
+              <span id="game-fullscreen-badge" class="hidden bg-amber-400 text-slate-950 text-[11px] px-2.5 py-0.5 rounded-full font-extrabold">FULLSCREEN MODE</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="adjustGameFontSize(-1)" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition" title="Thu nhỏ chữ">
+                A-
+              </button>
+              <button type="button" onclick="adjustGameFontSize(1)" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition" title="Phóng to chữ">
+                A+
+              </button>
+              <button type="button" id="btn-game-fullscreen" onclick="toggleGameFullscreen()" class="bg-blue-700 hover:bg-blue-800 text-white px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-extrabold shadow-xs transition flex items-center gap-1.5">
+                <span>&#9974;</span> <span id="lbl-game-fullscreen">Toàn màn hình (Fullscreen)</span>
+              </button>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <button type="button" onclick="selectGameType('bell')" id="gtype-bell" class="p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition">
-              <div class="font-extrabold text-sm text-amber-950">&#128276; Golden Bell Battle (Quiz)</div>
-              <div class="text-xs text-slate-600 mt-0.5">10 English maths questions with instant scoring &amp; explanations.</div>
+              <div class="font-extrabold text-sm md:text-base text-amber-950">&#128276; Golden Bell Battle (Quiz)</div>
+              <div class="text-xs md:text-sm text-slate-600 mt-0.5">10 English maths questions with instant scoring &amp; explanations.</div>
             </button>
             <button type="button" onclick="selectGameType('match')" id="gtype-match" class="p-3.5 rounded-xl border border-slate-200 bg-white text-left hover:border-blue-400 transition">
-              <div class="font-extrabold text-sm text-blue-950">&#129513; Term Matching Challenge</div>
-              <div class="text-xs text-slate-600 mt-0.5">Match 10 English maths terms with their definitions &amp; IPA audio.</div>
+              <div class="font-extrabold text-sm md:text-base text-blue-950">&#129513; Term Matching Challenge</div>
+              <div class="text-xs md:text-sm text-slate-600 mt-0.5">Match 10 English maths terms with their definitions &amp; IPA audio.</div>
             </button>
             <button type="button" onclick="selectGameType('wheel')" id="gtype-wheel" class="p-3.5 rounded-xl border border-slate-200 bg-white text-left hover:border-purple-400 transition">
-              <div class="font-extrabold text-sm text-purple-950">&#127905; Spin &amp; Solve Challenge</div>
-              <div class="text-xs text-slate-600 mt-0.5">Randomly pick a team and solve 10 English vector challenges.</div>
+              <div class="font-extrabold text-sm md:text-base text-purple-950">&#127905; Spin &amp; Solve Challenge</div>
+              <div class="text-xs md:text-sm text-slate-600 mt-0.5">Randomly pick a team and solve 10 English vector challenges.</div>
             </button>
           </div>
 
-          <div id="game-arena" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 min-h-[340px]"></div>
+          <div id="game-arena" class="game-stage-enlarged bg-white rounded-xl shadow-sm border border-slate-200 p-5 md:p-7 min-h-[420px]"></div>
         </div>
       </section>
 
@@ -2651,20 +2714,72 @@ function selectGameType(type) {
   renderGameArena();
 }
 
+let gameFontScale = 1.15;
+
+function toggleGameFullscreen() {
+  const el = document.getElementById("classroom-game-view");
+  if (!el) return;
+  if (!document.fullscreenElement) {
+    el.requestFullscreen().catch(() => {
+      el.classList.toggle("fixed");
+      el.classList.toggle("inset-0");
+      el.classList.toggle("z-50");
+      el.classList.toggle("overflow-y-auto");
+      el.classList.toggle("bg-slate-50");
+      el.classList.toggle("p-6");
+      updateGameFullscreenUI();
+    });
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+function updateGameFullscreenUI() {
+  const el = document.getElementById("classroom-game-view");
+  const isFs = Boolean(document.fullscreenElement === el || (el && el.classList.contains("fixed")));
+  const lbl = document.getElementById("lbl-game-fullscreen");
+  const badge = document.getElementById("game-fullscreen-badge");
+  if (lbl) lbl.textContent = isFs ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình (Fullscreen)";
+  if (badge) badge.classList.toggle("hidden", !isFs);
+  if (isFs && gameFontScale < 1.3) {
+    gameFontScale = 1.35;
+  } else if (!isFs && gameFontScale > 1.2) {
+    gameFontScale = 1.15;
+  }
+  applyGameFontScale();
+}
+
+function adjustGameFontSize(delta) {
+  gameFontScale = Math.max(0.95, Math.min(1.7, Number((gameFontScale + delta * 0.1).toFixed(2))));
+  applyGameFontScale();
+  showToast(`Cỡ chữ trò chơi: ${Math.round(gameFontScale * 100)}%`);
+}
+
+function applyGameFontScale() {
+  const arena = document.getElementById("game-arena");
+  if (arena) {
+    arena.style.fontSize = `${gameFontScale}rem`;
+    arena.classList.toggle("game-enlarged-active", gameFontScale >= 1.25);
+  }
+}
+
+document.addEventListener("fullscreenchange", updateGameFullscreenUI);
+
 function renderGameArena() {
   const arena = document.getElementById("game-arena");
   if (!arena) return;
+  applyGameFontScale();
   const lesson = getLesson();
 
   if (activeGame === "bell") {
     const qList = getGameQuestions10(lesson);
     if (gameQuestionIdx >= qList.length) {
       arena.innerHTML = `
-        <div class="text-center py-8 space-y-4">
-          <div class="text-5xl">&#127942;</div>
-          <h4 class="text-2xl font-extrabold text-amber-700">GOLDEN BELL CHALLENGE COMPLETED!</h4>
-          <p class="text-lg font-bold text-blue-950">Total Score: <span class="text-emerald-600 text-2xl">${gameScore} / 1000 pts</span></p>
-          <button type="button" onclick="selectGameType('bell')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow">
+        <div class="text-center py-8 space-y-5">
+          <div class="text-6xl">&#127942;</div>
+          <h4 class="text-2xl md:text-4xl font-extrabold text-amber-700">GOLDEN BELL CHALLENGE COMPLETED!</h4>
+          <p class="text-xl md:text-2xl font-bold text-blue-950">Total Score: <span class="text-emerald-600 text-2xl md:text-4xl">${gameScore} / 1000 pts</span></p>
+          <button type="button" onclick="selectGameType('bell')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm md:text-base px-7 py-3 rounded-xl shadow">
             &#8635; Play Again (10 Questions)
           </button>
         </div>
@@ -2674,28 +2789,28 @@ function renderGameArena() {
 
     const q = qList[gameQuestionIdx];
     arena.innerHTML = `
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-100 px-4 py-2.5 rounded-xl">
-          <span class="font-extrabold text-amber-950 text-sm">&#128276; GOLDEN BELL BATTLE &middot; QUESTION ${gameQuestionIdx + 1} / ${qList.length}</span>
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-100 px-4 py-3 rounded-xl">
+          <span class="font-extrabold text-amber-950 text-sm md:text-lg">&#128276; GOLDEN BELL BATTLE &middot; QUESTION ${gameQuestionIdx + 1} / ${qList.length}</span>
           <div class="flex items-center gap-3">
-            <span class="font-extrabold text-blue-950 text-sm">Score: ${gameScore}</span>
-            <button type="button" onclick="speakText(\`${q.en.replace(/"/g, "'").replace(/\$/g, "")}\`)" class="text-xs bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded font-bold">&#128266; Read Aloud</button>
-            <button type="button" onclick="selectGameType('bell')" class="text-xs bg-white border border-amber-300 text-amber-950 px-2.5 py-1 rounded font-bold">Restart</button>
+            <span class="font-extrabold text-blue-950 text-sm md:text-lg">Score: ${gameScore}</span>
+            <button type="button" onclick="speakText(\`${q.en.replace(/"/g, "'").replace(/\$/g, "")}\`)" class="text-xs md:text-sm bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 rounded-lg font-bold">&#128266; Read Aloud</button>
+            <button type="button" onclick="selectGameType('bell')" class="text-xs md:text-sm bg-white border border-amber-300 text-amber-950 px-3 py-1.5 rounded-lg font-bold">Restart</button>
           </div>
         </div>
-        <div class="p-4 bg-slate-900 text-white rounded-xl">
-          <p class="text-base md:text-lg font-bold leading-relaxed">${q.en}</p>
+        <div class="game-question-box p-5 md:p-6 bg-slate-900 text-white rounded-2xl">
+          <p class="game-question-text text-lg md:text-2xl font-bold leading-relaxed">${q.en}</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           ${q.options.map((opt, idx) => `
             <button type="button" onclick="answerBellGame(${idx})"
-              class="p-3.5 text-left rounded-xl border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50 text-sm transition flex items-center gap-3">
-              <span class="inline-block w-7 h-7 rounded-full bg-blue-900 text-white text-center leading-7 font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>
+              class="game-option-btn p-4 text-left rounded-xl border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50 text-base md:text-lg transition flex items-center gap-3.5">
+              <span class="inline-block w-8 h-8 md:w-9 md:h-9 rounded-full bg-blue-900 text-white text-center leading-8 md:leading-9 font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>
               <span class="font-bold text-slate-900">${opt}</span>
             </button>
           `).join("")}
         </div>
-        <div id="bell-status" class="text-sm font-bold text-center min-h-[24px]"></div>
+        <div id="bell-status" class="text-base md:text-xl font-bold text-center min-h-[30px]"></div>
       </div>
     `;
   } else if (activeGame === "match") {
@@ -2705,39 +2820,39 @@ function renderGameArena() {
 
     arena.innerHTML = `
       <div class="space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2 bg-blue-50 px-4 py-2.5 rounded-xl border border-blue-200">
-          <h4 class="font-extrabold text-blue-950 text-sm">&#129513; Match 10 Maths Terms (Left) with Their Definitions (Right)</h4>
+        <div class="flex flex-wrap justify-between items-center gap-2 bg-blue-50 px-4 py-3 rounded-xl border border-blue-200">
+          <h4 class="font-extrabold text-blue-950 text-sm md:text-lg">&#129513; Match 10 Maths Terms (Left) with Their Definitions (Right)</h4>
           <div class="flex items-center gap-3">
-            <span class="text-xs font-extrabold text-emerald-700 bg-white px-3 py-1 rounded-full border border-emerald-300">Matched: ${matchedPairs.length} / ${items.length}</span>
-            <button type="button" onclick="selectGameType('match')" class="text-xs bg-blue-600 text-white px-2.5 py-1 rounded font-bold">Reset</button>
+            <span class="text-xs md:text-sm font-extrabold text-emerald-700 bg-white px-3.5 py-1 rounded-full border border-emerald-300">Matched: ${matchedPairs.length} / ${items.length}</span>
+            <button type="button" onclick="selectGameType('match')" class="text-xs md:text-sm bg-blue-600 text-white px-3 py-1 rounded-lg font-bold">Reset</button>
           </div>
         </div>
         ${finished ? `
           <div class="p-4 bg-emerald-50 border-2 border-emerald-400 rounded-xl text-center">
-            <p class="text-base font-extrabold text-emerald-800">&#127881; Great job! You matched all 10/10 English maths terms!</p>
+            <p class="text-base md:text-xl font-extrabold text-emerald-800">&#127881; Great job! You matched all 10/10 English maths terms!</p>
           </div>
         ` : ""}
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="space-y-1.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="space-y-2">
             ${items.map((v, i) => {
               const done = matchedPairs.includes(v.term);
               const sel = selectedMatchEn === v.term;
               return `
                 <button type="button" ${done ? "disabled" : ""} onclick="pickMatchEn('${v.term.replace(/'/g, "\\'")}')"
-                  class="w-full p-2.5 rounded-xl border text-left text-xs font-bold transition flex items-center justify-between ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-60' : sel ? 'bg-amber-100 border-amber-500 text-amber-950 ring-2 ring-amber-400' : 'bg-white border-slate-300 hover:bg-blue-50'}">
-                  <span><span class="text-slate-400 mr-1">${i + 1}.</span> ${v.term} <span class="font-mono text-rose-700 font-normal">${v.ipa}</span></span>
+                  class="game-match-btn w-full p-3 rounded-xl border text-left text-sm md:text-base font-bold transition flex items-center justify-between ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-60' : sel ? 'bg-amber-100 border-amber-500 text-amber-950 ring-2 ring-amber-400' : 'bg-white border-slate-300 hover:bg-blue-50'}">
+                  <span><span class="text-slate-400 mr-1.5">${i + 1}.</span> ${v.term} <span class="font-mono text-rose-700 font-normal">${v.ipa}</span></span>
                   <span>&#128266;</span>
                 </button>
               `;
             }).join("")}
           </div>
-          <div class="space-y-1.5">
+          <div class="space-y-2">
             ${shuffledDefs.map((v, i) => {
               const done = matchedPairs.includes(v.term);
               return `
                 <button type="button" ${done ? "disabled" : ""} onclick="pickMatchVi('${v.term.replace(/'/g, "\\'")}')"
-                  class="w-full p-2.5 rounded-xl border text-left text-xs font-semibold transition ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-60' : 'bg-slate-50 border-slate-300 hover:bg-blue-50'}">
-                  <span class="text-blue-700 font-bold mr-1">${String.fromCharCode(65 + i)}.</span> ${v.meaning}
+                  class="game-match-btn w-full p-3 rounded-xl border text-left text-sm md:text-base font-semibold transition ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-60' : 'bg-slate-50 border-slate-300 hover:bg-blue-50'}">
+                  <span class="text-blue-700 font-bold mr-1.5">${String.fromCharCode(65 + i)}.</span> ${v.meaning}
                 </button>
               `;
             }).join("")}
@@ -2749,37 +2864,37 @@ function renderGameArena() {
     const qList = getGameQuestions10(lesson);
     const q = qList[wheelAnsweredCount % qList.length];
     arena.innerHTML = `
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-50 px-4 py-2.5 rounded-xl border border-purple-200">
-          <h4 class="font-extrabold text-purple-950 text-sm">&#127905; Random Team Spinner &amp; 10-Question Maths Challenge</h4>
-          <span class="text-xs font-extrabold text-purple-800 bg-white px-3 py-1 rounded-full border border-purple-300">Question: ${(wheelAnsweredCount % qList.length) + 1} / ${qList.length}</span>
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-50 px-4 py-3 rounded-xl border border-purple-200">
+          <h4 class="font-extrabold text-purple-950 text-sm md:text-lg">&#127905; Random Team Spinner &amp; 10-Question Maths Challenge</h4>
+          <span class="text-xs md:text-sm font-extrabold text-purple-800 bg-white px-3.5 py-1 rounded-full border border-purple-300">Question: ${(wheelAnsweredCount % qList.length) + 1} / ${qList.length}</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <div class="md:col-span-4 flex flex-col items-center justify-center p-4 bg-purple-50/60 rounded-xl border border-purple-200 space-y-3 text-center">
-            <div id="wheel-result" class="w-40 h-40 rounded-full border-8 border-purple-600 bg-white flex items-center justify-center text-base font-extrabold text-purple-950 shadow-inner px-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-4 flex flex-col items-center justify-center p-5 bg-purple-50/60 rounded-2xl border border-purple-200 space-y-4 text-center">
+            <div id="wheel-result" class="game-wheel-circle w-44 h-44 rounded-full border-8 border-purple-600 bg-white flex items-center justify-center text-lg md:text-xl font-extrabold text-purple-950 shadow-inner px-4">
               ${wheelSelectedStudent}
             </div>
-            <button type="button" onclick="spinStudentWheel()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-5 py-2.5 rounded-full shadow">
+            <button type="button" onclick="spinStudentWheel()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs md:text-sm px-6 py-3 rounded-full shadow">
               &#127905; Spin Team &amp; Next Question
             </button>
           </div>
 
-          <div class="md:col-span-8 space-y-3">
-            <div class="p-4 bg-slate-900 text-white rounded-xl space-y-1">
-              <span class="text-[11px] font-bold uppercase text-amber-400">Challenge ${(wheelAnsweredCount % qList.length) + 1}/10 for: ${wheelSelectedStudent}</span>
-              <p class="text-sm md:text-base font-bold leading-relaxed">${q.en}</p>
+          <div class="md:col-span-8 space-y-4">
+            <div class="game-question-box p-5 bg-slate-900 text-white rounded-2xl space-y-1.5">
+              <span class="text-xs md:text-sm font-bold uppercase text-amber-400">Challenge ${(wheelAnsweredCount % qList.length) + 1}/10 for: ${wheelSelectedStudent}</span>
+              <p class="game-question-text text-base md:text-2xl font-bold leading-relaxed">${q.en}</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${q.options.map((opt, idx) => `
                 <button type="button" onclick="answerWheelGame(${idx})"
-                  class="p-2.5 text-left rounded-xl border border-slate-300 hover:border-purple-600 hover:bg-purple-50 text-xs transition flex items-center gap-2">
+                  class="game-option-btn p-3.5 text-left rounded-xl border border-slate-300 hover:border-purple-600 hover:bg-purple-50 text-sm md:text-base transition flex items-center gap-2.5">
                   <strong class="text-purple-900">${String.fromCharCode(65 + idx)}.</strong>
                   <span class="font-bold text-slate-900">${opt}</span>
                 </button>
               `).join("")}
             </div>
-            <div id="wheel-q-status" class="text-xs font-bold text-center min-h-[20px]"></div>
+            <div id="wheel-q-status" class="text-sm md:text-lg font-bold text-center min-h-[26px]"></div>
           </div>
         </div>
       </div>
