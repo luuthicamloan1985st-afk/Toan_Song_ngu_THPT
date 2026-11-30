@@ -2710,7 +2710,9 @@ function selectGameType(type) {
   matchedPairs = [];
   selectedMatchEn = null;
   wheelAnsweredCount = 0;
-  wheelSelectedStudent = "Ready!";
+  wheelAnsweredCurrent = false;
+  wheelLastAnswerStatus = "";
+  wheelSelectedStudent = null;
   renderGameArena();
 }
 
@@ -2862,27 +2864,29 @@ function renderGameArena() {
     `;
   } else {
     const qList = getGameQuestions10(lesson);
-    const q = qList[wheelAnsweredCount % qList.length];
+    const qIdx = wheelAnsweredCount % qList.length;
+    const q = qList[qIdx];
+    const teamLabel = wheelSelectedStudent || "Chưa chọn đội";
     arena.innerHTML = `
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-50 px-4 py-3 rounded-xl border border-purple-200">
-          <h4 class="font-extrabold text-purple-950 text-sm md:text-lg">&#127905; Random Team Spinner &amp; 10-Question Maths Challenge</h4>
-          <span class="text-xs md:text-sm font-extrabold text-purple-800 bg-white px-3.5 py-1 rounded-full border border-purple-300">Question: ${(wheelAnsweredCount % qList.length) + 1} / ${qList.length}</span>
+          <h4 class="font-extrabold text-purple-950 text-sm md:text-lg">&#127905; Chọn Đội &amp; Trả Lời Câu Hỏi (${qIdx + 1} / ${qList.length})</h4>
+          <span class="text-xs md:text-sm font-extrabold text-purple-800 bg-white px-3.5 py-1 rounded-full border border-purple-300">Câu hỏi: ${qIdx + 1} / ${qList.length}</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
           <div class="md:col-span-4 flex flex-col items-center justify-center p-5 bg-purple-50/60 rounded-2xl border border-purple-200 space-y-4 text-center">
             <div id="wheel-result" class="game-wheel-circle w-44 h-44 rounded-full border-8 border-purple-600 bg-white flex items-center justify-center text-lg md:text-xl font-extrabold text-purple-950 shadow-inner px-4">
-              ${wheelSelectedStudent}
+              ${teamLabel}
             </div>
-            <button type="button" onclick="spinStudentWheel()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs md:text-sm px-6 py-3 rounded-full shadow">
-              &#127905; Spin Team &amp; Next Question
+            <button type="button" id="btn-spin-wheel" onclick="spinStudentWheel()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs md:text-sm px-6 py-3 rounded-full shadow">
+              &#127905; Bấm chọn đội cho câu này
             </button>
           </div>
 
           <div class="md:col-span-8 space-y-4">
             <div class="game-question-box p-5 bg-slate-900 text-white rounded-2xl space-y-1.5">
-              <span class="text-xs md:text-sm font-bold uppercase text-amber-400">Challenge ${(wheelAnsweredCount % qList.length) + 1}/10 for: ${wheelSelectedStudent}</span>
+              <span class="text-xs md:text-sm font-bold uppercase text-amber-400">Câu ${qIdx + 1}/${qList.length} &middot; Đội được chọn: ${teamLabel}</span>
               <p class="game-question-text text-base md:text-2xl font-bold leading-relaxed">${q.en}</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2894,7 +2898,16 @@ function renderGameArena() {
                 </button>
               `).join("")}
             </div>
-            <div id="wheel-q-status" class="text-sm md:text-lg font-bold text-center min-h-[26px]"></div>
+            <div id="wheel-q-status" class="text-sm md:text-lg font-bold text-center min-h-[30px] p-2 rounded-xl">${wheelLastAnswerStatus}</div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="text-xs md:text-sm text-slate-600">
+                ${wheelAnsweredCurrent ? "Đã hiện đáp án. Bấm nút bên phải khi sẵn sàng qua câu mới." : "Bước 1: Hiện câu hỏi &rarr; Bước 2: Bấm chọn đội &rarr; Bước 3: Trả lời &rarr; Bước 4: Xem đáp án &rarr; Qua câu mới."}
+              </span>
+              <button type="button" onclick="goNextWheelQuestion()"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs md:text-base px-5 py-2.5 rounded-xl shadow transition">
+                Câu tiếp theo &rarr;
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -2922,22 +2935,33 @@ function answerBellGame(optIdx) {
   }, 1800);
 }
 
+let wheelAnsweredCurrent = false;
+let wheelLastAnswerStatus = "";
+
 function answerWheelGame(optIdx) {
   const lesson = getLesson();
   const qList = getGameQuestions10(lesson);
   const q = qList[wheelAnsweredCount % qList.length];
   const st = document.getElementById("wheel-q-status");
   if (!st || !q) return;
+  const teamName = wheelSelectedStudent || "đội chơi";
+  wheelAnsweredCurrent = true;
   if (optIdx === q.answer) {
-    st.innerHTML = `<span class="text-emerald-700">&#127881; Correct! Well done, ${wheelSelectedStudent}! ${q.expEn}</span>`;
+    wheelLastAnswerStatus = `<span class="text-emerald-700">&#127881; Chính xác! Chúc mừng ${teamName}! Đáp án đúng: <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${q.expEn}</span>`;
   } else {
-    st.innerHTML = `<span class="text-rose-700">&#10060; Not quite! Answer: ${String.fromCharCode(65 + q.answer)}. ${q.expEn}</span>`;
+    wheelLastAnswerStatus = `<span class="text-rose-700">&#10060; Chưa đúng! Đáp án đúng là: <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${q.expEn}</span>`;
   }
+  st.innerHTML = wheelLastAnswerStatus;
   renderGameMathContainer(st);
-  setTimeout(() => {
-    wheelAnsweredCount++;
-    renderGameArena();
-  }, 1700);
+  renderGameArena();
+}
+
+function goNextWheelQuestion() {
+  wheelAnsweredCount++;
+  wheelAnsweredCurrent = false;
+  wheelLastAnswerStatus = "";
+  wheelSelectedStudent = null;
+  renderGameArena();
 }
 
 function pickMatchEn(term) {
@@ -2968,6 +2992,8 @@ function spinStudentWheel() {
     "Row 1", "Row 2", "Row 3", "Whole Class"
   ];
   const box = document.getElementById("wheel-result");
+  const btn = document.getElementById("btn-spin-wheel");
+  if (btn) btn.disabled = true;
   let count = 0;
   const timer = setInterval(() => {
     if (box) box.textContent = groups[count % groups.length];
@@ -2976,7 +3002,6 @@ function spinStudentWheel() {
       clearInterval(timer);
       const chosen = groups[Math.floor(Math.random() * groups.length)];
       wheelSelectedStudent = chosen;
-      wheelAnsweredCount++;
       renderGameArena();
       speakText(chosen);
     }
