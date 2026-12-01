@@ -334,7 +334,7 @@
                 Lớp 10 &middot; Chương IV
               </span>
               <h2 id="lesson-heading" class="text-lg md:text-xl font-extrabold text-slate-900">
-                Bài 9. Tích của một vectơ với một số
+                BÀI 10: VECTƠ TRONG MẶT PHẲNG TỌA ĐỘ
               </h2>
             </div>
             <div class="flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-lg">
@@ -1642,7 +1642,7 @@ const DEFAULT_DATA = {
 };
 
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v26")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v27")) || DEFAULT_DATA;
 let currentGrade = 10;
 let currentLessonId = "bai-10";
 let uiLang = "vi";
@@ -1663,7 +1663,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v26", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v27", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -1849,7 +1849,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v26", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v27", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -4759,15 +4759,15 @@ const DEFAULT_EXAMS = [
     ]
   }];
 
-let examState = JSON.parse(localStorage.getItem("math_exams_v6")) || {
+let examState = JSON.parse(localStorage.getItem("math_exams_v7")) || {
   exams: DEFAULT_EXAMS,
-  currentExamId: "de-bai-9",
+  currentExamId: "de-bai-10",
   submissions: []
 };
 let showAllSolutionsMode = false;
 
 function saveExamState() {
-  localStorage.setItem("math_exams_v6", JSON.stringify(examState));
+  localStorage.setItem("math_exams_v7", JSON.stringify(examState));
 }
 
 function getCurrentExam() {
