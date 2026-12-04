@@ -6242,6 +6242,14 @@ window.addEventListener("keyup", (e) => {
 
 
 function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
+  // Đánh dấu đã nộp bài ngay lập tức để vô hiệu hóa mọi bộ đếm vi phạm thoát màn hình
+  examIsSubmitted = true;
+  examSubmittedByStudent = true;
+  if (typeof window.__disableExamGuard === "function") {
+    window.__disableExamGuard();
+  }
+  forceExitFullscreenAndUnlock();
+
   const exam = getActiveExamForRender();
   const enOnly = isEnglishStudentExam(exam);
   const fullName = document.getElementById("stu-fullname").value.trim() || (enOnly ? "Anonymous Student" : "Học sinh ẩn danh");
@@ -6345,6 +6353,12 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
       <div class="bg-white border border-emerald-200 rounded-lg p-2.5">Part II (2 T/F × 4): <strong>${tfSubCorrect}/${tfSubTotal}</strong> (${ptTF.toFixed(2)} pts)</div>
       <div class="bg-white border border-emerald-200 rounded-lg p-2.5">Part III (4 Short): <strong>${shortCorrect}/4</strong> (${ptShort.toFixed(2)} pts)</div>
     </div>
+    <div id="gsheets-sync-status" class="text-xs font-semibold text-emerald-900 pt-1"></div>
+    <div class="flex flex-wrap items-center gap-2 pt-2 no-print">
+      <button type="button" onclick="forceExitFullscreenAndUnlock()" class="bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold px-4 py-2.5 rounded-lg shadow cursor-pointer">
+        &#10004; Thoát toàn màn hình &amp; Xem lại toàn bộ bài (Exit Fullscreen &amp; Review)
+      </button>
+    </div>
   ` : `
     ${autoBannerNote}
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -6364,8 +6378,8 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
     </div>
     <div id="gsheets-sync-status" class="text-xs font-semibold text-emerald-900 pt-1"></div>
     <div class="flex flex-wrap items-center gap-2 pt-2 no-print">
-      <button type="button" onclick="forceExitFullscreenAndUnlock()" class="bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow-xs cursor-pointer">
-        &#10004; Thoát toàn màn hình &amp; Xem lại bài làm
+      <button type="button" onclick="forceExitFullscreenAndUnlock()" class="bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold px-4 py-2.5 rounded-lg shadow cursor-pointer">
+        &#10004; Thoát toàn màn hình và xem lại toàn bộ bài
       </button>
     </div>
   `;
@@ -6410,11 +6424,20 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
       throwOnError: false
     });
   }
+  if (resBox) {
+    setTimeout(() => {
+      resBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  }
   showToast(`Đã chấm xong cho ${fullName}: ${totalScore}/10 điểm!`);
 }
 
 function resetExamInputs() {
+  examSubmittedByStudent = false;
+  examIsSubmitted = false;
   document.getElementById("exam-grading-result").classList.add("hidden");
+  const lockOverlay = document.getElementById("exam-lock-overlay");
+  if (lockOverlay) lockOverlay.style.display = "";
   resetExamSessionTimerAndViolations();
   renderAssignmentTab();
 }
@@ -6761,17 +6784,32 @@ function forceExitFullscreenAndUnlock() {
   if (lockOverlay) {
     lockOverlay.classList.add("hidden");
     lockOverlay.classList.remove("flex");
+    lockOverlay.style.display = "none";
+  }
+  const qArea = document.getElementById("exam-questions-area");
+  if (qArea) {
+    qArea.classList.remove("exam-blur-active", "exam-protected-area");
+  }
+  const wm = document.getElementById("exam-anti-photo-watermark");
+  if (wm) {
+    wm.classList.add("hidden");
   }
   try {
-    if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
-      const exitFs = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
+    if (fsEl) {
+      const exitFs = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
       if (exitFs) {
         const p = exitFs.call(document);
         if (p && typeof p.catch === "function") p.catch(() => {});
       }
     }
   } catch (_) {}
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const resBox = document.getElementById("exam-grading-result");
+  if (resBox && !resBox.classList.contains("hidden")) {
+    resBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 function saveGSheetsWebhook(url) {
@@ -6905,6 +6943,12 @@ window.addEventListener("DOMContentLoaded", () => {
   let examStarted = false;
   let lastViolationTime = 0;
   let autoSubmittedDone = false;
+
+  window.__disableExamGuard = function() {
+    autoSubmittedDone = true;
+    examStarted = false;
+    hideLockOverlay();
+  };
 
   function isStudentExamActive() {
     const assignPanel = document.getElementById("panel-assignment");
