@@ -136,21 +136,21 @@
         repeating-linear-gradient(-32deg, rgba(225, 29, 72, 0.045) 0px, rgba(225, 29, 72, 0.045) 1px, transparent 1px, transparent 28px);
     }
     .anti-photo-grid-layer::before {
-      content: "CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT · CHỐNG CHỤP MÀN HÌNH · BÀI THI TOÁN THPT";
+      content: attr(data-wm-text);
       position: absolute;
       inset: -40%;
       display: flex;
       flex-wrap: wrap;
       align-content: space-around;
       justify-content: space-around;
-      gap: 34px 48px;
+      gap: 30px 42px;
       transform: rotate(-24deg);
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 2px;
-      color: rgba(15, 23, 42, 0.065);
+      letter-spacing: 1.5px;
+      color: rgba(15, 23, 42, 0.085);
       white-space: normal;
-      line-height: 2.6;
+      line-height: 2.5;
       text-align: center;
     }
     @media print {
@@ -882,7 +882,7 @@
             </div>
             <div>
               <label class="font-bold text-blue-950 block mb-1">Lớp (Class) *</label>
-              <input id="stu-class" type="text" placeholder="Ví dụ: 10A2" class="w-full bg-white border border-blue-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:border-blue-600" />
+              <input id="stu-class" type="text" oninput="updateDynamicWatermarkText()" onchange="updateDynamicWatermarkText()" placeholder="Ví dụ: 10A2" class="w-full bg-white border border-blue-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:border-blue-600" />
             </div>
             <div>
               <label class="font-bold text-blue-950 block mb-1">Mã HS / SBD (Student ID)</label>
@@ -1166,6 +1166,369 @@ const IPA_HELPER_DICT = {
 
 const DEFAULT_DATA = {
   lessons: [
+{
+      id: "bai-10",
+      grade: 10,
+      chapterVi: "Chương IV. Vectơ",
+      chapterEn: "Chapter IV. Vectors",
+      chapterPeriods: "8 tiết",
+      titleVi: "BÀI 10: VECTƠ TRONG MẶT PHẲNG TỌA ĐỘ",
+      titleEn: "LESSON 10: VECTORS IN THE COORDINATE PLANE",
+      periods: 3,
+      selectedCompetencies: ["1.1.NC1b", "2.1.NC1a", "5.2.NC1b", "6.2.NC1a"],
+      digitalIntegration: "1.1.NC1b: Khai thác bản đồ tọa độ dự báo đường đi tâm bão. 2.1.NC1a: Tương tác trên phiếu học tập, trò chơi trắc nghiệm số và hoạt động nhóm. 5.2.NC1b: Sử dụng GeoGebra và Scratch biểu diễn tọa độ điểm, vectơ trên hệ trục tọa độ Oxy. 6.2.NC1a: Sử dụng AI minh họa tình huống khởi động.",
+      knowledgeVi: [
+        "Nhận biết được tọa độ của vectơ đối với một hệ trục tọa độ và tọa độ của một điểm.",
+        "Tìm được tọa độ của một vectơ, độ dài của một vectơ khi biết tọa độ hai đầu mút.",
+        "Sử dụng được biểu thức tọa độ của các phép toán vectơ trong tính toán (tổng, hiệu, tích với một số, trung điểm, trọng tâm, điều kiện cùng phương).",
+        "Vận dụng được phương pháp tọa độ vào bài toán thực tế (tính toán quỹ đạo tâm bão, chuyển động thẳng đều của tàu biển, lập trình Scratch)."
+      ],
+      knowledgeEn: [
+        "Identify the coordinates of a vector and a point in a Cartesian coordinate system Oxy.",
+        "Determine vector coordinates and vector magnitude from the coordinates of its initial and terminal points.",
+        "Apply coordinate expressions of vector operations (addition, subtraction, scalar multiplication, midpoint, centroid, and collinearity).",
+        "Model real-world situations using coordinates (typhoon trajectory prediction, uniform ship motion, and Scratch programming)."
+      ],
+      competenciesGeneralVi: [
+        "Năng lực tự chủ và tự học trong tìm tòi khám phá quy tắc tọa độ.",
+        "Năng lực giao tiếp và hợp tác trong trình bày, thảo luận nhóm song ngữ Việt – Anh.",
+        "Năng lực giải quyết vấn đề và sáng tạo trong mô hình hóa thực tiễn."
+      ],
+      competenciesGeneralEn: [
+        "Self-directed learning and autonomy in exploring coordinate rules.",
+        "Communication and collaboration in bilingual Vietnamese – English group discussions.",
+        "Problem-solving and creativity in real-world coordinate modeling."
+      ],
+      competenciesMathVi: [
+        "Tư duy và lập luận toán học: Chuyển đổi ngôn ngữ hình học vectơ sang ngôn ngữ đại số tọa độ.",
+        "Mô hình hóa toán học: Thiết lập mô hình tọa độ cho bản tin dự báo bão, hành trình tàu biển và đường đi nhân vật trong Scratch.",
+        "Giao tiếp toán học và sử dụng công cụ GeoGebra, máy tính cầm tay."
+      ],
+      competenciesMathEn: [
+        "Mathematical thinking and reasoning: Translate geometric vector relations into algebraic coordinate equations.",
+        "Mathematical modeling: Build coordinate models for storm forecasts, ship trajectories, and Scratch paths.",
+        "Mathematical communication and effective use of GeoGebra and scientific calculators."
+      ],
+      qualitiesVi: [
+        "Có ý thức học tập, tìm tòi khám phá và sáng tạo; tôn trọng ý kiến các thành viên khi hợp tác.",
+        "Chăm chỉ, cẩn thận trong tính toán tọa độ và có trách nhiệm với nhiệm vụ nhóm."
+      ],
+      qualitiesEn: [
+        "Demonstrate curiosity, creativity, and respect for peers' ideas during teamwork.",
+        "Show diligence, accuracy in coordinate calculations, and responsibility."
+      ],
+      equipmentVi: "GV: KHBD song ngữ, SGK, SBT Toán 10, bài trình chiếu (Slide), phần mềm GeoGebra, Scratch, video tình huống dự báo tâm bão.<br/>HS: SGK, SBT Toán 10, vở ghi, máy tính cầm tay.",
+      equipmentEn: "Teacher: Bilingual lesson plan, Grade 10 textbook & workbook, slides, GeoGebra, Scratch, typhoon forecast situation video.<br/>Students: Textbook, workbook, notebooks, scientific calculators.",
+      homeworkVi: "• Ghi nhớ công thức tọa độ vectơ, độ dài vectơ, trung điểm đoạn thẳng, trọng tâm tam giác và điều kiện hai vectơ cùng phương.<br/>• Hoàn thành Bài tập 4.16 – 4.20 (SGK – tr.65) và bài tập tương ứng trong SBT.<br/>• Chuẩn bị bài mới: “Bài 11: Tích vô hướng của hai vectơ”.",
+      homeworkEn: "• Memorize coordinate formulas for vectors, vector magnitude, midpoint, centroid, and collinearity.<br/>• Complete Exercises 4.16 – 4.20 (Textbook p. 65) and workbook exercises.<br/>• Prepare the next lesson: “Lesson 11: The Dot Product of Two Vectors”.",
+      videoTitleEn: "Vectors in the Coordinate Plane",
+      videoDialogueEn: "A weather forecast shows a typhoon moving uniformly from A(13.8; 108.3) to B(14.1; 106.3) in 12 hours. How can we determine its coordinates after 9 hours?",
+      videoDialogueVi: "Bản tin dự báo thời tiết cho biết tâm bão di chuyển thẳng đều từ tọa độ A(13,8; 108,3) đến B(14,1; 106,3) trong 12 giờ. Làm thế nào để xác định tọa độ tâm bão sau 9 giờ?",
+      activities: [
+        {
+          id: "act-10-1",
+          headerVi: "1. HOẠT ĐỘNG KHỞI ĐỘNG (10 phút)",
+          headerEn: "1. WARM-UP ACTIVITY (10 mins)",
+          subTitleVi: "Cùng ôn bài cũ & Tình huống thực tiễn dự báo quỹ đạo tâm bão trên mặt phẳng tọa độ Oxy",
+          subTitleEn: "Warm-up review & Typhoon trajectory prediction on the coordinate plane Oxy",
+          goalVi: "HS ôn lại kiến thức tọa độ điểm, vectơ trên hệ trục Oxy và thấy được nhu cầu gắn tọa độ để dự báo vị trí tâm bão.",
+          goalEn: "Students review point and vector coordinates in Oxy and recognize the need for coordinates in typhoon tracking.",
+          contentVi: "1) Cùng ôn bài cũ: Điền biểu thức tọa độ của $\\overrightarrow{u} + \\overrightarrow{v}$, $\\overrightarrow{u} - \\overrightarrow{v}$, $\\overrightarrow{u} = \\overrightarrow{v}$ và $\\overrightarrow{MN} = \\overrightarrow{ON} - \\overrightarrow{OM}$.<br/>2) Tình huống mở đầu: Một bản tin dự báo thời tiết thể hiện đường đi trong $12$ giờ của một cơn bão trên mặt phẳng tọa độ, tâm bão di chuyển thẳng đều từ $A(13,8; 108,3)$ đến $B(14,1; 106,3)$. Liệu ta có thể dự đoán vị trí tâm bão tại thời điểm bất kì trong $12$ giờ đó không?",
+          contentEn: "1) Warm-up review: Fill in the coordinate expressions for $\\overrightarrow{u} + \\overrightarrow{v}$, $\\overrightarrow{u} - \\overrightarrow{v}$, $\\overrightarrow{u} = \\overrightarrow{v}$, and $\\overrightarrow{MN} = \\overrightarrow{ON} - \\overrightarrow{OM}$.<br/>2) Real-world situation: A 12-hour typhoon path shows the storm center moving uniformly from $A(13.8; 108.3)$ to $B(14.1; 106.3)$. Can we predict its position at any time during those 12 hours?",
+          thinkQuestionVi: "Nếu tâm bão di chuyển thẳng đều từ $A$ đến $B$ trong $12$ giờ, thì sau $9$ giờ vectơ độ dời $\\overrightarrow{AM}$ bằng bao nhiêu lần vectơ $\\overrightarrow{AB}$?",
+          thinkQuestionEn: "If the storm center moves uniformly from $A$ to $B$ in 12 hours, how is the displacement vector $\\overrightarrow{AM}$ after 9 hours related to $\\overrightarrow{AB}$?",
+          englishStatement: "Subtracting the coordinates of the initial point from those of the terminal point gives the coordinates of the vector: $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$.",
+          productVi: "• Ôn tập: $\\overrightarrow{u} + \\overrightarrow{v} = (u_1 + v_1; u_2 + v_2)$; $\\overrightarrow{u} - \\overrightarrow{v} = (u_1 - v_1; u_2 - v_2)$; $\\overrightarrow{MN} = (x_N - x_M; y_N - y_M)$.<br/>• Bước đầu nhận thấy $\\overrightarrow{AM} = \\frac{9}{12}\\overrightarrow{AB} = \\frac{3}{4}\\overrightarrow{AB}$.",
+          productEn: "• Review: $\\overrightarrow{u} + \\overrightarrow{v} = (u_1 + v_1; u_2 + v_2)$; $\\overrightarrow{u} - \\overrightarrow{v} = (u_1 - v_1; u_2 - v_2)$; $\\overrightarrow{MN} = (x_N - x_M; y_N - y_M)$.<br/>• Initial insight: $\\overrightarrow{AM} = \\frac{9}{12}\\overrightarrow{AB} = \\frac{3}{4}\\overrightarrow{AB}$.",
+          steps: [
+            {
+              time: "5'",
+              gv: "Bước 1 & 2: GV tổ chức hoạt động “Cùng ôn bài cũ” trên slide, sau đó chiếu tình huống dự báo tâm bão từ $A(13,8; 108,3)$ đến $B(14,1; 106,3)$ và yêu cầu HS thảo luận cặp đôi.",
+              gvEn: "Steps 1 & 2: Run the warm-up review slide, then present the typhoon path from $A(13.8; 108.3)$ to $B(14.1; 106.3)$ for pair discussion.",
+              hs: "HS điền nhanh công thức tọa độ ôn tập, quan sát bản đồ tâm bão và thảo luận tỉ số quãng đường $\\frac{9}{12} = \\frac{3}{4}$.",
+              hsEn: "Students complete the review formulas, observe the typhoon map, and discuss the distance ratio $\\frac{9}{12} = \\frac{3}{4}$."
+            },
+            {
+              time: "5'",
+              gv: "Bước 3 & 4: GV nhận xét và dẫn dắt vào bài mới: “Để tính chính xác tọa độ tâm bão và khoảng cách trên mặt phẳng tọa độ, ta cùng tìm hiểu các biểu thức tọa độ của phép toán vectơ.”",
+              gvEn: "Steps 3 & 4: Give feedback and introduce the lesson: “To calculate exact coordinates and distances in the plane, let us explore coordinate expressions of vector operations.”",
+              hs: "HS lắng nghe, ghi tên bài học và xác định nhiệm vụ học tập.",
+              hsEn: "Students listen, record the lesson title, and note the learning goals."
+            }
+          ]
+        },
+        {
+          id: "act-10-2",
+          headerVi: "2. HÌNH THÀNH KIẾN THỨC MỚI – TIẾT 1: TỌA ĐỘ CỦA VECTƠ VÀ TỌA ĐỘ CỦA ĐIỂM",
+          headerEn: "2. KNOWLEDGE FORMATION – PERIOD 1: COORDINATES OF VECTORS AND POINTS",
+          subTitleVi: "Hoạt động 1: Hệ trục tọa độ Oxy, Ví dụ 1 (tọa độ AB, độ dài AB) và Ví dụ 2 (lập trình Scratch) (35 phút)",
+          subTitleEn: "Activity 1: Coordinate system Oxy, Example 1 (vector AB & length), and Example 2 (Scratch) (35 mins)",
+          goalVi: "HS xác định được tọa độ điểm $M(x; y)$, tọa độ vectơ $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$, độ dài $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$ và giải được bài toán hình bình hành trong Scratch.",
+          goalEn: "Students determine point coordinates $M(x; y)$, $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$, $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$, and solve the Scratch parallelogram problem.",
+          contentVi: "• Ví dụ 1: Cho hai điểm $A(3; 4)$ và $B(3; 2)$. Hãy tính tọa độ vectơ $\\overrightarrow{AB}$ và độ dài đoạn thẳng $AB$.<br/>• Ví dụ 2 (Scratch): Trong lập trình Scratch, bạn An muốn điều khiển chú mèo đi theo thứ tự tới các điểm $O(0; 0)$, $A(2; 1)$, $B(3; 3)$ và điểm $C$ sao cho $OABC$ là hình bình hành. Tìm tọa độ điểm $C$ để bạn An nhập vào code điều khiển chú mèo.",
+          contentEn: "• Example 1: Given $A(3; 4)$ and $B(3; 2)$. Find the coordinates of $\\overrightarrow{AB}$ and the length of segment $AB$.<br/>• Example 2 (Scratch): In Scratch programming, An wants the cat to move sequentially through $O(0; 0)$, $A(2; 1)$, $B(3; 3)$, and point $C$ so that $OABC$ is a parallelogram. Find the coordinates of $C$.",
+          thinkQuestionVi: "Trong Ví dụ 2, ngoài điều kiện $\\overrightarrow{OC} = \\overrightarrow{AB}$, ta có thể dùng điều kiện $\\overrightarrow{OA} = \\overrightarrow{CB}$ để tìm điểm $C$ không? Kết quả có giống nhau không?",
+          thinkQuestionEn: "In Example 2, besides $\\overrightarrow{OC} = \\overrightarrow{AB}$, can we use $\\overrightarrow{OA} = \\overrightarrow{CB}$ to find $C$? Do we get the same result?",
+          englishStatement: "If $\\overrightarrow{u} = x\\overrightarrow{i} + y\\overrightarrow{j}$, then the ordered pair $(x; y)$ is called the coordinates of $\\overrightarrow{u}$, written $\\overrightarrow{u} = (x; y)$.",
+          productVi: "• Ví dụ 1: $\\overrightarrow{AB} = (3 - 3; 2 - 4) = (0; -2)$; độ dài $AB = |\\overrightarrow{AB}| = \\sqrt{0^2 + (-2)^2} = 2$.<br/>• Ví dụ 2: Gọi $C(x; y)$. $OABC$ là hình bình hành $\\Leftrightarrow \\overrightarrow{OC} = \\overrightarrow{AB} \\Leftrightarrow (x; y) = (1; 2) \\Rightarrow C(1; 2)$.",
+          productEn: "• Example 1: $\\overrightarrow{AB} = (0; -2)$ and $AB = \\sqrt{0^2 + (-2)^2} = 2$.<br/>• Example 2: $OABC$ is a parallelogram $\\Leftrightarrow \\overrightarrow{OC} = \\overrightarrow{AB} \\Leftrightarrow (x; y) = (1; 2) \\Rightarrow C(1; 2)$.",
+          steps: [
+            {
+              time: "18'",
+              gv: "Nhiệm vụ 1 (Tọa độ điểm, vectơ và Ví dụ 1): GV nhắc lại công thức $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$, $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$ và hướng dẫn HS giải Ví dụ 1.",
+              gvEn: "Task 1 (Point & vector coordinates, Example 1): Review $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$, $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$, and guide Example 1.",
+              hs: "HS tính $\\overrightarrow{AB} = (0; -2)$ và $AB = 2$, phát biểu kết quả bằng cả tiếng Việt và tiếng Anh.",
+              hsEn: "Students compute $\\overrightarrow{AB} = (0; -2)$ and $AB = 2$, stating results in both Vietnamese and English."
+            },
+            {
+              time: "17'",
+              gv: "Nhiệm vụ 2 (Ví dụ 2 – Ứng dụng lập trình Scratch): GV chiếu giao diện Scratch với quỹ đạo $O \\to A \\to B \\to C$, yêu cầu HS thảo luận cặp đôi tìm tọa độ điểm $C$.",
+              gvEn: "Task 2 (Example 2 – Scratch application): Display the Scratch path $O \\to A \\to B \\to C$ and have pairs find the coordinates of $C$.",
+              hs: "HS thiết lập $\\overrightarrow{OC} = \\overrightarrow{AB} = (1; 2) \\Rightarrow C(1; 2)$ và kiểm chứng trên hệ trục tọa độ.",
+              hsEn: "Students set $\\overrightarrow{OC} = \\overrightarrow{AB} = (1; 2) \\Rightarrow C(1; 2)$ and verify on the coordinate grid."
+            }
+          ]
+        },
+        {
+          id: "act-10-3",
+          headerVi: "2. HÌNH THÀNH KIẾN THỨC MỚI – TIẾT 2: TỌA ĐỘ TRUNG ĐIỂM, TRỌNG TÂM VÀ ĐIỀU KIỆN CÙNG PHƯƠNG",
+          headerEn: "2. KNOWLEDGE FORMATION – PERIOD 2: MIDPOINT, CENTROID & COLLINEARITY",
+          subTitleVi: "Hoạt động 2: Thử thách chứng minh công thức trung điểm, Ví dụ 3 (trung điểm & trọng tâm) và điều kiện cùng phương (45 phút)",
+          subTitleEn: "Activity 2: Midpoint formula challenge, Example 3 (midpoint & centroid), and collinearity (45 mins)",
+          goalVi: "HS chứng minh và vận dụng thành thạo công thức tọa độ trung điểm đoạn thẳng, trọng tâm tam giác và điều kiện hai vectơ cùng phương.",
+          goalEn: "Students prove and apply the midpoint, centroid, and vector collinearity coordinate formulas.",
+          contentVi: "• Thử thách: Trong mặt phẳng $Oxy$, cho $A(x_A; y_A), B(x_B; y_B)$. Gọi $I(x_I; y_I)$ là trung điểm $AB$. Chứng minh $I\\left(\\frac{x_A + x_B}{2}; \\frac{y_A + y_B}{2}\\right)$ từ đẳng thức $\\overrightarrow{AI} = \\overrightarrow{IB}$.<br/>• Ví dụ 3 & Áp dụng: Tìm tọa độ trung điểm $I$ của $FG$ với $F(-3; 0), G(1; 4)$, trung điểm $K$ của $AB$ với $A(3; 4), B(3; 2)$ và tọa độ trọng tâm $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}\\right)$ của $\\triangle ABC$.",
+          contentEn: "• Challenge: Given $A(x_A; y_A)$ and $B(x_B; y_B)$, prove that midpoint $I$ of $AB$ is $I\\left(\\frac{x_A + x_B}{2}; \\frac{y_A + y_B}{2}\\right)$ using $\\overrightarrow{AI} = \\overrightarrow{IB}$.<br/>• Example 3 & Application: Find midpoints $I$ of $FG$ ($F(-3; 0), G(1; 4)$), $K$ of $AB$ ($A(3; 4), B(3; 2)$), and centroid $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}\\right)$.",
+          thinkQuestionVi: "Cho hai vectơ $\\overrightarrow{u} = (x; y)$ và $\\overrightarrow{v} = (x'; y')$. Điều kiện $xy' - x'y = 0$ tương đương với hai vectơ $\\overrightarrow{u}$ và $\\overrightarrow{v}$ có quan hệ gì?",
+          thinkQuestionEn: "Given $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$, what geometric relationship between $\\overrightarrow{u}$ and $\\overrightarrow{v}$ is equivalent to $xy' - x'y = 0$?",
+          englishStatement: "Two nonzero vectors $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$ are collinear if and only if $xy' - x'y = 0$, that is, their coordinates are proportional.",
+          productVi: "• Thử thách: $\\overrightarrow{AI} = \\overrightarrow{IB} \\Leftrightarrow (x_I - x_A; y_I - y_A) = (x_B - x_I; y_B - y_I) \\Rightarrow x_I = \\frac{x_A + x_B}{2}, y_I = \\frac{y_A + y_B}{2}$.<br/>• Trung điểm $AB$: $I\\left(\\frac{x_A + x_B}{2}; \\frac{y_A + y_B}{2}\\right)$ (Áp dụng: $I(-1; 2)$, $K(3; 3)$).<br/>• Trọng tâm $\\triangle ABC$: $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}\\right)$.<br/>• Cùng phương: $\\overrightarrow{u}, \\overrightarrow{v}$ ($\\overrightarrow{v} \\ne \\overrightarrow{0}$) cùng phương $\\Leftrightarrow xy' - x'y = 0$.",
+          productEn: "• Challenge: $\\overrightarrow{AI} = \\overrightarrow{IB} \\Rightarrow x_I = \\frac{x_A + x_B}{2}, y_I = \\frac{y_A + y_B}{2}$.<br/>• Midpoint of $AB$: $I\\left(\\frac{x_A + x_B}{2}; \\frac{y_A + y_B}{2}\\right)$ (Application: $I(-1; 2)$, $K(3; 3)$).<br/>• Centroid of $\\triangle ABC$: $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}\\right)$.<br/>• Collinearity: $\\overrightarrow{u}, \\overrightarrow{v}$ ($\\overrightarrow{v} \\ne \\overrightarrow{0}$) are collinear $\\Leftrightarrow xy' - x'y = 0$.",
+          steps: [
+            {
+              time: "25'",
+              gv: "Nhiệm vụ 1 (Thử thách chứng minh công thức trung điểm & trọng tâm): GV chiếu phiếu gợi ý điền tọa độ $\\overrightarrow{AI}$ và $\\overrightarrow{IB}$, hướng dẫn HS chứng minh công thức trung điểm $I$ và mở rộng cho trọng tâm $G$.",
+              gvEn: "Task 1 (Midpoint & centroid proof challenge): Display the guided proof for $\\overrightarrow{AI} = \\overrightarrow{IB}$, derive midpoint $I$, and generalize to centroid $G$.",
+              hs: "HS điền hoàn chỉnh lời giải chứng minh $x_I = \\frac{x_A + x_B}{2}, y_I = \\frac{y_A + y_B}{2}$ và tính nhanh trung điểm $I(-1; 2), K(3; 3)$.",
+              hsEn: "Students complete the proof of $x_I = \\frac{x_A + x_B}{2}, y_I = \\frac{y_A + y_B}{2}$ and compute midpoints $I(-1; 2), K(3; 3)$."
+            },
+            {
+              time: "20'",
+              gv: "Nhiệm vụ 2 (Điều kiện hai vectơ cùng phương & ba điểm thẳng hàng): GV chốt công thức $xy' - x'y = 0$ và cho HS luyện tập kiểm tra ba điểm thẳng hàng.",
+              gvEn: "Task 2 (Collinearity of vectors & three points): Formalize $xy' - x'y = 0$ and practice testing collinearity of three points.",
+              hs: "HS ghi công thức điều kiện cùng phương và thực hành bài tập áp dụng.",
+              hsEn: "Students record the collinearity condition and solve practice problems."
+            }
+          ]
+        },
+        {
+          id: "act-10-4",
+          headerVi: "3 & 4. HOẠT ĐỘNG LUYỆN TẬP VÀ VẬN DỤNG – TIẾT 3 (45 phút)",
+          headerEn: "3 & 4. PRACTICE AND APPLICATION ACTIVITIES – PERIOD 3 (45 mins)",
+          subTitleVi: "Trò chơi nhóm “Cùng chung sức” (6 câu hỏi) & Vận dụng dự báo tọa độ tâm bão sau 9 giờ",
+          subTitleEn: "Team challenge “Working Together” (6 questions) & Typhoon center prediction after 9 hours",
+          goalVi: "HS củng cố toàn diện kỹ năng tính tọa độ vectơ, trung điểm, trọng tâm, hình bình hành, điều kiện thẳng hàng và giải bài toán tâm bão mở đầu.",
+          goalEn: "Students consolidate coordinate calculations for vectors, midpoints, centroids, parallelograms, collinearity, and the typhoon trajectory problem.",
+          contentVi: "• Hoạt động nhóm “Cùng chung sức” (6 câu):<br/>  - Câu 1: Trung điểm $AB$ với $A(1; -3), B(-5; 1)$.<br/>  - Câu 2: Trọng tâm $\\triangle ABC$ với $A(0; 1), B(-3; 2), C(-6; 3)$.<br/>  - Câu 3: Độ dài đoạn $MN$ với $M(-1; 1), N(3; 2)$.<br/>  - Câu 4: Tọa độ $\\overrightarrow{AB}$ với $A(-4; 1), B(-2; -3)$.<br/>  - Câu 5: Tìm $D$ để $ABCD$ là hình bình hành với $A(2; 1), B(3; 5), C(4; -3)$.<br/>  - Câu 6: Tìm $m$ để $A(m-1; -1), B(2; -2), C(m+3; 3)$ thẳng hàng.<br/>• Vận dụng: Xác định tọa độ điểm $M(x; y)$ của tâm bão tại thời điểm $9$ giờ khi bão đi thẳng đều từ $A(13,8; 108,3)$ đến $B(14,1; 106,3)$ trong $12$ giờ.",
+          contentEn: "• Team Challenge “Working Together” (6 questions): Midpoint of $AB$, centroid of $\\triangle ABC$, length $MN$, vector $\\overrightarrow{AB}$, parallelogram vertex $D$, and parameter $m$ for collinearity.<br/>• Application: Find coordinates $M(x; y)$ of the typhoon center at hour $9$ as it moves uniformly from $A(13.8; 108.3)$ to $B(14.1; 106.3)$ in $12$ hours.",
+          thinkQuestionVi: "Một con tàu xuất phát từ $A(1; 2)$ chuyển động thẳng đều với vận tốc $\\overrightarrow{v} = (3; 4)$ (km/h). Sau $1,5$ giờ tàu ở vị trí nào và đi được quãng đường bao nhiêu km?",
+          thinkQuestionEn: "A ship starts at $A(1; 2)$ and moves with constant velocity $\\overrightarrow{v} = (3; 4)$ (km/h). Find its position after $1.5$ hours and the distance traveled.",
+          englishStatement: "After $1.5$ hours, the ship's position is $A + 1.5\\overrightarrow{v} = (1 + 4.5; 2 + 6) = (5.5; 8)$, and its speed is $|\\overrightarrow{v}| = \\sqrt{3^2 + 4^2} = 5\\text{ km/h}$, so it travels $7.5\\text{ km}$.",
+          productVi: "• Cùng chung sức: Câu 1: $I(-2; -1)$; Câu 2: $G(-3; 2)$; Câu 3: $MN = \\sqrt{17}$; Câu 4: $\\overrightarrow{AB} = (2; -4)$; Câu 5: $D(3; -7)$; Câu 6: $m = 4$.<br/>• Vận dụng tâm bão: $\\overrightarrow{AM} = \\frac{9}{12}\\overrightarrow{AB} = \\frac{3}{4}(0,3; -2) = (0,225; -1,5) \\Rightarrow M(14,025; 106,8)$.",
+          productEn: "• Team Challenge: Q1: $I(-2; -1)$; Q2: $G(-3; 2)$; Q3: $MN = \\sqrt{17}$; Q4: $\\overrightarrow{AB} = (2; -4)$; Q5: $D(3; -7)$; Q6: $m = 4$.<br/>• Typhoon application: $\\overrightarrow{AM} = \\frac{3}{4}\\overrightarrow{AB} = (0.225; -1.5) \\Rightarrow M(14.025; 106.8)$.",
+          steps: [
+            {
+              time: "25'",
+              gv: "Hoạt động Luyện tập (“Cùng chung sức”): GV chia lớp thành các nhóm giải 6 câu hỏi thử thách trên slide, mời đại diện trình bày và chấm điểm thi đua.",
+              gvEn: "Practice Activity (“Working Together”): Have student groups solve the 6 challenge questions on the slides, present solutions, and award team points.",
+              hs: "Các nhóm thảo luận sôi nổi, giải 6 câu hỏi và nhận xét chéo kết quả.",
+              hsEn: "Groups discuss actively, solve all 6 questions, and peer-review answers."
+            },
+            {
+              time: "20'",
+              gv: "Hoạt động Vận dụng & Củng cố: GV yêu cầu HS hoàn thành bài toán tâm bão lúc $9$ giờ ($M(14,025; 106,8)$), tổ chức trò chơi trắc nghiệm 10 câu song ngữ và dặn dò chuẩn bị Bài 11.",
+              gvEn: "Application & Wrap-up: Have students solve the 9-hour typhoon position ($M(14.025; 106.8)$), run the 10-question bilingual quiz game, and assign homework for Lesson 11.",
+              hs: "HS tính tọa độ tâm bão $M(14,025; 106,8)$, tham gia trò chơi củng cố và ghi nhiệm vụ về nhà.",
+              hsEn: "Students find $M(14.025; 106.8)$, join the review game, and note homework for Lesson 11."
+            }
+          ]
+        }
+      ],
+      vocab: [
+        { term: "coordinate plane", ipa: "/kəʊˈɔːdɪnət pleɪn/", pos: "n.", meaning: "mặt phẳng tọa độ", example: "Every point in the coordinate plane is represented by an ordered pair." },
+        { term: "unit vector", ipa: "/ˈjuːnɪt ˈvektər/", pos: "n.", meaning: "vectơ đơn vị", example: "Vectors i and j are unit vectors along the x-axis and y-axis." },
+        { term: "origin", ipa: "/ˈɒrɪdʒɪn/", pos: "n.", meaning: "gốc tọa độ", example: "The x-axis and y-axis intersect at the origin O." },
+        { term: "abscissa (x-coordinate)", ipa: "/æbˈsɪsə/", pos: "n.", meaning: "hoành độ", example: "The first number in an ordered pair is called the abscissa." },
+        { term: "ordinate (y-coordinate)", ipa: "/ˈɔːdɪnət/", pos: "n.", meaning: "tung độ", example: "The second number in an ordered pair is the ordinate." },
+        { term: "x-axis", ipa: "/ˈeks ˌæksɪs/", pos: "n.", meaning: "trục hoành", example: "Points on the x-axis have an ordinate equal to zero." },
+        { term: "y-axis", ipa: "/ˈwaɪ ˌæksɪs/", pos: "n.", meaning: "trục tung", example: "Points on the y-axis have an abscissa equal to zero." },
+        { term: "distance formula", ipa: "/ˈdɪstəns ˈfɔːmjələ/", pos: "n.", meaning: "công thức khoảng cách", example: "Use the distance formula to find the length of segment MN." },
+        { term: "collinear", ipa: "/kəˈlɪniər/", pos: "adj.", meaning: "thẳng hàng, cùng phương", example: "Points A, B, and C are collinear if vectors AB and AC are parallel." },
+        { term: "proportional", ipa: "/prəˈpɔːʃənl/", pos: "adj.", meaning: "tỉ lệ", example: "Two nonzero vectors are parallel if and only if their coordinates are proportional." }
+      ],
+      questions: [
+        {
+          id: "q10-1",
+          vi: "Cho hai điểm $A$ và $B$ nằm trên trục hoành có hoành độ lần lượt là $-2$ và $1$. Tọa độ của vectơ $\\overrightarrow{AB}$ là:",
+          en: "Points $A$ and $B$ lie on the x-axis with abscissas $-2$ and $1$. What are the coordinates of $\\overrightarrow{AB}$?",
+          optionsVi: ["$(-3; 0)$", "$(3; 0)$", "$(1; 0)$", "$(-1; 0)$"],
+          optionsEn: ["$(-3; 0)$", "$(3; 0)$", "$(1; 0)$", "$(-1; 0)$"],
+          answer: 1,
+          explanationVi: "$A(-2; 0), B(1; 0) \\Rightarrow \\overrightarrow{AB} = (1 - (-2); 0 - 0) = (3; 0)$.",
+          explanationEn: "$A(-2; 0), B(1; 0) \\Rightarrow \\overrightarrow{AB} = (1 - (-2); 0 - 0) = (3; 0)$."
+        },
+        {
+          id: "q10-2",
+          vi: "Mệnh đề nào sau đây đúng về hai vectơ đối nhau?",
+          en: "Which of the following statements is true about opposite vectors?",
+          optionsVi: [
+            "Hai vectơ $\\overrightarrow{u} = (2; -1)$ và $\\overrightarrow{v} = (-1; 2)$ đối nhau",
+            "Hai vectơ $\\overrightarrow{u} = (2; -1)$ và $\\overrightarrow{v} = (2; 1)$ đối nhau",
+            "Hai vectơ $\\overrightarrow{u} = (2; -1)$ và $\\overrightarrow{v} = (-2; 1)$ đối nhau",
+            "Hai vectơ $\\overrightarrow{u} = (2; 1)$ và $\\overrightarrow{v} = (-2; 1)$ đối nhau"
+          ],
+          optionsEn: [
+            "Vectors $\\overrightarrow{u} = (2; -1)$ and $\\overrightarrow{v} = (-1; 2)$ are opposite",
+            "Vectors $\\overrightarrow{u} = (2; -1)$ and $\\overrightarrow{v} = (2; 1)$ are opposite",
+            "Vectors $\\overrightarrow{u} = (2; -1)$ and $\\overrightarrow{v} = (-2; 1)$ are opposite",
+            "Vectors $\\overrightarrow{u} = (2; 1)$ and $\\overrightarrow{v} = (-2; 1)$ are opposite"
+          ],
+          answer: 2,
+          explanationVi: "Hai vectơ đối nhau có tọa độ đối nhau: $(2; -1) + (-2; 1) = (0; 0)$.",
+          explanationEn: "Opposite vectors have opposite coordinates: $(2; -1) + (-2; 1) = (0; 0)$."
+        },
+        {
+          id: "q10-3",
+          vi: "Vectơ $\\overrightarrow{a} = (-4; 0)$ được phân tích theo hai vectơ đơn vị $\\overrightarrow{i}, \\overrightarrow{j}$ như thế nào?",
+          en: "How is vector $\\overrightarrow{a} = (-4; 0)$ decomposed in terms of unit vectors $\\overrightarrow{i}, \\overrightarrow{j}$?",
+          optionsVi: [
+            "$\\overrightarrow{a} = -4\\overrightarrow{i} + \\overrightarrow{j}$",
+            "$\\overrightarrow{a} = -\\overrightarrow{i} + 4\\overrightarrow{j}$",
+            "$\\overrightarrow{a} = -4\\overrightarrow{j}$",
+            "$\\overrightarrow{a} = -4\\overrightarrow{i}$"
+          ],
+          optionsEn: [
+            "$\\overrightarrow{a} = -4\\overrightarrow{i} + \\overrightarrow{j}$",
+            "$\\overrightarrow{a} = -\\overrightarrow{i} + 4\\overrightarrow{j}$",
+            "$\\overrightarrow{a} = -4\\overrightarrow{j}$",
+            "$\\overrightarrow{a} = -4\\overrightarrow{i}$"
+          ],
+          answer: 3,
+          explanationVi: "$\\overrightarrow{a} = -4\\overrightarrow{i} + 0\\overrightarrow{j} = -4\\overrightarrow{i}$.",
+          explanationEn: "$\\overrightarrow{a} = -4\\overrightarrow{i} + 0\\overrightarrow{j} = -4\\overrightarrow{i}$."
+        },
+        {
+          id: "q10-4",
+          vi: "Trong hệ trục $(O; \\overrightarrow{i}, \\overrightarrow{j})$, tọa độ của vectơ $\\overrightarrow{i} + \\overrightarrow{j}$ là:",
+          en: "In coordinate system $(O; \\overrightarrow{i}, \\overrightarrow{j})$, what are the coordinates of $\\overrightarrow{i} + \\overrightarrow{j}$?",
+          optionsVi: ["$(-1; 1)$", "$(1; 0)$", "$(0; 1)$", "$(1; 1)$"],
+          optionsEn: ["$(-1; 1)$", "$(1; 0)$", "$(0; 1)$", "$(1; 1)$"],
+          answer: 3,
+          explanationVi: "$\\overrightarrow{i} + \\overrightarrow{j} = 1\\overrightarrow{i} + 1\\overrightarrow{j} = (1; 1)$.",
+          explanationEn: "$\\overrightarrow{i} + \\overrightarrow{j} = 1\\overrightarrow{i} + 1\\overrightarrow{j} = (1; 1)$."
+        },
+        {
+          id: "q10-5",
+          vi: "Trong hệ tọa độ $Oxy$, cho tam giác $ABC$ có $A(3; 5), B(1; 2), C(5; 2)$. Tìm tọa độ trọng tâm $G$ của tam giác $ABC$.",
+          en: "In the $Oxy$ plane, given $\\triangle ABC$ with $A(3; 5), B(1; 2), C(5; 2)$. Find the centroid $G$:",
+          optionsVi: [
+            "$G(3; 3)$",
+            "$G\\left(\\frac{9}{2}; \\frac{9}{2}\\right)$",
+            "$G(9; 9)$",
+            "$G(-3; -3)$"
+          ],
+          optionsEn: [
+            "$G(3; 3)$",
+            "$G\\left(\\frac{9}{2}; \\frac{9}{2}\\right)$",
+            "$G(9; 9)$",
+            "$G(-3; -3)$"
+          ],
+          answer: 0,
+          explanationVi: "$x_G = \\frac{3+1+5}{3} = 3$; $y_G = \\frac{5+2+2}{3} = 3 \\Rightarrow G(3; 3)$.",
+          explanationEn: "$x_G = \\frac{3+1+5}{3} = 3$; $y_G = \\frac{5+2+2}{3} = 3 \\Rightarrow G(3; 3)$."
+        },
+        {
+          id: "q10-6",
+          vi: "Trong mặt phẳng tọa độ $Oxy$ cho $\\overrightarrow{a} = (2; 1), \\overrightarrow{b} = (3; 4), \\overrightarrow{c} = (7; 2)$. Biết $\\overrightarrow{c} = m\\overrightarrow{a} + n\\overrightarrow{b}$, khi đó:",
+          en: "Given $\\overrightarrow{a} = (2; 1), \\overrightarrow{b} = (3; 4), \\overrightarrow{c} = (7; 2)$ and $\\overrightarrow{c} = m\\overrightarrow{a} + n\\overrightarrow{b}$. Find $m$ and $n$:",
+          optionsVi: [
+            "$m = -\\frac{22}{5}; n = -\\frac{3}{5}$",
+            "$m = \\frac{1}{5}; n = -\\frac{3}{5}$",
+            "$m = \\frac{22}{5}; n = -\\frac{3}{5}$",
+            "$m = \\frac{22}{5}; n = \\frac{3}{5}$"
+          ],
+          optionsEn: [
+            "$m = -\\frac{22}{5}; n = -\\frac{3}{5}$",
+            "$m = \\frac{1}{5}; n = -\\frac{3}{5}$",
+            "$m = \\frac{22}{5}; n = -\\frac{3}{5}$",
+            "$m = \\frac{22}{5}; n = \\frac{3}{5}$"
+          ],
+          answer: 2,
+          explanationVi: "Giải hệ $2m + 3n = 7$ và $m + 4n = 2$ ta được $m = \\frac{22}{5}, n = -\\frac{3}{5}$.",
+          explanationEn: "Solving $2m + 3n = 7$ and $m + 4n = 2$ gives $m = \\frac{22}{5}, n = -\\frac{3}{5}$."
+        },
+        {
+          id: "q10-7",
+          vi: "Cho tam giác $ABC$ với $A(3; -1), B(-4; 2), C(4; 3)$. Tìm điểm $D$ để $ABCD$ là hình bình hành.",
+          en: "Given triangle $ABC$ with $A(3; -1), B(-4; 2), C(4; 3)$. Find point $D$ so that $ABCD$ is a parallelogram:",
+          optionsVi: ["$D(3; 6)$", "$D(-3; 6)$", "$D(11; 0)$", "$D(-3; -6)$"],
+          optionsEn: ["$D(3; 6)$", "$D(-3; 6)$", "$D(11; 0)$", "$D(-3; -6)$"],
+          answer: 2,
+          explanationVi: "$\\overrightarrow{AB} = \\overrightarrow{DC} \\Leftrightarrow (-7; 3) = (4 - x_D; 3 - y_D) \\Rightarrow D(11; 0)$.",
+          explanationEn: "$\\overrightarrow{AB} = \\overrightarrow{DC} \\Leftrightarrow (-7; 3) = (4 - x_D; 3 - y_D) \\Rightarrow D(11; 0)$."
+        },
+        {
+          id: "q10-8",
+          vi: "Cho $\\overrightarrow{u} = (3; -2), \\overrightarrow{v} = (1; 6)$. Khẳng định nào sau đây là đúng?",
+          en: "Given $\\overrightarrow{u} = (3; -2)$ and $\\overrightarrow{v} = (1; 6)$. Which statement is true?",
+          optionsVi: [
+            "$\\overrightarrow{u} + \\overrightarrow{v}$ và $\\overrightarrow{a} = (-4; 4)$ ngược hướng",
+            "$\\overrightarrow{u}, \\overrightarrow{v}$ cùng phương",
+            "$\\overrightarrow{u} - \\overrightarrow{v}$ và $\\overrightarrow{b} = (6; -24)$ cùng hướng",
+            "$2\\overrightarrow{u} + \\overrightarrow{v}$ và $\\overrightarrow{v}$ cùng phương"
+          ],
+          optionsEn: [
+            "$\\overrightarrow{u} + \\overrightarrow{v}$ and $\\overrightarrow{a} = (-4; 4)$ have opposite directions",
+            "$\\overrightarrow{u}$ and $\\overrightarrow{v}$ are collinear",
+            "$\\overrightarrow{u} - \\overrightarrow{v}$ and $\\overrightarrow{b} = (6; -24)$ have the same direction",
+            "$2\\overrightarrow{u} + \\overrightarrow{v}$ and $\\overrightarrow{v}$ are collinear"
+          ],
+          answer: 2,
+          explanationVi: "$\\overrightarrow{u} - \\overrightarrow{v} = (2; -8)$ và $\\overrightarrow{b} = (6; -24) = 3(\\overrightarrow{u} - \\overrightarrow{v})$ nên cùng hướng.",
+          explanationEn: "$\\overrightarrow{u} - \\overrightarrow{v} = (2; -8)$ and $\\overrightarrow{b} = (6; -24) = 3(\\overrightarrow{u} - \\overrightarrow{v})$, so they have the same direction."
+        },
+        {
+          id: "q10-9",
+          vi: "Trong mặt phẳng tọa độ $Oxy$ cho $4$ điểm $A(0; 1), B(1; 3), C(2; 7)$ và $D(0; 3)$. Tìm giao điểm của hai đường thẳng $AC$ và $BD$.",
+          en: "In the $Oxy$ plane, given $A(0; 1), B(1; 3), C(2; 7)$, and $D(0; 3)$. Find the intersection of lines $AC$ and $BD$:",
+          optionsVi: [
+            "$\\left(\\frac{2}{3}; 3\\right)$",
+            "$\\left(\\frac{2}{3}; -3\\right)$",
+            "$\\left(3; -\\frac{2}{3}\\right)$",
+            "$\\left(3; \\frac{2}{3}\\right)$"
+          ],
+          optionsEn: [
+            "$\\left(\\frac{2}{3}; 3\\right)$",
+            "$\\left(\\frac{2}{3}; -3\\right)$",
+            "$\\left(3; -\\frac{2}{3}\\right)$",
+            "$\\left(3; \\frac{2}{3}\\right)$"
+          ],
+          answer: 0,
+          explanationVi: "Đường thẳng $BD: y = 3$, giao với $AC: y = 3x + 1$ tại $\\left(\\frac{2}{3}; 3\\right)$.",
+          explanationEn: "Line $BD: y = 3$ intersects $AC: y = 3x + 1$ at $\\left(\\frac{2}{3}; 3\\right)$."
+        },
+        {
+          id: "q10-10",
+          vi: "Trong mặt phẳng $Oxy$, cho $A(m-1; -1), B(2; -2), C(m+3; 3)$. Tìm giá trị $m$ để $A, B, C$ là ba điểm thẳng hàng.",
+          en: "In the $Oxy$ plane, given $A(m-1; -1), B(2; -2), C(m+3; 3)$. Find $m$ so that $A, B, C$ are collinear:",
+          optionsVi: ["$m = 2$", "$m = 4$", "$m = 3$", "$m = 1$"],
+          optionsEn: ["$m = 2$", "$m = 4$", "$m = 3$", "$m = 1$"],
+          answer: 1,
+          explanationVi: "$\\overrightarrow{AB} = (3-m; -1)$ cùng phương $\\overrightarrow{AC} = (4; 4) \\Leftrightarrow \\frac{3-m}{4} = \\frac{-1}{4} \\Leftrightarrow m = 4$.",
+          explanationEn: "$\\overrightarrow{AB} = (3-m; -1)$ is collinear with $\\overrightarrow{AC} = (4; 4) \\Leftrightarrow \\frac{3-m}{4} = \\frac{-1}{4} \\Leftrightarrow m = 4$."
+        }
+      ]
+    },
   {
     "id": "bai-11",
     "grade": 10,
@@ -1589,9 +1952,9 @@ const DEFAULT_DATA = {
 };
 
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v28")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v29")) || DEFAULT_DATA;
 let currentGrade = 10;
-let currentLessonId = "bai-11";
+let currentLessonId = "bai-10";
 let uiLang = "vi";
 let planDisplayMode = "bilingual"; // "bilingual", "vi", "en"
 let isEditMode = false;
@@ -1610,7 +1973,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v28", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v29", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -1796,7 +2159,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v28", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v29", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -4276,6 +4639,317 @@ function exportSlidesHTML() {
 }
 
 const DEFAULT_EXAMS = [
+{
+    id: "de-bai-10",
+    lessonId: "bai-10",
+    titleVi: "Đề Bài 10: Vectơ trong mặt phẳng tọa độ (Song ngữ Việt – Anh)",
+    titleEn: "Assignment Lesson 10: Vectors in the Coordinate Plane (Bilingual)",
+    mc12: [
+      {
+        level: "NB",
+        vi: "Trong mặt phẳng tọa độ $Oxy$, cho $M(x_M; y_M)$ và $N(x_N; y_N)$. Tọa độ của vectơ $\\overrightarrow{MN}$ là:",
+        en: "In the $Oxy$ plane, given $M(x_M; y_M)$ and $N(x_N; y_N)$. Find the coordinates of $\\overrightarrow{MN}$:",
+        optionsVi: [
+          "$(x_N - x_M; y_N - y_M)$",
+          "$(x_M - x_N; y_M - y_N)$",
+          "$(x_N + x_M; y_N + y_M)$",
+          "$\\left(\\frac{x_M + x_N}{2}; \\frac{y_M + y_N}{2}\\right)$"
+        ],
+        optionsEn: [
+          "$(x_N - x_M; y_N - y_M)$",
+          "$(x_M - x_N; y_M - y_N)$",
+          "$(x_N + x_M; y_N + y_M)$",
+          "$\\left(\\frac{x_M + x_N}{2}; \\frac{y_M + y_N}{2}\\right)$"
+        ],
+        answer: 0,
+        expVi: "Tọa độ vectơ $\\overrightarrow{MN}$ bằng tọa độ điểm ngọn trừ tọa độ điểm gốc: $(x_N - x_M; y_N - y_M)$.",
+        expEn: "$\\overrightarrow{MN} = (x_N - x_M; y_N - y_M)$."
+      },
+      {
+        level: "NB",
+        vi: "Trong mặt phẳng tọa độ $Oxy$, độ dài đoạn thẳng $MN$ với $M(x_M; y_M)$, $N(x_N; y_N)$ được tính bởi công thức:",
+        en: "In the $Oxy$ plane, the distance between $M(x_M; y_M)$ and $N(x_N; y_N)$ is:",
+        optionsVi: [
+          "$\\sqrt{(x_N - x_M)^2 + (y_N - y_M)^2}$",
+          "$|x_N - x_M| + |y_N - y_M|$",
+          "$\\sqrt{(x_N + x_M)^2 + (y_N + y_M)^2}$",
+          "$(x_N - x_M)^2 + (y_N - y_M)^2$"
+        ],
+        optionsEn: [
+          "$\\sqrt{(x_N - x_M)^2 + (y_N - y_M)^2}$",
+          "$|x_N - x_M| + |y_N - y_M|$",
+          "$\\sqrt{(x_N + x_M)^2 + (y_N + y_M)^2}$",
+          "$(x_N - x_M)^2 + (y_N - y_M)^2$"
+        ],
+        answer: 0,
+        expVi: "Độ dài vectơ $\\overrightarrow{MN}$ là $MN = \\sqrt{(x_N - x_M)^2 + (y_N - y_M)^2}$.",
+        expEn: "$MN = \\sqrt{(x_N - x_M)^2 + (y_N - y_M)^2}$."
+      },
+      {
+        level: "NB",
+        vi: "Trong mặt phẳng tọa độ $Oxy$, cho $\\triangle ABC$ có $A(x_A; y_A), B(x_B; y_B), C(x_C; y_C)$. Tọa độ trọng tâm $G$ là:",
+        en: "In $Oxy$, given $\\triangle ABC$ with $A(x_A; y_A), B(x_B; y_B), C(x_C; y_C)$. Find centroid $G$:",
+        optionsVi: [
+          "$G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}\\right)$",
+          "$G\\left(\\frac{x_A + x_B + x_C}{2}; \\frac{y_A + y_B + y_C}{2}\\right)$",
+          "$G(x_A + x_B + x_C; y_A + y_B + y_C)$",
+          "$G\\left(\\frac{x_A + x_B}{3}; \\frac{y_A + y_B}{3}\\right)$"
+        ],
+        optionsEn: [
+          "$G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}\\right)$",
+          "$G\\left(\\frac{x_A + x_B + x_C}{2}; \\frac{y_A + y_B + y_C}{2}\\right)$",
+          "$G(x_A + x_B + x_C; y_A + y_B + y_C)$",
+          "$G\\left(\\frac{x_A + x_B}{3}; \\frac{y_A + y_B}{3}\\right)$"
+        ],
+        answer: 0,
+        expVi: "Tọa độ trọng tâm $G$ bằng trung bình cộng tọa độ ba đỉnh $A, B, C$.",
+        expEn: "$G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}\\right)$."
+      },
+      {
+        level: "NB",
+        vi: "Trong hệ trục tọa độ $(O; \\overrightarrow{i}, \\overrightarrow{j})$, vectơ $\\overrightarrow{u} = -4\\overrightarrow{i} + 0\\overrightarrow{j}$ có tọa độ là:",
+        en: "In $(O; \\overrightarrow{i}, \\overrightarrow{j})$, vector $\\overrightarrow{u} = -4\\overrightarrow{i} + 0\\overrightarrow{j}$ has coordinates:",
+        optionsVi: ["$(-4; 0)$", "$(0; -4)$", "$(4; 0)$", "$(-4; 1)$"],
+        optionsEn: ["$(-4; 0)$", "$(0; -4)$", "$(4; 0)$", "$(-4; 1)$"],
+        answer: 0,
+        expVi: "Nếu $\\overrightarrow{u} = x\\overrightarrow{i} + y\\overrightarrow{j}$ thì $\\overrightarrow{u} = (x; y)$, nên $\\overrightarrow{u} = (-4; 0)$.",
+        expEn: "$\\overrightarrow{u} = -4\\overrightarrow{i} + 0\\overrightarrow{j} = (-4; 0)$."
+      },
+      {
+        level: "TH",
+        vi: "Trong mặt phẳng $Oxy$, cho hai điểm $A(3; 4)$ và $B(3; 2)$. Độ dài đoạn thẳng $AB$ bằng:",
+        en: "In $Oxy$, given $A(3; 4)$ and $B(3; 2)$. Find the length $AB$:",
+        optionsVi: ["$2$", "$6$", "$\\sqrt{40}$", "$4$"],
+        optionsEn: ["$2$", "$6$", "$\\sqrt{40}$", "$4$"],
+        answer: 0,
+        expVi: "$\\overrightarrow{AB} = (0; -2) \\Rightarrow AB = \\sqrt{0^2 + (-2)^2} = 2$.",
+        expEn: "$\\overrightarrow{AB} = (0; -2) \\Rightarrow AB = 2$."
+      },
+      {
+        level: "TH",
+        vi: "Trong lập trình Scratch, chú mèo đi qua $O(0; 0), A(2; 1), B(3; 3)$ và điểm $C$ để $OABC$ là hình bình hành. Tọa độ điểm $C$ là:",
+        en: "In Scratch, the cat visits $O(0; 0), A(2; 1), B(3; 3)$, and $C$ so that $OABC$ is a parallelogram. Find $C$:",
+        optionsVi: ["$(1; 2)$", "$(5; 4)$", "$(-1; -2)$", "$(2; 1)$"],
+        optionsEn: ["$(1; 2)$", "$(5; 4)$", "$(-1; -2)$", "$(2; 1)$"],
+        answer: 0,
+        expVi: "$OABC$ là hình bình hành $\\Leftrightarrow \\overrightarrow{OC} = \\overrightarrow{AB} = (3 - 2; 3 - 1) = (1; 2) \\Rightarrow C(1; 2)$.",
+        expEn: "$\\overrightarrow{OC} = \\overrightarrow{AB} = (1; 2) \\Rightarrow C(1; 2)$."
+      },
+      {
+        level: "TH",
+        vi: "Trong mặt phẳng $Oxy$, cho $A(m - 1; -1), B(2; -2), C(m + 3; 3)$. Ba điểm $A, B, C$ thẳng hàng khi $m$ bằng:",
+        en: "In $Oxy$, given $A(m - 1; -1), B(2; -2), C(m + 3; 3)$. They are collinear when $m$ equals:",
+        optionsVi: ["$4$", "$2$", "$3$", "$1$"],
+        optionsEn: ["$4$", "$2$", "$3$", "$1$"],
+        answer: 0,
+        expVi: "$\\overrightarrow{AB} = (3 - m; -1)$ cùng phương $\\overrightarrow{AC} = (4; 4) \\Leftrightarrow \\frac{3 - m}{4} = \\frac{-1}{4} \\Leftrightarrow m = 4$.",
+        expEn: "$\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ are collinear when $\\frac{3-m}{4} = -\\frac{1}{4} \\Leftrightarrow m = 4$."
+      },
+      {
+        level: "TH",
+        vi: "Trong mặt phẳng $Oxy$, cho $A(3; -1), B(-4; 2), C(4; 3)$. Điểm $D$ để $ABCD$ là hình bình hành có tọa độ:",
+        en: "In $Oxy$, given $A(3; -1), B(-4; 2), C(4; 3)$. Point $D$ making $ABCD$ a parallelogram has coordinates:",
+        optionsVi: ["$(11; 0)$", "$(3; 6)$", "$(-3; 6)$", "$(-11; 0)$"],
+        optionsEn: ["$(11; 0)$", "$(3; 6)$", "$(-3; 6)$", "$(-11; 0)$"],
+        answer: 0,
+        expVi: "$\\overrightarrow{AB} = (-7; 3) = \\overrightarrow{DC} = (4 - x_D; 3 - y_D) \\Rightarrow D(11; 0)$.",
+        expEn: "$\\overrightarrow{AB} = (-7; 3) = \\overrightarrow{DC} \\Rightarrow D(11; 0)$."
+      },
+      {
+        level: "TH",
+        vi: "Trong mặt phẳng $Oxy$, cho $\\overrightarrow{u} = (3; -2)$ và $\\overrightarrow{v} = (1; 6)$. Khẳng định nào sau đây đúng?",
+        en: "In $Oxy$, given $\\overrightarrow{u} = (3; -2)$ and $\\overrightarrow{v} = (1; 6)$. Which statement is true?",
+        optionsVi: [
+          "$\\overrightarrow{u} - \\overrightarrow{v}$ và $\\overrightarrow{b} = (6; -24)$ cùng hướng",
+          "$\\overrightarrow{u}$ và $\\overrightarrow{v}$ cùng phương",
+          "$\\overrightarrow{u} + \\overrightarrow{v}$ và $(-4; 4)$ ngược hướng",
+          "$2\\overrightarrow{u} + \\overrightarrow{v}$ và $\\overrightarrow{v}$ cùng phương"
+        ],
+        optionsEn: [
+          "$\\overrightarrow{u} - \\overrightarrow{v}$ and $\\overrightarrow{b} = (6; -24)$ have the same direction",
+          "$\\overrightarrow{u}$ and $\\overrightarrow{v}$ are collinear",
+          "$\\overrightarrow{u} + \\overrightarrow{v}$ and $(-4; 4)$ are opposite",
+          "$2\\overrightarrow{u} + \\overrightarrow{v}$ and $\\overrightarrow{v}$ are collinear"
+        ],
+        answer: 0,
+        expVi: "$\\overrightarrow{u} - \\overrightarrow{v} = (2; -8)$ và $\\overrightarrow{b} = (6; -24) = 3(\\overrightarrow{u} - \\overrightarrow{v})$ nên hai vectơ cùng hướng.",
+        expEn: "$\\overrightarrow{b} = (6; -24) = 3(\\overrightarrow{u} - \\overrightarrow{v})$ with $3 > 0$, so they have the same direction."
+      },
+      {
+        level: "TH",
+        vi: "Trong mặt phẳng tọa độ $Oxy$, cho $A(0; 1), B(1; 3), C(2; 7), D(0; 3)$. Giao điểm của $AC$ và $BD$ là:",
+        en: "In $Oxy$, given $A(0; 1), B(1; 3), C(2; 7), D(0; 3)$. The intersection of $AC$ and $BD$ is:",
+        optionsVi: [
+          "$\\left(\\frac{2}{3}; 3\\right)$",
+          "$\\left(\\frac{2}{3}; -3\\right)$",
+          "$\\left(3; \\frac{2}{3}\\right)$",
+          "$(2; 3)$"
+        ],
+        optionsEn: [
+          "$\\left(\\frac{2}{3}; 3\\right)$",
+          "$\\left(\\frac{2}{3}; -3\\right)$",
+          "$\\left(3; \\frac{2}{3}\\right)$",
+          "$(2; 3)$"
+        ],
+        answer: 0,
+        expVi: "Đường thẳng $BD: y = 3$ cắt đường thẳng $AC: y = 3x + 1$ tại điểm $\\left(\\frac{2}{3}; 3\\right)$.",
+        expEn: "Line $BD: y = 3$ intersects $AC: y = 3x + 1$ at $\\left(\\frac{2}{3}; 3\\right)$."
+      },
+      {
+        level: "VD",
+        vi: "Tâm bão di chuyển thẳng đều từ $A(13,8; 108,3)$ đến $B(14,1; 106,3)$ trong $12$ giờ. Tọa độ tâm bão sau $9$ giờ là:",
+        en: "A storm center moves uniformly from $A(13.8; 108.3)$ to $B(14.1; 106.3)$ in $12$ hours. Find its coordinates at hour $9$:",
+        optionsVi: [
+          "$(14,025; 106,8)$",
+          "$(14,05; 107,3)$",
+          "$(13,95; 107,8)$",
+          "$(14,175; 105,8)$"
+        ],
+        optionsEn: [
+          "$(14.025; 106.8)$",
+          "$(14.05; 107.3)$",
+          "$(13.95; 107.8)$",
+          "$(14.175; 105.8)$"
+        ],
+        answer: 0,
+        expVi: "$\\overrightarrow{AM} = \\frac{9}{12}\\overrightarrow{AB} = \\frac{3}{4}(0,3; -2) = (0,225; -1,5) \\Rightarrow M(14,025; 106,8)$.",
+        expEn: "$\\overrightarrow{AM} = \\frac{3}{4}\\overrightarrow{AB} = (0.225; -1.5) \\Rightarrow M(14.025; 106.8)$."
+      },
+      {
+        level: "VD",
+        vi: "Trong mặt phẳng tọa độ $Oxy$, cho $\\triangle ABC$ có $A(0; 0), B(3; 4), C(6; 8)$. Biết $M$ thỏa mãn $\\overrightarrow{BM} = \\frac{1}{3}\\overrightarrow{BC}$, tọa độ điểm $M$ là:",
+        en: "In $Oxy$, given $\\triangle ABC$ with $A(0; 0), B(3; 4), C(6; 8)$. Given $\\overrightarrow{BM} = \\frac{1}{3}\\overrightarrow{BC}$, find point $M$:",
+        optionsVi: [
+          "$M\\left(4; \\frac{16}{3}\\right)$",
+          "$M\\left(5; \\frac{20}{3}\\right)$",
+          "$M\\left(2; \\frac{8}{3}\\right)$",
+          "$M(4; 5)$"
+        ],
+        optionsEn: [
+          "$M\\left(4; \\frac{16}{3}\\right)$",
+          "$M\\left(5; \\frac{20}{3}\\right)$",
+          "$M\\left(2; \\frac{8}{3}\\right)$",
+          "$M(4; 5)$"
+        ],
+        answer: 0,
+        expVi: "$\\overrightarrow{BC} = (3; 4) \\Rightarrow \\overrightarrow{BM} = \\frac{1}{3}\\overrightarrow{BC} = \\left(1; \\frac{4}{3}\\right) \\Rightarrow M\\left(4; \\frac{16}{3}\\right)$.",
+        expEn: "$\\overrightarrow{BC} = (3; 4) \\Rightarrow \\overrightarrow{BM} = \\left(1; \\frac{4}{3}\\right) \\Rightarrow M\\left(4; \\frac{16}{3}\\right)$."
+      }
+    ],
+    tf2: [
+      {
+        titleVi: "Câu 1 (Đúng/Sai - Hình bình hành & thẳng hàng trên Oxy): Trong mặt phẳng tọa độ $Oxy$, cho $A(1; 2)$, $B(4; 6)$, $C(5; 3)$ và điểm $D$ sao cho $ABCD$ là hình bình hành.",
+        titleEn: "Question 1 (True/False - Parallelogram & Collinearity in Oxy): In $Oxy$, given $A(1; 2)$, $B(4; 6)$, $C(5; 3)$, and $D$ such that $ABCD$ is a parallelogram.",
+        items: [
+          {
+            key: "a",
+            vi: "a) Vectơ $\\overrightarrow{AB}$ có tọa độ $(3; 4)$ và độ dài $AB = 5$.",
+            en: "a) Vector $\\overrightarrow{AB}$ has coordinates $(3; 4)$ and length $AB = 5$.",
+            answer: true,
+            expVi: "Đúng. $\\overrightarrow{AB} = (3; 4) \\Rightarrow AB = \\sqrt{3^2 + 4^2} = 5$.",
+            expEn: "True. $\\overrightarrow{AB} = (3; 4) \\Rightarrow AB = 5$."
+          },
+          {
+            key: "b",
+            vi: "b) Tọa độ đỉnh $D$ của hình bình hành $ABCD$ là $(2; -1)$.",
+            en: "b) Vertex $D$ of parallelogram $ABCD$ has coordinates $(2; -1)$.",
+            answer: true,
+            expVi: "Đúng. $\\overrightarrow{AD} = \\overrightarrow{BC} = (1; -3) \\Rightarrow D(2; -1)$.",
+            expEn: "True. $\\overrightarrow{AD} = \\overrightarrow{BC} = (1; -3) \\Rightarrow D(2; -1)$."
+          },
+          {
+            key: "c",
+            vi: "c) Điểm $M(x; 0)$ thuộc trục hoành sao cho $A, B, M$ thẳng hàng có hoành độ $x = -\\frac{1}{2}$.",
+            en: "c) Point $M(x; 0)$ on the x-axis collinear with $A, B$ has abscissa $x = -\\frac{1}{2}$.",
+            answer: true,
+            expVi: "Đúng. $\\overrightarrow{AM} = (x - 1; -2)$ cùng phương $\\overrightarrow{AB} = (3; 4) \\Leftrightarrow \\frac{x - 1}{3} = \\frac{-2}{4} \\Leftrightarrow x = -\\frac{1}{2}$.",
+            expEn: "True. $\\frac{x-1}{3} = \\frac{-2}{4} \\Leftrightarrow x = -\\frac{1}{2}$."
+          },
+          {
+            key: "d",
+            vi: "d) Tâm $I$ của hình bình hành $ABCD$ cách gốc tọa độ $O$ một khoảng bằng $\\frac{\\sqrt{58}}{2}$.",
+            en: "d) The center $I$ of parallelogram $ABCD$ is at distance $\\frac{\\sqrt{58}}{2}$ from origin $O$.",
+            answer: false,
+            expVi: "Sai. Tâm $I\\left(3; \\frac{5}{2}\\right)$ nên $OI = \\sqrt{3^2 + \\left(\\frac{5}{2}\\right)^2} = \\frac{\\sqrt{61}}{2}$.",
+            expEn: "False. Midpoint $I\\left(3; \\frac{5}{2}\\right)$ gives $OI = \\frac{\\sqrt{61}}{2}$."
+          }
+        ]
+      },
+      {
+        titleVi: "Câu 2 (Đúng/Sai - Mô hình tọa độ quỹ đạo tâm bão): Tâm bão di chuyển thẳng đều từ $A(13,8; 108,3)$ đến $B(14,1; 106,3)$ trong $12$ giờ.",
+        titleEn: "Question 2 (True/False - Typhoon Trajectory Coordinate Model): A storm center moves uniformly from $A(13.8; 108.3)$ to $B(14.1; 106.3)$ in $12$ hours.",
+        items: [
+          {
+            key: "a",
+            vi: "a) Vectơ độ dời toàn hành trình $12$ giờ là $\\overrightarrow{AB} = (0,3; -2)$.",
+            en: "a) The $12$-hour displacement vector is $\\overrightarrow{AB} = (0.3; -2)$.",
+            answer: true,
+            expVi: "Đúng. $\\overrightarrow{AB} = (14,1 - 13,8; 106,3 - 108,3) = (0,3; -2)$.",
+            expEn: "True. $\\overrightarrow{AB} = (0.3; -2)$."
+          },
+          {
+            key: "b",
+            vi: "b) Vận tốc dịch chuyển tọa độ mỗi giờ của tâm bão là $\\overrightarrow{v} = (0,025; -\\frac{1}{6})$.",
+            en: "b) The hourly coordinate velocity vector is $\\overrightarrow{v} = (0.025; -\\frac{1}{6})$.",
+            answer: true,
+            expVi: "Đúng. $\\overrightarrow{v} = \\frac{1}{12}\\overrightarrow{AB} = \\left(0,025; -\\frac{1}{6}\\right)$.",
+            expEn: "True. $\\overrightarrow{v} = \\frac{1}{12}\\overrightarrow{AB} = \\left(0.025; -\\frac{1}{6}\\right)$."
+          },
+          {
+            key: "c",
+            vi: "c) Tại thời điểm $9$ giờ, tâm bão ở vị trí $M(14,025; 106,8)$.",
+            en: "c) At hour $9$, the storm center is at $M(14.025; 106.8)$.",
+            answer: true,
+            expVi: "Đúng. $\\overrightarrow{AM} = \\frac{3}{4}\\overrightarrow{AB} = (0,225; -1,5) \\Rightarrow M(14,025; 106,8)$.",
+            expEn: "True. $\\overrightarrow{AM} = \\frac{3}{4}\\overrightarrow{AB} \\Rightarrow M(14.025; 106.8)$."
+          },
+          {
+            key: "d",
+            vi: "d) Sau $15$ giờ kể từ lúc xuất phát tại $A$, hoành độ tâm bão là $14,2$.",
+            en: "d) After $15$ hours from $A$, the storm reaches x-coordinate $14.2$.",
+            answer: false,
+            expVi: "Sai. Sau $15$ giờ: $x = 13,8 + 15 \\cdot 0,025 = 14,175 \\ne 14,2$.",
+            expEn: "False. At hour $15$, $x = 13.8 + 15(0.025) = 14.175$."
+          }
+        ]
+      }
+    ],
+    short4: [
+      {
+        level: "NB",
+        vi: "Câu 1: Trong mặt phẳng $Oxy$, cho $A(1; -3)$ và $B(-5; 1)$. Tính tổng hoành độ và tung độ của trung điểm đoạn thẳng $AB$.",
+        en: "Question 1: In $Oxy$, given $A(1; -3)$ and $B(-5; 1)$. Find the sum of coordinates of the midpoint of $AB$.",
+        answers: ["-3"],
+        expVi: "Trung điểm $I(-2; -1)$, tổng tọa độ bằng $-2 + (-1) = -3$.",
+        expEn: "Midpoint $I(-2; -1) \\Rightarrow -2 + (-1) = -3$."
+      },
+      {
+        level: "TH",
+        vi: "Câu 2: Trong mặt phẳng $Oxy$, cho $A(m - 1; -1), B(2; -2), C(m + 3; 3)$. Tìm giá trị của $m$ để $A, B, C$ thẳng hàng.",
+        en: "Question 2: In $Oxy$, given $A(m - 1; -1), B(2; -2), C(m + 3; 3)$. Find $m$ so that $A, B, C$ are collinear.",
+        answers: ["4"],
+        expVi: "$\\overrightarrow{AB} = (3 - m; -1)$ cùng phương $\\overrightarrow{AC} = (4; 4) \\Leftrightarrow \\frac{3 - m}{4} = \\frac{-1}{4} \\Leftrightarrow m = 4$.",
+        expEn: "$\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ are collinear when $m = 4$."
+      },
+      {
+        level: "VD",
+        vi: "Câu 3: Trong mặt phẳng $Oxy$, cho $\\triangle ABC$ có $A(2; 1)$, $B(-1; 4)$ và trọng tâm $G(2; 3)$. Tính tổng hoành độ và tung độ của đỉnh $C$.",
+        en: "Question 3: In $Oxy$, $\\triangle ABC$ has $A(2; 1)$, $B(-1; 4)$, and centroid $G(2; 3)$. Find $x_C + y_C$.",
+        answers: ["9"],
+        expVi: "$x_C = 3(2) - 2 - (-1) = 5$ và $y_C = 3(3) - 1 - 4 = 4 \\Rightarrow C(5; 4) \\Rightarrow x_C + y_C = 9$.",
+        expEn: "$C(5; 4) \\Rightarrow x_C + y_C = 9$."
+      },
+      {
+        level: "VD",
+        vi: "Câu 4: Trong mặt phẳng $Oxy$, cho $A(1; 2), B(4; 6)$. Tìm hoành độ điểm $M(x; 0)$ thuộc trục hoành sao cho $MA + MB$ nhỏ nhất (nhập số thập phân dạng 1.75 hoặc 1,75).",
+        en: "Question 4: In $Oxy$, given $A(1; 2)$ and $B(4; 6)$. Find the x-coordinate of $M(x; 0)$ on the x-axis minimizing $MA + MB$.",
+        answers: ["1.75", "1,75", "7/4"],
+        expVi: "Lấy $A'(1; -2)$ đối xứng $A$ qua $Ox$: $M(x; 0) \\in A'B \\Leftrightarrow \\frac{x - 1}{3} = \\frac{2}{8} \\Leftrightarrow x = 1,75$.",
+        expEn: "Reflecting $A(1; 2)$ across $Ox$ to $A'(1; -2)$ gives $x = 1.75$."
+      }
+    ]
+  }
+,
   {
     id: "de-bai-11",
     lessonId: "bai-11",
@@ -4567,15 +5241,15 @@ const DEFAULT_EXAMS = [
     ]
   }];
 
-let examState = JSON.parse(localStorage.getItem("math_exams_v6")) || {
+let examState = JSON.parse(localStorage.getItem("math_exams_v7")) || {
   exams: DEFAULT_EXAMS,
-  currentExamId: "de-bai-9",
+  currentExamId: "de-bai-10",
   submissions: []
 };
 let showAllSolutionsMode = false;
 
 function saveExamState() {
-  localStorage.setItem("math_exams_v6", JSON.stringify(examState));
+  localStorage.setItem("math_exams_v7", JSON.stringify(examState));
 }
 
 function getCurrentExam() {
@@ -5710,6 +6384,7 @@ function restoreStudentDraftAnswers(draft) {
 }
 
 function onStudentIdentityChange() {
+  updateDynamicWatermarkText();
   if (examIsSubmitted || examSubmittedByStudent) return;
   const autoChk = document.getElementById("chk-auto-unique-per-student");
   if (!autoChk || !autoChk.checked) return;
@@ -6194,16 +6869,35 @@ function toggleScreenshotShield() {
   showToast(screenshotShieldEnabled ? "Đã bật lớp chống chụp màn hình & nhiễu chống chụp thiết bị khác!" : "Đã tắt lớp chống chụp màn hình.");
 }
 
+function getDynamicStudentWatermarkText() {
+  const rawName = (document.getElementById("stu-fullname")?.value || "").trim() || "CHƯA NHẬP TÊN HS";
+  const rawCode = (document.getElementById("stu-code")?.value || "").trim() || "CHƯA CÓ MÃ HS";
+  const rawClass = (document.getElementById("stu-class")?.value || "").trim();
+  const classTag = rawClass ? ` · LỚP: ${rawClass.toUpperCase()}` : "";
+  const unit = `CHỐNG CHỤP MÀN HÌNH · HS: ${rawName.toUpperCase()} · MÃ HS: ${rawCode.toUpperCase()}${classTag} · ${activeVariantCode} · `;
+  return unit.repeat(28);
+}
+
+function updateDynamicWatermarkText() {
+  const wm = document.getElementById("exam-anti-photo-watermark");
+  if (wm) {
+    wm.setAttribute("data-wm-text", getDynamicStudentWatermarkText());
+  }
+}
+
 function applyAntiScreenshotProtectionToArea() {
   const area = document.getElementById("exam-questions-area");
   if (!area) return;
   area.classList.add("exam-protected-area");
-  if (screenshotShieldEnabled && !document.getElementById("exam-anti-photo-watermark")) {
-    const wm = document.createElement("div");
+  let wm = document.getElementById("exam-anti-photo-watermark");
+  if (!wm) {
+    wm = document.createElement("div");
     wm.id = "exam-anti-photo-watermark";
     wm.className = "anti-photo-grid-layer";
     area.appendChild(wm);
   }
+  wm.classList.toggle("hidden", !screenshotShieldEnabled);
+  wm.setAttribute("data-wm-text", getDynamicStudentWatermarkText());
   if (!area.dataset.shieldBound) {
     area.dataset.shieldBound = "1";
     area.addEventListener("contextmenu", (e) => {
