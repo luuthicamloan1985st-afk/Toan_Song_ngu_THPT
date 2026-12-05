@@ -874,6 +874,56 @@
             </div>
           </div>
 
+          <!-- LARGE COHORT SUBMISSIONS LOG (PROMINENT TOP POSITION) -->
+          <div id="teacher-submissions-log" class="bg-emerald-50/60 border-2 border-emerald-300 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base font-extrabold text-blue-950 flex items-center gap-2">
+                  <span>&#128202; Bảng Điểm Học Sinh (Tự Động Chấm &amp; Lưu)</span>
+                  <span id="submissions-badge-pill" class="bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">0 HS</span>
+                </h4>
+                <p id="submissions-count-lbl" class="text-xs text-slate-600">Đã lưu 0 lượt nộp bài trên trình duyệt.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <input id="filter-sub-search" type="text" oninput="renderSubmissionsTable()" placeholder="Lọc theo tên / lớp / mã HS..."
+                  class="text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+                <button type="button" onclick="syncGradesFromGoogleSheets(true)" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-2xs">
+                  &#8635; Tải điểm từ Google Sheets
+                </button>
+                <button type="button" onclick="importStudentReceiptPrompt()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-2xs">
+                  &#128229; Nhập phiếu điểm HS
+                </button>
+                <button type="button" onclick="exportExamAndGradesGoogleSheets()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  &#128202; Xuất Google Sheets (.xlsx)
+                </button>
+                <button type="button" onclick="exportSubmissionsCSV()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  &#128196; Xuất CSV
+                </button>
+                <button type="button" onclick="clearSubmissionsLog()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-1.5 rounded-lg">
+                  Xóa lịch sử
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-emerald-200 max-h-[300px] overflow-y-auto bg-white">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="navy-header text-white sticky top-0">
+                  <tr>
+                    <th class="px-3 py-2.5">STT</th>
+                    <th class="px-3 py-2.5">Họ và tên</th>
+                    <th class="px-3 py-2.5">Lớp</th>
+                    <th class="px-3 py-2.5">Mã HS</th>
+                    <th class="px-3 py-2.5">Đề bài</th>
+                    <th class="px-3 py-2.5">Điểm số</th>
+                    <th class="px-3 py-2.5">Chi tiết (TN / Đ-S / TLN)</th>
+                    <th class="px-3 py-2.5">Thời gian nộp</th>
+                  </tr>
+                </thead>
+                <tbody id="submissions-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+
           <!-- Student Info Bar (For large student cohorts) -->
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-blue-50/60 border border-blue-200 rounded-xl p-3.5 text-xs">
             <div>
@@ -911,46 +961,6 @@
             </button>
           </div>
 
-          <!-- LARGE COHORT SUBMISSIONS LOG -->
-          <div id="teacher-submissions-log" class="pt-5 border-t-2 border-slate-200 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h4 class="text-base font-extrabold text-blue-950">&#128202; Bảng Điểm Tự Động (Hỗ Trợ Số Lượng Học Sinh Lớn)</h4>
-                <p id="submissions-count-lbl" class="text-xs text-slate-500">Đã lưu 0 lượt nộp bài trên trình duyệt.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 no-print">
-                <input id="filter-sub-search" type="text" oninput="renderSubmissionsTable()" placeholder="Lọc theo tên / lớp / mã HS..."
-                  class="text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
-                <button onclick="exportExamAndGradesGoogleSheets()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
-                  &#128202; Xuất Google Sheets (.xlsx / Sheets)
-                </button>
-                <button onclick="exportSubmissionsCSV()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
-                  &#128196; Xuất CSV
-                </button>
-                <button onclick="clearSubmissionsLog()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-1.5 rounded-lg">
-                  Xóa lịch sử điểm
-                </button>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-[340px] overflow-y-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="navy-header text-white sticky top-0">
-                  <tr>
-                    <th class="px-3 py-2.5">STT</th>
-                    <th class="px-3 py-2.5">Họ và tên</th>
-                    <th class="px-3 py-2.5">Lớp</th>
-                    <th class="px-3 py-2.5">Mã HS</th>
-                    <th class="px-3 py-2.5">Đề bài</th>
-                    <th class="px-3 py-2.5">Điểm số</th>
-                    <th class="px-3 py-2.5">Chi tiết (TN / Đ-S / TLN)</th>
-                    <th class="px-3 py-2.5">Thời gian nộp</th>
-                  </tr>
-                </thead>
-                <tbody id="submissions-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1952,7 +1962,7 @@ const DEFAULT_DATA = {
 };
 
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v29")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v30")) || DEFAULT_DATA;
 let currentGrade = 10;
 let currentLessonId = "bai-10";
 let uiLang = "vi";
@@ -1973,7 +1983,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v29", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v30", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -2159,7 +2169,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v29", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v30", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -2601,119 +2611,119 @@ const CUSTOM_PPT_SLIDES = {
       "speakEn": "Practice 1: Given an equilateral triangle ABC. Find the angle between vector AB and vector BC."
     },
     {
-      "tag": "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ · MỞ ĐẦU VẬT LÍ",
-      "title": "2. Tích vô hướng của hai vectơ",
-      "subtitle": "2. The dot product of two vectors",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <div class=\"space-y-2\">\n      <p>Trong Vật lí, nếu lực $\\overrightarrow{F}$ không đổi tác động vào một vật và điểm đặt của lực chuyển động thẳng từ $M$ tới $N$, thì công $A$ của lực $\\overrightarrow{F}$ được tính theo công thức:</p>\n      <div class=\"bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-center font-extrabold text-blue-950\">\n        $$A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\cos(\\overrightarrow{F}, \\overrightarrow{MN})$$\n      </div>\n      <p>Toán học gọi giá trị $A$ (không kể đơn vị đo) trong biểu thức trên là <strong>tích vô hướng</strong> của hai vectơ $\\overrightarrow{F}$ và $\\overrightarrow{MN}$.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-2 text-sky-700 italic\">\n      <p>In Physics, if a constant force $\\overrightarrow{F}$ acts on an object and moves its point of application in a straight line from $M$ to $N$, the work $A$ done by $\\overrightarrow{F}$ is given by the formula above.</p>\n      <p>In Mathematics, the value $A$ (excluding units) is called the <strong>dot product</strong> of the two vectors $\\overrightarrow{F}$ and $\\overrightarrow{MN}$.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5 flex flex-col items-center\">\n    <svg viewBox=\"0 0 380 215\" class=\"max-h-52 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <defs>\n    <marker id=\"arrForceF\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"arrDispMN\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#1d4ed8\"/></marker>\n  </defs>\n  <line x1=\"25\" y1=\"168\" x2=\"355\" y2=\"168\" stroke=\"#64748b\" stroke-width=\"2.5\"/>\n  <rect x=\"52\" y=\"114\" width=\"66\" height=\"54\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.2\"/>\n  <text x=\"85\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">Vật / Object</text>\n  <rect x=\"232\" y=\"114\" width=\"66\" height=\"54\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"85\" y1=\"141\" x2=\"262\" y2=\"141\" stroke=\"#1d4ed8\" stroke-width=\"3\" marker-end=\"url(#arrDispMN)\"/>\n  <circle cx=\"85\" cy=\"141\" r=\"4\" fill=\"#1d4ed8\"/>\n  <text x=\"76\" y=\"188\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">M</text>\n  <text x=\"260\" y=\"188\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">N</text>\n  <line x1=\"85\" y1=\"141\" x2=\"205\" y2=\"66\" stroke=\"#dc2626\" stroke-width=\"3.2\" marker-end=\"url(#arrForceF)\"/>\n  <path d=\"M 130,141 A 45,45 0 0,0 123,117\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.2\"/>\n  <text x=\"142\" y=\"128\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">&phi;</text>\n  <text x=\"195\" y=\"56\" font-size=\"16\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <line x1=\"193\" y1=\"41\" x2=\"207\" y2=\"41\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <polygon points=\"207,38 213,41 207,44\" fill=\"#dc2626\"/>\n</svg>\n  </div>\n</div>",
-      "speakEn": "In Physics, work A equals the magnitude of force F times the length of MN times cosine of the angle between F and MN. In Mathematics, this value is called the dot product of vectors F and MN."
+      "tag": "2. THE DOT PRODUCT OF TWO VECTORS · PHYSICS MOTIVATION",
+      "title": "2. The Dot Product of Two Vectors",
+      "subtitle": "Connecting Work in Physics to the Dot Product in Mathematics",
+      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <p>In Physics, if a constant force $\\overrightarrow{F}$ acts on an object and moves its point of application along a straight line from $M$ to $N$, the work $A$ done by force $\\overrightarrow{F}$ is calculated by:</p>\n    <div class=\"bg-sky-50 border border-sky-200 rounded-xl p-3 text-center font-extrabold text-blue-950\">\n      $$A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{MN}| \\cdot \\cos(\\overrightarrow{F}, \\overrightarrow{MN})$$\n    </div>\n    <p>In Mathematics, the scalar value $A$ (excluding units of measurement) in the expression above is called the <strong>dot product</strong> (or scalar product) of the two vectors $\\overrightarrow{F}$ and $\\overrightarrow{MN}$.</p>\n  </div>\n  <div class=\"md:col-span-5 flex flex-col items-center\">\n    <svg viewBox=\"0 0 380 215\" class=\"max-h-52 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <defs>\n    <marker id=\"arrForceF\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"arrDispMN\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#1d4ed8\"/></marker>\n  </defs>\n  <line x1=\"25\" y1=\"168\" x2=\"355\" y2=\"168\" stroke=\"#64748b\" stroke-width=\"2.5\"/>\n  <rect x=\"52\" y=\"114\" width=\"66\" height=\"54\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.2\"/>\n  <text x=\"85\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">Object</text>\n  <rect x=\"232\" y=\"114\" width=\"66\" height=\"54\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"85\" y1=\"141\" x2=\"262\" y2=\"141\" stroke=\"#1d4ed8\" stroke-width=\"3\" marker-end=\"url(#arrDispMN)\"/>\n  <circle cx=\"85\" cy=\"141\" r=\"4\" fill=\"#1d4ed8\"/>\n  <text x=\"76\" y=\"188\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">M</text>\n  <text x=\"260\" y=\"188\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">N</text>\n  <line x1=\"85\" y1=\"141\" x2=\"205\" y2=\"66\" stroke=\"#dc2626\" stroke-width=\"3.2\" marker-end=\"url(#arrForceF)\"/>\n  <path d=\"M 130,141 A 45,45 0 0,0 123,117\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.2\"/>\n  <text x=\"142\" y=\"128\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">&phi;</text>\n  <text x=\"195\" y=\"56\" font-size=\"16\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <line x1=\"193\" y1=\"41\" x2=\"207\" y2=\"41\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <polygon points=\"207,38 213,41 207,44\" fill=\"#dc2626\"/>\n</svg>\n  </div>\n</div>",
+      "speakEn": "In Physics, work A equals the magnitude of force F times the length of MN times cosine of the angle between F and MN. In Mathematics, this scalar value is called the dot product of vectors F and MN."
     },
     {
-      "tag": "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ · ĐỊNH NGHĨA & CHÚ Ý",
-      "title": "2. Tích vô hướng của hai vectơ",
-      "subtitle": "2. The dot product of two vectors",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    <p><strong>Định nghĩa:</strong> Tích vô hướng của hai vectơ $\\overrightarrow{u}$ và $\\overrightarrow{v}$ là một số, kí hiệu $\\overrightarrow{u} \\cdot \\overrightarrow{v}$, được xác định bởi công thức:</p>\n    <div class=\"text-center font-extrabold text-blue-950\">\n      $$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$$\n    </div>\n    <hr class=\"border-blue-200\"/>\n    <p class=\"text-sky-700 italic\"><strong>Definition:</strong> The dot product of two vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ is a scalar, denoted $\\overrightarrow{u} \\cdot \\overrightarrow{v}$, defined by the formula above.</p>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2\">\n    <div class=\"space-y-1\">\n      <div class=\"font-extrabold text-amber-950\">Chú ý:</div>\n      <p>&bull; $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.</p>\n      <p>&bull; Bình phương vô hướng của vectơ $\\overrightarrow{u}$: $\\overrightarrow{u}^2 = \\overrightarrow{u} \\cdot \\overrightarrow{u} = |\\overrightarrow{u}|^2$.</p>\n      <p>&bull; Bình phương vô hướng của một vectơ bằng bình phương độ dài của vectơ đó.</p>\n    </div>\n    <hr class=\"border-amber-200\"/>\n    <div class=\"space-y-1 text-sky-700 italic\">\n      <div class=\"font-extrabold not-italic text-sky-800\">Note:</div>\n      <p>&bull; $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.</p>\n      <p>&bull; The scalar square of vector $\\overrightarrow{u}$ is $\\overrightarrow{u}^2 = \\overrightarrow{u} \\cdot \\overrightarrow{u} = |\\overrightarrow{u}|^2$, which equals the square of its magnitude.</p>\n    </div>\n  </div>\n</div>",
+      "tag": "2. THE DOT PRODUCT OF TWO VECTORS · DEFINITION & NOTES",
+      "title": "2. Definition & Key Remarks on the Dot Product",
+      "subtitle": "Scalar Product Formula, Orthogonality, and Scalar Square",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    <p><strong>Definition:</strong> The dot product of two vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ is a real number, denoted $\\overrightarrow{u} \\cdot \\overrightarrow{v}$, defined by:</p>\n    <div class=\"text-center font-extrabold text-blue-950\">\n      $$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$$\n    </div>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1.5\">\n    <div class=\"font-extrabold text-amber-950\">Remarks:</div>\n    <p>&bull; Two vectors are perpendicular if and only if their dot product is zero: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.</p>\n    <p>&bull; The scalar square of vector $\\overrightarrow{u}$ is $\\overrightarrow{u}^2 = \\overrightarrow{u} \\cdot \\overrightarrow{u} = |\\overrightarrow{u}|^2$.</p>\n    <p>&bull; The scalar square of a vector equals the square of its magnitude.</p>\n  </div>\n</div>",
       "speakEn": "Definition: The dot product of two vectors u and v is a real number, defined as the magnitude of u times the magnitude of v times cosine of the angle between u and v."
     },
     {
-      "tag": "2. TÍCH VÔ HƯỚNG · VÍ DỤ 2",
-      "title": "Ví dụ 2",
-      "subtitle": "Example 2",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <div class=\"space-y-2\">\n      <p>Cho hình vuông $ABCD$ có cạnh bằng $a$. Tính các tích vô hướng:</p>\n      <p class=\"font-bold text-blue-950\">$\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$, &nbsp; $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, &nbsp; $\\overrightarrow{AB} \\cdot \\overrightarrow{BD}$.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-2 text-sky-700 italic\">\n      <p>Given a square $ABCD$ of side length $a$. Calculate the dot products:</p>\n      <p class=\"font-bold not-italic\">$\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$, &nbsp; $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, &nbsp; $\\overrightarrow{AB} \\cdot \\overrightarrow{BD}$.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 260 230\" class=\"max-h-48 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <rect x=\"55\" y=\"40\" width=\"145\" height=\"145\" fill=\"#eff6ff\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <line x1=\"55\" y1=\"40\" x2=\"200\" y2=\"185\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"55\" y1=\"185\" x2=\"200\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <text x=\"36\" y=\"38\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"206\" y=\"38\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"206\" y=\"196\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n  <text x=\"36\" y=\"196\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">D</text>\n  <text x=\"122\" y=\"30\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">a</text>\n</svg></div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>&bull; Vì $\\overrightarrow{AB} \\perp \\overrightarrow{AD}$ nên $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$.</p>\n  <p>&bull; $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}| \\cdot |\\overrightarrow{AC}| \\cdot \\cos(\\overrightarrow{AB}, \\overrightarrow{AC}) = a \\cdot a\\sqrt{2} \\cdot \\cos 45^\\circ = a^2$.</p>\n  <p>&bull; $\\overrightarrow{AB} \\cdot \\overrightarrow{BD} = |\\overrightarrow{AB}| \\cdot |\\overrightarrow{BD}| \\cdot \\cos(\\overrightarrow{AB}, \\overrightarrow{BD}) = a \\cdot a\\sqrt{2} \\cdot \\cos 135^\\circ = -a^2$.</p>\n</div>",
+      "tag": "2. THE DOT PRODUCT · EXAMPLE 2",
+      "title": "Example 2",
+      "subtitle": "Computing Dot Products in a Square",
+      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <p>Given a square $ABCD$ with side length $a$. Calculate the following dot products:</p>\n    <p class=\"font-extrabold text-blue-950\">$\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$, &nbsp; $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, &nbsp; $\\overrightarrow{AB} \\cdot \\overrightarrow{BD}$.</p>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 260 230\" class=\"max-h-48 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <rect x=\"55\" y=\"40\" width=\"145\" height=\"145\" fill=\"#eff6ff\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <line x1=\"55\" y1=\"40\" x2=\"200\" y2=\"185\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"55\" y1=\"185\" x2=\"200\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <text x=\"36\" y=\"38\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"206\" y=\"38\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"206\" y=\"196\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n  <text x=\"36\" y=\"196\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">D</text>\n  <text x=\"122\" y=\"30\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">a</text>\n</svg></div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>&bull; Since $\\overrightarrow{AB} \\perp \\overrightarrow{AD}$, we have $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$.</p>\n  <p>&bull; $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}| \\cdot |\\overrightarrow{AC}| \\cdot \\cos(\\overrightarrow{AB}, \\overrightarrow{AC}) = a \\cdot a\\sqrt{2} \\cdot \\cos 45^\\circ = a^2$.</p>\n  <p>&bull; $\\overrightarrow{AB} \\cdot \\overrightarrow{BD} = |\\overrightarrow{AB}| \\cdot |\\overrightarrow{BD}| \\cdot \\cos(\\overrightarrow{AB}, \\overrightarrow{BD}) = a \\cdot a\\sqrt{2} \\cdot \\cos 135^\\circ = -a^2$.</p>\n</div>",
       "speakEn": "Example 2: Given a square ABCD of side length a. Calculate the dot products AB dot AD, AB dot AC, and AB dot BD."
     },
     {
-      "tag": "2. TÍCH VÔ HƯỚNG · LUYỆN TẬP 2",
-      "title": "Luyện tập 2",
-      "subtitle": "Practice 2",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <div class=\"space-y-2\">\n      <p>Cho tam giác $ABC$ có $BC = a$, $CA = b$, $AB = c$.</p>\n      <p>Hãy tìm $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ theo $a, b, c$.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-2 text-sky-700 italic\">\n      <p>Given triangle $ABC$ with $BC = a$, $CA = b$, and $AB = c$.</p>\n      <p>Express $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ in terms of $a, b, c$.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 340 200\" class=\"max-h-48 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <polygon points=\"120,38 55,165 280,165\" fill=\"#fefce8\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <text x=\"115\" y=\"28\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"38\" y=\"176\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"286\" y=\"176\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n  <text x=\"165\" y=\"182\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">a</text>\n  <text x=\"210\" y=\"96\" font-size=\"14\" font-weight=\"bold\" fill=\"#0284c7\">b</text>\n  <text x=\"72\" y=\"98\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">c</text>\n</svg></div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>Theo định lí côsin: $a^2 = b^2 + c^2 - 2bc\\cos A \\Rightarrow bc\\cos A = \\dfrac{b^2 + c^2 - a^2}{2}$.</p>\n  <p>Ta có: $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}| \\cdot |\\overrightarrow{AC}| \\cdot \\cos(\\overrightarrow{AB}, \\overrightarrow{AC}) = cb\\cos A = \\dfrac{b^2 + c^2 - a^2}{2}$.</p>\n</div>",
+      "tag": "2. THE DOT PRODUCT · PRACTICE 2",
+      "title": "Practice 2",
+      "subtitle": "Dot Product in Terms of Triangle Side Lengths",
+      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <p>Given triangle $ABC$ with side lengths $BC = a$, $CA = b$, and $AB = c$.</p>\n    <p>Express $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ in terms of $a, b,$ and $c$.</p>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 340 200\" class=\"max-h-48 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <polygon points=\"120,38 55,165 280,165\" fill=\"#fefce8\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <text x=\"115\" y=\"28\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"38\" y=\"176\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"286\" y=\"176\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n  <text x=\"165\" y=\"182\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">a</text>\n  <text x=\"210\" y=\"96\" font-size=\"14\" font-weight=\"bold\" fill=\"#0284c7\">b</text>\n  <text x=\"72\" y=\"98\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">c</text>\n</svg></div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>By the Law of Cosines: $a^2 = b^2 + c^2 - 2bc\\cos A \\Rightarrow bc\\cos A = \\dfrac{b^2 + c^2 - a^2}{2}$.</p>\n  <p>Therefore: $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}| \\cdot |\\overrightarrow{AC}| \\cdot \\cos(\\overrightarrow{AB}, \\overrightarrow{AC}) = cb\\cos A = \\dfrac{b^2 + c^2 - a^2}{2}$.</p>\n</div>",
       "speakEn": "Practice 2: Given triangle ABC with sides a, b, and c. Express the dot product of AB and AC in terms of a, b, and c."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · HOẠT ĐỘNG 2",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Hoạt động 2",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Activity 2",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-emerald-50/90 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-2.5\">\n    <div class=\"font-extrabold text-emerald-950\">Hoạt động 2 (SGK tr.68):</div>\n    <p>Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{u} = (x; y)$ và $\\overrightarrow{v} = k\\overrightarrow{u}$. Hãy chứng minh công thức $\\overrightarrow{u} \\cdot \\overrightarrow{v} = k(x^2 + y^2)$ trong các trường hợp:</p>\n    <p><strong>a.</strong> $\\overrightarrow{u} = \\overrightarrow{0}$; &nbsp; <strong>b.</strong> $k > 0, \\overrightarrow{u} \\ne \\overrightarrow{0}$; &nbsp; <strong>c.</strong> $k < 0, \\overrightarrow{u} \\ne \\overrightarrow{0}$.</p>\n      </div>\n  <hr class=\"border-sky-200\"/>\n  <div class=\"space-y-2 text-sky-700 italic\">\n    <div class=\"font-extrabold not-italic text-sky-800\">Activity 2 (Textbook p. 68):</div>\n    <p>In $Oxy$, given $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = k\\overrightarrow{u}$, prove the formula $\\overrightarrow{u} \\cdot \\overrightarrow{v} = k(x^2 + y^2)$ for:</p>\n    <p><strong>a.</strong> $\\overrightarrow{u} = \\overrightarrow{0}$; &nbsp; <strong>b.</strong> $k > 0, \\overrightarrow{u} \\ne \\overrightarrow{0}$; &nbsp; <strong>c.</strong> $k < 0, \\overrightarrow{u} \\ne \\overrightarrow{0}$.</p>\n  </div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Khi $\\overrightarrow{u} = \\overrightarrow{0}$ thì $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$. Mặt khác $\\overrightarrow{u} = \\overrightarrow{0} \\Rightarrow x = 0, y = 0$ nên $k(x^2 + y^2) = 0$. Vậy $\\overrightarrow{u} \\cdot \\overrightarrow{v} = k(x^2 + y^2)$.</p>\n  <p><strong>b.</strong> Với $k > 0$ và $\\overrightarrow{u} \\ne \\overrightarrow{0}$: $\\overrightarrow{u}$ và $\\overrightarrow{v} = k\\overrightarrow{u}$ cùng hướng nên $(\\overrightarrow{u}, \\overrightarrow{v}) = 0^\\circ$, $\\cos 0^\\circ = 1$. Suy ra:<br/>$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |k\\overrightarrow{u}| \\cdot \\cos 0^\\circ = \\sqrt{x^2 + y^2} \\cdot k\\sqrt{x^2 + y^2} \\cdot 1 = k(x^2 + y^2)$.</p>\n  <p><strong>c.</strong> Với $k < 0$ và $\\overrightarrow{u} \\ne \\overrightarrow{0}$: $\\overrightarrow{u}$ và $\\overrightarrow{v} = k\\overrightarrow{u}$ ngược hướng nên $(\\overrightarrow{u}, \\overrightarrow{v}) = 180^\\circ$, $\\cos 180^\\circ = -1$. Suy ra:<br/>$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |k\\overrightarrow{u}| \\cdot \\cos 180^\\circ = \\sqrt{x^2 + y^2} \\cdot (-k)\\sqrt{x^2 + y^2} \\cdot (-1) = k(x^2 + y^2)$.</p>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · ACTIVITY 2",
+      "title": "3. Coordinate Expression and Properties – Activity 2",
+      "subtitle": "Dot Product of a Vector and Its Scalar Multiple",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-emerald-50/90 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-2.5\">\n    <div class=\"font-extrabold text-emerald-950\">Activity 2 (Textbook p. 68):</div>\n    <p>In the coordinate plane $Oxy$, given $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = k\\overrightarrow{u}$, prove the formula $\\overrightarrow{u} \\cdot \\overrightarrow{v} = k(x^2 + y^2)$ in each of the following cases:</p>\n    <p><strong>a.</strong> $\\overrightarrow{u} = \\overrightarrow{0}$; &nbsp; <strong>b.</strong> $k > 0, \\overrightarrow{u} \\ne \\overrightarrow{0}$; &nbsp; <strong>c.</strong> $k < 0, \\overrightarrow{u} \\ne \\overrightarrow{0}$.</p>\n  </div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> When $\\overrightarrow{u} = \\overrightarrow{0}$, we have $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$. Also $x = 0, y = 0 \\Rightarrow k(x^2 + y^2) = 0$. Hence $\\overrightarrow{u} \\cdot \\overrightarrow{v} = k(x^2 + y^2)$.</p>\n  <p><strong>b.</strong> For $k > 0$ and $\\overrightarrow{u} \\ne \\overrightarrow{0}$: $\\overrightarrow{u}$ and $\\overrightarrow{v} = k\\overrightarrow{u}$ have the same direction, so $(\\overrightarrow{u}, \\overrightarrow{v}) = 0^\\circ$ and $\\cos 0^\\circ = 1$. Thus:<br/>$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |k\\overrightarrow{u}| \\cdot \\cos 0^\\circ = \\sqrt{x^2 + y^2} \\cdot k\\sqrt{x^2 + y^2} \\cdot 1 = k(x^2 + y^2)$.</p>\n  <p><strong>c.</strong> For $k < 0$ and $\\overrightarrow{u} \\ne \\overrightarrow{0}$: $\\overrightarrow{u}$ and $\\overrightarrow{v} = k\\overrightarrow{u}$ have opposite directions, so $(\\overrightarrow{u}, \\overrightarrow{v}) = 180^\\circ$ and $\\cos 180^\\circ = -1$. Thus:<br/>$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |k\\overrightarrow{u}| \\cdot \\cos 180^\\circ = \\sqrt{x^2 + y^2} \\cdot (-k)\\sqrt{x^2 + y^2} \\cdot (-1) = k(x^2 + y^2)$.</p>\n</div>",
       "speakEn": "Activity 2: Prove the formula for the dot product of vector u equals x, y and vector v equals k times u in each case."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · HOẠT ĐỘNG 3",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Hoạt động 3",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Activity 3",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"space-y-1.5\">\n    <p>Trong mặt phẳng tọa độ $Oxy$, cho hai vectơ không cùng phương $\\overrightarrow{u} = (x; y)$ và $\\overrightarrow{v} = (x'; y')$.</p>\n    <p><strong>a.</strong> Xác định tọa độ của các điểm $A, B$ sao cho $\\overrightarrow{OA} = \\overrightarrow{u}$, $\\overrightarrow{OB} = \\overrightarrow{v}$.</p>\n    <p><strong>b.</strong> Tính $AB^2, OA^2, OB^2$ theo tọa độ của $A$ và $B$.</p>\n    <p><strong>c.</strong> Tính $\\overrightarrow{OA} \\cdot \\overrightarrow{OB}$ theo tọa độ của $A$ và $B$.</p>\n  </div>\n  <hr class=\"border-sky-200\"/>\n  <div class=\"space-y-1.5 text-sky-700 italic\">\n    <p>In the coordinate plane $Oxy$, given two non-collinear vectors $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$.</p>\n    <p><strong>a.</strong> Find the coordinates of points $A$ and $B$ such that $\\overrightarrow{OA} = \\overrightarrow{u}$ and $\\overrightarrow{OB} = \\overrightarrow{v}$.</p>\n    <p><strong>b.</strong> Express $AB^2, OA^2, OB^2$ in terms of the coordinates of $A$ and $B$.</p>\n    <p><strong>c.</strong> Calculate $\\overrightarrow{OA} \\cdot \\overrightarrow{OB}$ in terms of the coordinates of $A$ and $B$.</p>\n  </div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Ta có: $\\overrightarrow{OA} = \\overrightarrow{u} \\Rightarrow A(x; y)$ và $\\overrightarrow{OB} = \\overrightarrow{v} \\Rightarrow B(x'; y')$.</p>\n  <p><strong>b.</strong> $AB^2 = (x' - x)^2 + (y' - y)^2$; &nbsp; $OA^2 = x^2 + y^2$; &nbsp; $OB^2 = x'^2 + y'^2$.</p>\n  <p><strong>c.</strong> Theo kết quả của Luyện tập 2, ta có: $\\overrightarrow{OA} \\cdot \\overrightarrow{OB} = \\dfrac{OA^2 + OB^2 - AB^2}{2} = xx' + yy'$.</p>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · ACTIVITY 3",
+      "title": "3. Coordinate Expression and Properties – Activity 3",
+      "subtitle": "Deriving the Coordinate Formula of the Dot Product",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-emerald-50/90 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-2\">\n    <div class=\"font-extrabold text-emerald-950\">Activity 3 (Textbook p. 68):</div>\n    <p>In the coordinate plane $Oxy$, given two non-collinear vectors $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$.</p>\n    <p><strong>a.</strong> Determine the coordinates of points $A$ and $B$ such that $\\overrightarrow{OA} = \\overrightarrow{u}$ and $\\overrightarrow{OB} = \\overrightarrow{v}$.</p>\n    <p><strong>b.</strong> Express $AB^2, OA^2,$ and $OB^2$ in terms of the coordinates of $A$ and $B$.</p>\n    <p><strong>c.</strong> Calculate $\\overrightarrow{OA} \\cdot \\overrightarrow{OB}$ in terms of the coordinates of $A$ and $B$.</p>\n  </div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Since $\\overrightarrow{OA} = \\overrightarrow{u}$ and $\\overrightarrow{OB} = \\overrightarrow{v}$, we obtain $A(x; y)$ and $B(x'; y')$.</p>\n  <p><strong>b.</strong> $AB^2 = (x' - x)^2 + (y' - y)^2$; &nbsp; $OA^2 = x^2 + y^2$; &nbsp; $OB^2 = x'^2 + y'^2$.</p>\n  <p><strong>c.</strong> Applying the result from Practice 2: $\\overrightarrow{OA} \\cdot \\overrightarrow{OB} = \\dfrac{OA^2 + OB^2 - AB^2}{2} = xx' + yy'$.</p>\n</div>",
       "speakEn": "Activity 3: In the coordinate plane Oxy, given two non-collinear vectors u and v, find the coordinates of A and B and compute the dot product of OA and OB."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    <p>Tích vô hướng của hai vectơ $\\overrightarrow{u} = (x; y)$ và $\\overrightarrow{v} = (x'; y')$ được tính theo công thức:</p>\n    <div class=\"text-center font-extrabold text-blue-950\">\n      $$\\overrightarrow{u} \\cdot \\overrightarrow{v} = xx' + yy'$$\n    </div>\n    <hr class=\"border-blue-200\"/>\n    <p class=\"text-sky-700 italic\">The dot product of two vectors $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$ is calculated by the formula above.</p>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2\">\n    <div class=\"space-y-1\">\n      <div class=\"font-extrabold text-amber-950\">Chú ý:</div>\n      <p>&bull; Hai vectơ $\\overrightarrow{u}$ và $\\overrightarrow{v}$ vuông góc với nhau khi và chỉ khi $xx' + yy' = 0$.</p>\n      <p>&bull; Bình phương vô hướng của $\\overrightarrow{u}(x; y)$ là $\\overrightarrow{u}^2 = x^2 + y^2$.</p>\n      <p>&bull; Nếu $\\overrightarrow{u} \\ne \\overrightarrow{0}$ và $\\overrightarrow{v} \\ne \\overrightarrow{0}$ thì $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{\\overrightarrow{u} \\cdot \\overrightarrow{v}}{|\\overrightarrow{u}| \\cdot |\\overrightarrow{v}|} = \\dfrac{xx' + yy'}{\\sqrt{x^2 + y^2}\\sqrt{x'^2 + y'^2}}$.</p>\n    </div>\n    <hr class=\"border-amber-200\"/>\n    <div class=\"space-y-1 text-sky-700 italic\">\n      <div class=\"font-extrabold not-italic text-sky-800\">Note:</div>\n      <p>&bull; Two vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ are perpendicular if and only if $xx' + yy' = 0$.</p>\n      <p>&bull; The scalar square of $\\overrightarrow{u}(x; y)$ is $\\overrightarrow{u}^2 = x^2 + y^2$.</p>\n    </div>\n  </div>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · THEOREM",
+      "title": "3. Coordinate Expression of the Dot Product",
+      "subtitle": "Coordinate Formula, Orthogonality Condition, and Angle Cosine",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    <p>The dot product of two vectors $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$ is computed by the formula:</p>\n    <div class=\"text-center font-extrabold text-blue-950\">\n      $$\\overrightarrow{u} \\cdot \\overrightarrow{v} = xx' + yy'$$\n    </div>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1.5\">\n    <div class=\"font-extrabold text-amber-950\">Remarks:</div>\n    <p>&bull; Two vectors $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$ are perpendicular if and only if $xx' + yy' = 0$.</p>\n    <p>&bull; The scalar square of $\\overrightarrow{u} = (x; y)$ is $\\overrightarrow{u}^2 = x^2 + y^2$.</p>\n    <p>&bull; If $\\overrightarrow{u} \\ne \\overrightarrow{0}$ and $\\overrightarrow{v} \\ne \\overrightarrow{0}$, then $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{\\overrightarrow{u} \\cdot \\overrightarrow{v}}{|\\overrightarrow{u}| \\cdot |\\overrightarrow{v}|} = \\dfrac{xx' + yy'}{\\sqrt{x^2 + y^2}\\sqrt{x'^2 + y'^2}}$.</p>\n  </div>\n</div>",
       "speakEn": "Coordinate expression: The dot product of vectors u and v equals x times x prime plus y times y prime. Two vectors are perpendicular if and only if x times x prime plus y times y prime equals zero."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · VÍ DỤ 3",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Ví dụ 3",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Example 3",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"space-y-1.5\">\n    <p>Trong mặt phẳng tọa độ $Oxy$, tính tích vô hướng của các cặp vectơ sau:</p>\n    <p><strong>a.</strong> $\\overrightarrow{u} = (2; -3)$ và $\\overrightarrow{v} = (5; 3)$.</p>\n    <p><strong>b.</strong> Hai vectơ đơn vị $\\overrightarrow{i}$ và $\\overrightarrow{j}$ tương ứng của các trục $Ox, Oy$.</p>\n  </div>\n  <hr class=\"border-sky-200\"/>\n  <div class=\"space-y-1.5 text-sky-700 italic\">\n    <p>In the coordinate plane $Oxy$, compute the dot product of each pair of vectors:</p>\n    <p><strong>a.</strong> $\\overrightarrow{u} = (2; -3)$ and $\\overrightarrow{v} = (5; 3)$.</p>\n    <p><strong>b.</strong> The two unit vectors $\\overrightarrow{i}$ and $\\overrightarrow{j}$ along the $x$-axis and $y$-axis.</p>\n  </div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Ta có: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 2 \\cdot 5 + (-3) \\cdot 3 = 10 - 9 = 1$.</p>\n  <p><strong>b.</strong> Ta có: $\\overrightarrow{i} = (1; 0)$ và $\\overrightarrow{j} = (0; 1)$, suy ra $\\overrightarrow{i} \\cdot \\overrightarrow{j} = 1 \\cdot 0 + 0 \\cdot 1 = 0$.</p>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · EXAMPLE 3",
+      "title": "3. Coordinate Expression – Example 3",
+      "subtitle": "Computing Dot Products in the Coordinate Plane Oxy",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <p>In the coordinate plane $Oxy$, calculate the dot product of each pair of vectors:</p>\n  <p><strong>a.</strong> $\\overrightarrow{u} = (2; -3)$ and $\\overrightarrow{v} = (5; 3)$.</p>\n  <p><strong>b.</strong> The two unit vectors $\\overrightarrow{i}$ and $\\overrightarrow{j}$ along the $x$-axis and $y$-axis respectively.</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> We have: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 2 \\cdot 5 + (-3) \\cdot 3 = 10 - 9 = 1$.</p>\n  <p><strong>b.</strong> Since $\\overrightarrow{i} = (1; 0)$ and $\\overrightarrow{j} = (0; 1)$, we obtain $\\overrightarrow{i} \\cdot \\overrightarrow{j} = 1 \\cdot 0 + 0 \\cdot 1 = 0$.</p>\n</div>",
       "speakEn": "Example 3: In the coordinate plane Oxy, compute the dot product of u equals 2, negative 3 and v equals 5, 3, and of the unit vectors i and j."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · LUYỆN TẬP 3",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Luyện tập 3",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Practice 3",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <p>Tính tích vô hướng giữa hai vectơ $\\overrightarrow{u} = (0; -5)$ và $\\overrightarrow{v} = (3; 1)$.</p>\n  <hr class=\"border-sky-200\"/>\n  <p class=\"text-sky-700 italic\">Compute the dot product of the two vectors $\\overrightarrow{u} = (0; -5)$ and $\\overrightarrow{v} = (3; 1)$.</p>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>Ta có: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0 \\cdot 3 + (-5) \\cdot 1 = -5$.</p>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · PRACTICE 3",
+      "title": "3. Coordinate Expression – Practice 3",
+      "subtitle": "Quick Calculation Practice",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <p>Calculate the dot product of the two vectors $\\overrightarrow{u} = (0; -5)$ and $\\overrightarrow{v} = (3; 1)$.</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>We have: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0 \\cdot 3 + (-5) \\cdot 1 = -5$.</p>\n</div>",
       "speakEn": "Practice 3: Compute the dot product of the two vectors u equals 0, negative 5 and v equals 3, 1."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · HOẠT ĐỘNG 4",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Hoạt động 4",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Activity 4",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-emerald-50/90 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-2.5\">\n    <div class=\"font-extrabold text-emerald-950\">Hoạt động 4 (SGK tr.68):</div>\n    <p>Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{u} = (x_1; y_1)$, $\\overrightarrow{v} = (x_2; y_2)$, $\\overrightarrow{w} = (x_3; y_3)$.</p>\n    <p><strong>a.</strong> Tính $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w})$ và $\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$.</p>\n    <p><strong>b.</strong> Từ kết quả câu a, hãy phát biểu tính chất phân phối của tích vô hướng.</p>\n    <p><strong>c.</strong> Chứng minh tính chất giao hoán $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$.</p>\n      </div>\n  <hr class=\"border-sky-200\"/>\n  <div class=\"space-y-2 text-sky-700 italic\">\n    <div class=\"font-extrabold not-italic text-sky-800\">Activity 4 (Textbook p. 68):</div>\n    <p>In $Oxy$, let $\\overrightarrow{u} = (x_1; y_1)$, $\\overrightarrow{v} = (x_2; y_2)$, and $\\overrightarrow{w} = (x_3; y_3)$.</p>\n    <p><strong>a.</strong> Compute $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w})$ and $\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$.</p>\n    <p><strong>b.</strong> State the distributive property; <strong>c.</strong> prove $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$.</p>\n  </div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Ta có $\\overrightarrow{v} + \\overrightarrow{w} = (x_2 + x_3; y_2 + y_3)$ nên:<br/>$\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = x_1(x_2 + x_3) + y_1(y_2 + y_3) = (x_1x_2 + y_1y_2) + (x_1x_3 + y_1y_3) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$.</p>\n  <p><strong>b.</strong> Từ câu a, ta tìm được <em>tính chất phân phối</em>: $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$.</p>\n  <p><strong>c.</strong> Vì $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2 = x_2x_1 + y_2y_1 = \\overrightarrow{v} \\cdot \\overrightarrow{u}$ nên ta chứng minh được <em>tính chất giao hoán</em>: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$.</p>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · ACTIVITY 4",
+      "title": "3. Properties of the Dot Product – Activity 4",
+      "subtitle": "Exploring Distributive and Commutative Laws",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-emerald-50/90 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-2.5\">\n    <div class=\"font-extrabold text-emerald-950\">Activity 4 (Textbook p. 68):</div>\n    <p>In the coordinate plane $Oxy$, let $\\overrightarrow{u} = (x_1; y_1)$, $\\overrightarrow{v} = (x_2; y_2)$, and $\\overrightarrow{w} = (x_3; y_3)$.</p>\n    <p><strong>a.</strong> Compute $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w})$ and $\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$.</p>\n    <p><strong>b.</strong> From part (a), state the distributive property of the dot product.</p>\n    <p><strong>c.</strong> Prove the commutative property $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$.</p>\n  </div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Since $\\overrightarrow{v} + \\overrightarrow{w} = (x_2 + x_3; y_2 + y_3)$, we have:<br/>$\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = x_1(x_2 + x_3) + y_1(y_2 + y_3) = (x_1x_2 + y_1y_2) + (x_1x_3 + y_1y_3) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$.</p>\n  <p><strong>b.</strong> From part (a), we obtain the <em>distributive property</em>: $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$.</p>\n  <p><strong>c.</strong> Because $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2 = x_2x_1 + y_2y_1 = \\overrightarrow{v} \\cdot \\overrightarrow{u}$, we establish the <em>commutative property</em>: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$.</p>\n</div>",
       "speakEn": "Activity 4: Compute and prove the distributive and commutative properties of the dot product from coordinate expressions."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · TÍNH CHẤT",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    <div class=\"space-y-1\">\n      <p>Với ba vectơ $\\overrightarrow{u}, \\overrightarrow{v}, \\overrightarrow{w}$ bất kì và mọi số thực $k$, ta có:</p>\n      <p>&bull; $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$ &nbsp; <em>(tính chất giao hoán)</em></p>\n      <p>&bull; $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$ &nbsp; <em>(tính chất phân phối)</em></p>\n      <p>&bull; $(k\\overrightarrow{u}) \\cdot \\overrightarrow{v} = k(\\overrightarrow{u} \\cdot \\overrightarrow{v}) = \\overrightarrow{u} \\cdot (k\\overrightarrow{v})$.</p>\n    </div>\n    <hr class=\"border-blue-200\"/>\n    <div class=\"space-y-1 text-sky-700 italic\">\n      <p>For any three vectors $\\overrightarrow{u}, \\overrightarrow{v}, \\overrightarrow{w}$ and any real number $k$:</p>\n      <p>&bull; $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$ &nbsp; (commutative property)</p>\n      <p>&bull; $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$ &nbsp; (distributive property)</p>\n      <p>&bull; $(k\\overrightarrow{u}) \\cdot \\overrightarrow{v} = k(\\overrightarrow{u} \\cdot \\overrightarrow{v}) = \\overrightarrow{u} \\cdot (k\\overrightarrow{v})$.</p>\n    </div>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1.5\">\n    <div class=\"font-extrabold text-amber-950\">Chú ý / Note:</div>\n    <p>&bull; $(\\overrightarrow{u} + \\overrightarrow{v})^2 = \\overrightarrow{u}^2 + 2\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{v}^2$</p>\n    <p>&bull; $(\\overrightarrow{u} - \\overrightarrow{v})^2 = \\overrightarrow{u}^2 - 2\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{v}^2$</p>\n    <p>&bull; $(\\overrightarrow{u} + \\overrightarrow{v})(\\overrightarrow{u} - \\overrightarrow{v}) = \\overrightarrow{u}^2 - \\overrightarrow{v}^2$.</p>\n  </div>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · SUMMARY",
+      "title": "3. Algebraic Properties of the Dot Product",
+      "subtitle": "Commutative, Distributive, Scalar Associative, and Algebraic Identities",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-1.5\">\n    <p>For any three vectors $\\overrightarrow{u}, \\overrightarrow{v}, \\overrightarrow{w}$ and any real number $k$, we have:</p>\n    <p>&bull; $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$ &nbsp; <em>(commutative property)</em></p>\n    <p>&bull; $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$ &nbsp; <em>(distributive property)</em></p>\n    <p>&bull; $(k\\overrightarrow{u}) \\cdot \\overrightarrow{v} = k(\\overrightarrow{u} \\cdot \\overrightarrow{v}) = \\overrightarrow{u} \\cdot (k\\overrightarrow{v})$.</p>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1.5\">\n    <div class=\"font-extrabold text-amber-950\">Important Vector Identities:</div>\n    <p>&bull; $(\\overrightarrow{u} + \\overrightarrow{v})^2 = \\overrightarrow{u}^2 + 2\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{v}^2$</p>\n    <p>&bull; $(\\overrightarrow{u} - \\overrightarrow{v})^2 = \\overrightarrow{u}^2 - 2\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{v}^2$</p>\n    <p>&bull; $(\\overrightarrow{u} + \\overrightarrow{v})(\\overrightarrow{u} - \\overrightarrow{v}) = \\overrightarrow{u}^2 - \\overrightarrow{v}^2$.</p>\n  </div>\n</div>",
       "speakEn": "Properties of the dot product: Commutative property, distributive property, and scalar associativity."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · VÍ DỤ 4",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Ví dụ 4 (Cách 1)",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Example 4 (Method 1)",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <div class=\"space-y-1.5\">\n      <p>Cho điểm $M$ thay đổi trên đường tròn tâm $O$ ngoại tiếp tam giác đều $ABC$ cho trước.</p>\n      <p>Chứng minh rằng $MA^2 + MB^2 + MC^2$ không đổi.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-1.5 text-sky-700 italic\">\n      <p>Let $M$ be a variable point on the circumcircle centered at $O$ of a given equilateral triangle $ABC$.</p>\n      <p>Prove that $MA^2 + MB^2 + MC^2$ is constant.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 250 240\" class=\"max-h-52 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <circle cx=\"125\" cy=\"120\" r=\"88\" fill=\"#f0f9ff\" stroke=\"#0284c7\" stroke-width=\"2.2\"/>\n  <polygon points=\"125,32 49,164 201,164\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <circle cx=\"125\" cy=\"120\" r=\"3\" fill=\"#0f172a\"/><text x=\"129\" y=\"116\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">O</text>\n  <circle cx=\"192\" cy=\"64\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"198\" y=\"62\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">M</text>\n  <line x1=\"192\" y1=\"64\" x2=\"125\" y2=\"32\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"64\" x2=\"49\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"64\" x2=\"201\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"120\" y=\"22\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"34\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"206\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n</svg></div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>Cách 1:</strong> Xét hệ trục tọa độ có gốc trùng với tâm $O$ của đường tròn ngoại tiếp. Vì tam giác $ABC$ đều nên tâm đường tròn ngoại tiếp đồng thời là trọng tâm tam giác.</p>\n  <p>Suy ra $x_A + x_B + x_C = 0$ và $y_A + y_B + y_C = 0$; đồng thời $OA = OB = OC = OM = R$.</p>\n  <p>Ta có $MA^2 = (x_A - x_M)^2 + (y_A - y_M)^2 = OA^2 + OM^2 - 2(x_Ax_M + y_Ay_M) = 2R^2 - 2(x_Ax_M + y_Ay_M)$.</p>\n  <p>Tương tự cho $MB^2, MC^2$ rồi cộng vế theo vế: $MA^2 + MB^2 + MC^2 = 6R^2 - 2[(x_A+x_B+x_C)x_M + (y_A+y_B+y_C)y_M] = 6R^2$ (không đổi).</p>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · EXAMPLE 4 (METHOD 1)",
+      "title": "3. Geometric Application – Example 4 (Method 1: Coordinates)",
+      "subtitle": "Circumcircle of an Equilateral Triangle",
+      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <p>Let $M$ be a variable point on the circumcircle centered at $O$ of a given equilateral triangle $ABC$.</p>\n    <p>Prove that the sum $MA^2 + MB^2 + MC^2$ is constant.</p>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 250 240\" class=\"max-h-52 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <circle cx=\"125\" cy=\"120\" r=\"88\" fill=\"#f0f9ff\" stroke=\"#0284c7\" stroke-width=\"2.2\"/>\n  <polygon points=\"125,32 49,164 201,164\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <circle cx=\"125\" cy=\"120\" r=\"3\" fill=\"#0f172a\"/><text x=\"129\" y=\"116\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">O</text>\n  <circle cx=\"192\" cy=\"64\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"198\" y=\"62\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">M</text>\n  <line x1=\"192\" y1=\"64\" x2=\"125\" y2=\"32\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"64\" x2=\"49\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"64\" x2=\"201\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"120\" y=\"22\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"34\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"206\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n</svg></div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>Method 1 (Coordinate Approach):</strong> Choose a Cartesian coordinate system with origin at the circumcenter $O$. Since $\\triangle ABC$ is equilateral, $O$ coincides with its centroid.</p>\n  <p>Hence $x_A + x_B + x_C = 0$ and $y_A + y_B + y_C = 0$, while $OA = OB = OC = OM = R$.</p>\n  <p>We have $MA^2 = (x_A - x_M)^2 + (y_A - y_M)^2 = OA^2 + OM^2 - 2(x_Ax_M + y_Ay_M) = 2R^2 - 2(x_Ax_M + y_Ay_M)$.</p>\n  <p>Adding the analogous expressions for $MB^2$ and $MC^2$ gives: $MA^2 + MB^2 + MC^2 = 6R^2 - 2[(x_A+x_B+x_C)x_M + (y_A+y_B+y_C)y_M] = 6R^2$ (constant).</p>\n</div>",
       "speakEn": "Example 4, Method 1: Let M be a variable point on the circumcircle centered at O of an equilateral triangle ABC. Prove that MA squared plus MB squared plus MC squared is constant."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · VÍ DỤ 4",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Ví dụ 4 (Cách 2)",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Example 4 (Method 2)",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <div class=\"space-y-1.5\">\n      <p>Cho điểm $M$ thay đổi trên đường tròn tâm $O$ ngoại tiếp tam giác đều $ABC$ cho trước.</p>\n      <p>Chứng minh rằng $MA^2 + MB^2 + MC^2$ không đổi.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-1.5 text-sky-700 italic\">\n      <p>Let $M$ be a variable point on the circumcircle centered at $O$ of a given equilateral triangle $ABC$.</p>\n      <p>Prove that $MA^2 + MB^2 + MC^2$ is constant.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 250 240\" class=\"max-h-52 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <circle cx=\"125\" cy=\"120\" r=\"88\" fill=\"#f0f9ff\" stroke=\"#0284c7\" stroke-width=\"2.2\"/>\n  <polygon points=\"125,32 49,164 201,164\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <circle cx=\"125\" cy=\"120\" r=\"3\" fill=\"#0f172a\"/><text x=\"129\" y=\"116\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">O</text>\n  <circle cx=\"192\" cy=\"64\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"198\" y=\"62\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">M</text>\n  <line x1=\"192\" y1=\"64\" x2=\"125\" y2=\"32\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"64\" x2=\"49\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"64\" x2=\"201\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"120\" y=\"22\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"34\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"206\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n</svg></div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>Cách 2:</strong> Vì tam giác $ABC$ đều nên tâm đường tròn ngoại tiếp $O$ cũng là trọng tâm tam giác, suy ra $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} = \\overrightarrow{0}$.</p>\n  <p>Giả sử $(O)$ có bán kính $R$, ta có:</p>\n  <p>$MA^2 + MB^2 + MC^2 = \\overrightarrow{MA}^2 + \\overrightarrow{MB}^2 + \\overrightarrow{MC}^2 = (\\overrightarrow{MO} + \\overrightarrow{OA})^2 + (\\overrightarrow{MO} + \\overrightarrow{OB})^2 + (\\overrightarrow{MO} + \\overrightarrow{OC})^2$</p>\n  <p>$= 3MO^2 + OA^2 + OB^2 + OC^2 + 2\\overrightarrow{MO} \\cdot (\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC}) = 3R^2 + 3R^2 + 0 = 6R^2$ (không đổi).</p>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · EXAMPLE 4 (METHOD 2)",
+      "title": "3. Geometric Application – Example 4 (Method 2: Vector Algebra)",
+      "subtitle": "Using Scalar Squares and Centroid Vector Identity",
+      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <p>Let $M$ be a variable point on the circumcircle centered at $O$ of a given equilateral triangle $ABC$.</p>\n    <p>Prove that the sum $MA^2 + MB^2 + MC^2$ is constant.</p>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 250 240\" class=\"max-h-52 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <circle cx=\"125\" cy=\"120\" r=\"88\" fill=\"#f0f9ff\" stroke=\"#0284c7\" stroke-width=\"2.2\"/>\n  <polygon points=\"125,32 49,164 201,164\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <circle cx=\"125\" cy=\"120\" r=\"3\" fill=\"#0f172a\"/><text x=\"129\" y=\"116\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">O</text>\n  <circle cx=\"192\" cy=\"64\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"198\" y=\"62\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">M</text>\n  <line x1=\"192\" y1=\"64\" x2=\"125\" y2=\"32\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"64\" x2=\"49\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"64\" x2=\"201\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"120\" y=\"22\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"34\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"206\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n</svg></div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>Method 2 (Vector Approach):</strong> Since $\\triangle ABC$ is equilateral, its circumcenter $O$ is also its centroid, so $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} = \\overrightarrow{0}$.</p>\n  <p>Let $R$ be the radius of circle $(O)$. Expanding scalar squares yields:</p>\n  <p>$MA^2 + MB^2 + MC^2 = \\overrightarrow{MA}^2 + \\overrightarrow{MB}^2 + \\overrightarrow{MC}^2 = (\\overrightarrow{MO} + \\overrightarrow{OA})^2 + (\\overrightarrow{MO} + \\overrightarrow{OB})^2 + (\\overrightarrow{MO} + \\overrightarrow{OC})^2$</p>\n  <p>$= 3MO^2 + OA^2 + OB^2 + OC^2 + 2\\overrightarrow{MO} \\cdot (\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC}) = 3R^2 + 3R^2 + 0 = 6R^2$ (constant).</p>\n</div>",
       "speakEn": "Example 4, Method 2: Using vector decomposition through the circumcenter O to prove that MA squared plus MB squared plus MC squared is constant."
     },
     {
-      "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · LUYỆN TẬP 4",
-      "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Luyện tập 4",
-      "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Practice 4",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-2.5 text-lg md:text-2xl\">\n    <div class=\"space-y-1.5\">\n      <p>Cho tam giác $ABC$ với $A(-1; 2)$, $B(8; -1)$, $C(8; 8)$. Gọi $H$ là trực tâm của tam giác.</p>\n      <p><strong>a.</strong> Chứng minh rằng $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ và $\\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n      <p><strong>b.</strong> Tìm tọa độ của $H$.</p>\n      <p><strong>c.</strong> Giải tam giác $ABC$.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-1.5 text-sky-700 italic\">\n      <p>Given triangle $ABC$ with $A(-1; 2)$, $B(8; -1)$, and $C(8; 8)$. Let $H$ be the orthocenter of $\\triangle ABC$.</p>\n      <p><strong>a.</strong> Prove that $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ and $\\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n      <p><strong>b.</strong> Find the coordinates of $H$.</p>\n      <p><strong>c.</strong> Solve triangle $ABC$.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 300 210\" class=\"max-h-48 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <polygon points=\"115,30 45,175 255,175\" fill=\"#f0fdf4\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <line x1=\"115\" y1=\"30\" x2=\"115\" y2=\"175\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"45\" y1=\"175\" x2=\"180\" y2=\"98\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"115\" cy=\"135\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"122\" y=\"133\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">H</text>\n  <text x=\"110\" y=\"22\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"30\" y=\"186\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"260\" y=\"186\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n</svg></div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Vì $H$ là trực tâm $\\triangle ABC$ nên $AH \\perp BC \\Rightarrow \\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ và $BH \\perp CA \\Rightarrow \\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n  <p><strong>b.</strong> Gọi $H(x; y)$. Ta có $\\overrightarrow{AH} = (x+1; y-2)$, $\\overrightarrow{BC} = (0; 9)$, $\\overrightarrow{BH} = (x-8; y+1)$, $\\overrightarrow{CA} = (-9; -6)$.</p>\n  <p>Giải hệ $\\begin{cases} 9(y - 2) = 0 \\\\ -9(x - 8) - 6(y + 1) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} y = 2 \\\\ x = 6 \\end{cases}$. Vậy $H(6; 2)$.</p>\n  <p><strong>c.</strong> $AB = 3\\sqrt{10}$, $AC = 3\\sqrt{13}$, $BC = 9$; $\\cos A = \\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\cdot AC} = \\dfrac{99}{9\\sqrt{130}} \\Rightarrow \\widehat{BAC} \\approx 52^\\circ 13'$; tương tự $\\widehat{ABC} \\approx 71^\\circ 57'$, $\\widehat{ACB} \\approx 56^\\circ 30'$.</p>\n</div>",
+      "tag": "3. COORDINATE EXPRESSION & PROPERTIES · PRACTICE 4",
+      "title": "3. Geometric Application – Practice 4",
+      "subtitle": "Orthocenter Coordinates & Solving a Triangle",
+      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-2 text-lg md:text-2xl\">\n    <p>Given triangle $ABC$ with vertices $A(-1; 2)$, $B(8; -1)$, and $C(8; 8)$. Let $H$ be the orthocenter of $\\triangle ABC$.</p>\n    <p><strong>a.</strong> Prove that $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ and $\\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n    <p><strong>b.</strong> Find the coordinates of the orthocenter $H$.</p>\n    <p><strong>c.</strong> Solve triangle $ABC$ (find all side lengths and interior angles).</p>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 300 210\" class=\"max-h-48 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <polygon points=\"115,30 45,175 255,175\" fill=\"#f0fdf4\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <line x1=\"115\" y1=\"30\" x2=\"115\" y2=\"175\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"45\" y1=\"175\" x2=\"180\" y2=\"98\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"115\" cy=\"135\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"122\" y=\"133\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">H</text>\n  <text x=\"110\" y=\"22\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"30\" y=\"186\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"260\" y=\"186\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n</svg></div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Since $H$ is the orthocenter of $\\triangle ABC$, $AH \\perp BC \\Rightarrow \\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ and $BH \\perp CA \\Rightarrow \\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n  <p><strong>b.</strong> Let $H(x; y)$. We have $\\overrightarrow{AH} = (x+1; y-2)$, $\\overrightarrow{BC} = (0; 9)$, $\\overrightarrow{BH} = (x-8; y+1)$, and $\\overrightarrow{CA} = (-9; -6)$.</p>\n  <p>Solving $\\begin{cases} 9(y - 2) = 0 \\\\ -9(x - 8) - 6(y + 1) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} y = 2 \\\\ x = 6 \\end{cases}$. Thus $H(6; 2)$.</p>\n  <p><strong>c.</strong> $AB = 3\\sqrt{10}$, $AC = 3\\sqrt{13}$, $BC = 9$; $\\cos A = \\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\cdot AC} = \\dfrac{99}{9\\sqrt{130}} \\Rightarrow \\widehat{BAC} \\approx 52^\\circ 13'$; similarly $\\widehat{ABC} \\approx 71^\\circ 57'$ and $\\widehat{ACB} \\approx 56^\\circ 30'$.</p>\n</div>",
       "speakEn": "Practice 4: Given triangle ABC with vertices A, B, and C, and orthocenter H. Prove perpendicularity conditions, find the coordinates of H, and solve triangle ABC."
     },
     {
-      "tag": "VẬN DỤNG · APPLICATION",
-      "title": "Vận dụng",
-      "subtitle": "Application",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2\">\n      <div class=\"font-extrabold text-amber-950\">Vận dụng (SGK tr.69):</div>\n      <p>Giải thích tại sao công sinh bởi lực $\\overrightarrow{F} = \\overrightarrow{F_1} + \\overrightarrow{F_2}$ khi làm vật dịch chuyển từ $A$ đến $B$ bằng tổng công sinh bởi hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$.</p>\n      <p class=\"text-sm md:text-lg text-amber-900 font-semibold\">&#9997; Thảo luận nhóm 4: HS liên hệ tính chất phân phối của tích vô hướng để giải thích công cơ học.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-1.5 text-sky-700 italic\">\n      <div class=\"font-extrabold not-italic text-sky-800\">Application (Textbook p. 69):</div>\n      <p>Explain why the work done by $\\overrightarrow{F} = \\overrightarrow{F_1} + \\overrightarrow{F_2}$ in moving an object from $A$ to $B$ equals the sum of the works done by $\\overrightarrow{F_1}$ and $\\overrightarrow{F_2}$.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 360 225\" class=\"max-h-56 w-auto mx-auto rounded-2xl border-2 border-slate-300 bg-white p-2 shadow-xs\">\n  <defs>\n    <marker id=\"arrF1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#1d4ed8\"/></marker>\n    <marker id=\"arrF2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#059669\"/></marker>\n    <marker id=\"arrFR\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7.5\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L0,7 L9,3.5 z\" fill=\"#dc2626\"/></marker>\n  </defs>\n  <!-- Horizontal ray/dashed line through A(68,178) and B(212,178) -->\n  <line x1=\"35\" y1=\"178\" x2=\"328\" y2=\"178\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <!-- Rectangle helper dashed lines: top (68,66)-(212,66) and right (212,66)-(212,178) -->\n  <line x1=\"68\" y1=\"66\" x2=\"212\" y2=\"66\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"212\" y1=\"66\" x2=\"212\" y2=\"178\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n\n  <!-- Vector F2 (vertical green) from A(68,178) to (68,74) -->\n  <line x1=\"68\" y1=\"178\" x2=\"68\" y2=\"74\" stroke=\"#059669\" stroke-width=\"2.8\" marker-end=\"url(#arrF2)\"/>\n  <text x=\"30\" y=\"126\" font-size=\"15\" font-weight=\"bold\" fill=\"#059669\">F₂</text>\n\n  <!-- Vector F1 (horizontal blue) from A(68,178) to B(204,178) -->\n  <line x1=\"68\" y1=\"178\" x2=\"204\" y2=\"178\" stroke=\"#1d4ed8\" stroke-width=\"2.8\" marker-end=\"url(#arrF1)\"/>\n  <text x=\"130\" y=\"201\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">F₁</text>\n\n  <!-- Resultant Vector F (diagonal red) from A(68,178) to (205,72) -->\n  <line x1=\"68\" y1=\"178\" x2=\"205\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"3\" marker-end=\"url(#arrFR)\"/>\n  <text x=\"128\" y=\"114\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n\n  <!-- Point A and Point B positioned accurately -->\n  <circle cx=\"68\" cy=\"178\" r=\"3\" fill=\"#dc2626\"/>\n  <circle cx=\"212\" cy=\"178\" r=\"3\" fill=\"#0f172a\"/>\n  <text x=\"58\" y=\"201\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <text x=\"207\" y=\"201\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n</svg></div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Công sinh bởi lực $\\overrightarrow{F_1}$ là $A_1 = \\overrightarrow{F_1} \\cdot \\overrightarrow{AB}$ (1); công sinh bởi lực $\\overrightarrow{F_2}$ là $A_2 = \\overrightarrow{F_2} \\cdot \\overrightarrow{AB}$ (2); công sinh bởi lực $\\overrightarrow{F}$ là $A = \\overrightarrow{F} \\cdot \\overrightarrow{AB}$ (3).</p>\n  <p>Từ (1), (2), (3) và theo tính chất phân phối của tích vô hướng: $A = (\\overrightarrow{F_1} + \\overrightarrow{F_2}) \\cdot \\overrightarrow{AB} = \\overrightarrow{F_1} \\cdot \\overrightarrow{AB} + \\overrightarrow{F_2} \\cdot \\overrightarrow{AB} = A_1 + A_2$. Vậy công sinh bởi lực $\\overrightarrow{F}$ bằng tổng các công sinh bởi $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$.</p>\n  <p><strong>b.</strong> Vì $\\overrightarrow{F_2}$ có phương vuông góc với phương chuyển động nên công sinh bởi lực $\\overrightarrow{F_2}$ bằng $\\overrightarrow{F_2} \\cdot \\overrightarrow{AB} = 0$. Vậy công sinh bởi lực $\\overrightarrow{F}$ bằng công sinh bởi lực $\\overrightarrow{F_1}$ ($A = A_1$).</p>\n</div>",
+      "tag": "APPLICATION · WORK IN PHYSICS",
+      "title": "Application: Work Done by a Resultant Force",
+      "subtitle": "Applying the Distributive Property of the Dot Product",
+      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2\">\n      <div class=\"font-extrabold text-amber-950\">Application (Textbook p. 69):</div>\n      <p>Explain why the work done by the resultant force $\\overrightarrow{F} = \\overrightarrow{F_1} + \\overrightarrow{F_2}$ in moving an object from $A$ to $B$ equals the sum of the works done by $\\overrightarrow{F_1}$ and $\\overrightarrow{F_2}$.</p>\n      <p class=\"text-sm md:text-lg text-amber-900 font-semibold\">&#9997; Group Discussion: Use the distributive property of the dot product over vector addition.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 360 225\" class=\"max-h-56 w-auto mx-auto rounded-2xl border-2 border-slate-300 bg-white p-2 shadow-xs\">\n  <defs>\n    <marker id=\"arrF1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#1d4ed8\"/></marker>\n    <marker id=\"arrF2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#059669\"/></marker>\n    <marker id=\"arrFR\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7.5\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L0,7 L9,3.5 z\" fill=\"#dc2626\"/></marker>\n  </defs>\n  <line x1=\"35\" y1=\"178\" x2=\"328\" y2=\"178\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"68\" y1=\"66\" x2=\"212\" y2=\"66\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"212\" y1=\"66\" x2=\"212\" y2=\"178\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"68\" y1=\"178\" x2=\"68\" y2=\"74\" stroke=\"#059669\" stroke-width=\"2.8\" marker-end=\"url(#arrF2)\"/>\n  <text x=\"30\" y=\"126\" font-size=\"15\" font-weight=\"bold\" fill=\"#059669\">F₂</text>\n  <line x1=\"68\" y1=\"178\" x2=\"204\" y2=\"178\" stroke=\"#1d4ed8\" stroke-width=\"2.8\" marker-end=\"url(#arrF1)\"/>\n  <text x=\"130\" y=\"201\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">F₁</text>\n  <line x1=\"68\" y1=\"178\" x2=\"205\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"3\" marker-end=\"url(#arrFR)\"/>\n  <text x=\"128\" y=\"114\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <circle cx=\"68\" cy=\"178\" r=\"3\" fill=\"#dc2626\"/>\n  <circle cx=\"212\" cy=\"178\" r=\"3\" fill=\"#0f172a\"/>\n  <text x=\"58\" y=\"201\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <text x=\"207\" y=\"201\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n</svg></div>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> The work done by $\\overrightarrow{F_1}$ is $A_1 = \\overrightarrow{F_1} \\cdot \\overrightarrow{AB}$ (1); the work done by $\\overrightarrow{F_2}$ is $A_2 = \\overrightarrow{F_2} \\cdot \\overrightarrow{AB}$ (2); and the work done by $\\overrightarrow{F}$ is $A = \\overrightarrow{F} \\cdot \\overrightarrow{AB}$ (3).</p>\n  <p>From (1), (2), (3) and the distributive property of the dot product: $A = (\\overrightarrow{F_1} + \\overrightarrow{F_2}) \\cdot \\overrightarrow{AB} = \\overrightarrow{F_1} \\cdot \\overrightarrow{AB} + \\overrightarrow{F_2} \\cdot \\overrightarrow{AB} = A_1 + A_2$. Thus, the work done by $\\overrightarrow{F}$ equals the sum of the works done by $\\overrightarrow{F_1}$ and $\\overrightarrow{F_2}$.</p>\n  <p><strong>b.</strong> Since $\\overrightarrow{F_2}$ is perpendicular to the direction of displacement $\\overrightarrow{AB}$, its work is $\\overrightarrow{F_2} \\cdot \\overrightarrow{AB} = 0$. Hence $A = A_1$.</p>\n</div>",
       "speakEn": "Application: A constant force F is decomposed into F1 and F2. Explain why the work done by F equals the sum of works done by F1 and F2."
     }
   ]
@@ -2752,11 +2762,15 @@ function buildSlides() {
   }
 
   if (includeVocab) {
+    const isB11 = lesson.id === "bai-11";
     slidesData.push({
-      tag: "KEY VOCABULARY (IPA) · TỪ VỰNG TRỌNG TÂM",
-      title: "Thuật ngữ Toán tiếng Anh trọng tâm / Key Mathematical Vocabulary",
-      subtitle: "",
-      body: lesson.vocab.map(v => `• <strong>${v.term}</strong> <span style="color:#fda4af">${v.ipa}</span>: ${v.meaning}`).join("<br/>"),
+      tag: isB11 ? "KEY MATHEMATICAL VOCABULARY (IPA)" : "KEY VOCABULARY (IPA) · TỪ VỰNG TRỌNG TÂM",
+      title: isB11 ? "Key Mathematical Vocabulary & Pronunciation" : "Thuật ngữ Toán tiếng Anh trọng tâm / Key Mathematical Vocabulary",
+      subtitle: isB11 ? "Essential English Terms for Dot Product & Vectors" : "",
+      body: lesson.vocab.map(v => isB11
+        ? `• <strong>${v.term}</strong> <span style="color:#e11d48">${v.ipa}</span> (${v.pos || "n."}): <em>${v.example || v.meaning}</em>`
+        : `• <strong>${v.term}</strong> <span style="color:#fda4af">${v.ipa}</span>: ${v.meaning}`
+      ).join("<br/>"),
       solution: "",
       enSpeak: lesson.vocab.map(v => v.term).join(", ")
     });
@@ -5241,7 +5255,7 @@ const DEFAULT_EXAMS = [
     ]
   }];
 
-let examState = JSON.parse(localStorage.getItem("math_exams_v7")) || {
+let examState = JSON.parse(localStorage.getItem("math_exams_v8")) || {
   exams: DEFAULT_EXAMS,
   currentExamId: "de-bai-10",
   submissions: []
@@ -5249,7 +5263,7 @@ let examState = JSON.parse(localStorage.getItem("math_exams_v7")) || {
 let showAllSolutionsMode = false;
 
 function saveExamState() {
-  localStorage.setItem("math_exams_v7", JSON.stringify(examState));
+  localStorage.setItem("math_exams_v8", JSON.stringify(examState));
 }
 
 function getCurrentExam() {
@@ -6706,6 +6720,7 @@ function renderAssignmentTab() {
 
   area.innerHTML = html;
   renderSubmissionsTable();
+  if (!isStudentMode) syncGradesFromGoogleSheets(false);
   if (typeof renderMathInElement === "function") {
     renderMathInElement(area, {
       delimiters: [
@@ -7050,7 +7065,13 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
     <div id="gsheets-sync-status" class="text-xs font-semibold text-emerald-900 pt-1"></div>
     <div class="flex flex-wrap items-center gap-2 pt-2 no-print">
       <button type="button" onclick="forceExitFullscreenAndUnlock()" class="bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold px-4 py-2.5 rounded-lg shadow cursor-pointer">
-        &#10004; Thoát toàn màn hình &amp; Xem lại toàn bộ bài (Exit Fullscreen &amp; Review)
+        &#10004; Thoát toàn màn hình và xem lại toàn bộ bài
+      </button>
+      <button type="button" onclick="copyLastStudentScoreReceipt()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-lg shadow cursor-pointer">
+        &#128203; Sao chép phiếu điểm gửi Giáo viên
+      </button>
+      <button type="button" onclick="copyLastStudentScoreReceipt()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-lg shadow cursor-pointer">
+        &#128203; Sao chép phiếu điểm gửi Giáo viên
       </button>
     </div>
   ` : `
@@ -7149,6 +7170,10 @@ function renderSubmissionsTable() {
     s.examTitle.toLowerCase().includes(filter)
   );
 
+  const badgePill = document.getElementById("submissions-badge-pill");
+  if (badgePill) {
+    badgePill.textContent = `${examState.submissions.length} HS`;
+  }
   if (countLbl) {
     countLbl.textContent = `Tổng số lượt nộp đã lưu: ${examState.submissions.length} lượt (hiển thị ${list.length} lượt).`;
   }
@@ -7513,6 +7538,86 @@ function saveGSheetsWebhook(url) {
   showToast(clean ? "Đã lưu liên kết Google Sheets nhận điểm học sinh tự động!" : "Đã xóa liên kết Google Sheets.");
 }
 
+
+function copyLastStudentScoreReceipt() {
+  const rec = examState.submissions[0];
+  if (!rec) {
+    showToast("Chưa có dữ liệu điểm để sao chép.");
+    return;
+  }
+  const receipt = `[PHIEU_DIEM_TOAN] ${rec.name} | Lớp: ${rec.stuClass} | Mã HS: ${rec.stuCode} | Điểm: ${rec.score}/10 | ${rec.detail} | ${rec.examTitle} | ${rec.time}`;
+  navigator.clipboard?.writeText(receipt).then(() => {
+    showToast("Đã sao chép phiếu điểm! Học sinh hãy dán gửi cho Giáo viên qua Zalo/Teams.");
+  }).catch(() => {
+    prompt("Sao chép dòng phiếu điểm bên dưới gửi cho Giáo viên:", receipt);
+  });
+}
+
+function importStudentReceiptPrompt() {
+  const raw = prompt("Dán 1 hoặc nhiều dòng phiếu điểm học sinh gửi qua Zalo/Teams ([PHIEU_DIEM_TOAN] ...):");
+  if (!raw || !raw.trim()) return;
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let added = 0;
+  lines.forEach(line => {
+    const clean = line.replace(/^\[PHIEU_DIEM_TOAN\]\s*/i, "");
+    const parts = clean.split("|").map(s => s.trim());
+    if (parts.length >= 4) {
+      const name = parts[0] || "Học sinh";
+      const stuClass = (parts[1] || "").replace(/^Lớp:\s*/i, "") || "-";
+      const stuCode = (parts[2] || "").replace(/^Mã HS:\s*/i, "") || "-";
+      const scoreMatch = (parts[3] || "").match(/([0-9]+(?:\.[0-9]+)?)/);
+      const score = scoreMatch ? Number(scoreMatch[1]).toFixed(2) : "0.00";
+      const detail = parts[4] || "";
+      const examTitle = parts[5] || "Bài tập Toán";
+      const time = parts[6] || new Date().toLocaleString("vi-VN");
+      const exists = examState.submissions.some(s => s.name === name && s.time === time && s.score === score);
+      if (!exists) {
+        examState.submissions.unshift({ name, stuClass, stuCode, examTitle, score, detail, time });
+        added++;
+      }
+    }
+  });
+  if (added > 0) {
+    saveExamState();
+    renderSubmissionsTable();
+    showToast(`Đã nhập thành công ${added} phiếu điểm học sinh vào Bảng Điểm!`);
+  } else {
+    showToast("Không nhận diện được phiếu điểm mới (hoặc phiếu điểm đã tồn tại).");
+  }
+}
+
+async function syncGradesFromGoogleSheets(notify = false) {
+  const webhookUrl = (
+    localStorage.getItem("math_gsheets_webhook_v1") ||
+    document.getElementById("gsheets-webhook-url")?.value ||
+    (typeof EMBEDDED_GSHEETS_WEBHOOK !== "undefined" ? EMBEDDED_GSHEETS_WEBHOOK : "")
+  ).trim();
+  if (!webhookUrl) {
+    if (notify) showToast("Cô chưa dán link Google Apps Script ở khung kết nối Google Sheets phía trên.");
+    return;
+  }
+  try {
+    const sep = webhookUrl.includes("?") ? "&" : "?";
+    const resp = await fetch(`${webhookUrl}${sep}action=list&t=${Date.now()}`);
+    const data = await resp.json();
+    if (data && Array.isArray(data.submissions)) {
+      let merged = 0;
+      data.submissions.reverse().forEach(item => {
+        const exists = examState.submissions.some(s => s.name === item.name && s.time === item.time && String(s.score) === String(item.score));
+        if (!exists) {
+          examState.submissions.unshift(item);
+          merged++;
+        }
+      });
+      saveExamState();
+      renderSubmissionsTable();
+      if (notify) showToast(`Đã tải từ Google Sheets: thêm ${merged} lượt nộp mới (Tổng ${examState.submissions.length} HS).`);
+    }
+  } catch (err) {
+    if (notify) showToast("Không đọc được dữ liệu tự động từ Google Sheets (kiểm tra quyền truy cập Web App: Anyone).");
+  }
+}
+
 function copyAppsScriptForSheets() {
   const code = `function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
@@ -7521,19 +7626,35 @@ function copyAppsScriptForSheets() {
   }
   var data = JSON.parse(e.postData.contents);
   sheet.appendRow([data.name, data.stuClass, data.stuCode, data.examTitle, Number(data.score), data.detail, data.time]);
-  return ContentService.createTextOutput("OK").setMimeType(ContentService.MimeType.TEXT);
+  return ContentService.createTextOutput(JSON.stringify({ status: "OK" })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doGet(e) {
   var p = e.parameter || {};
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   if (p.name) {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(["Họ và tên", "Lớp", "Mã HS", "Đề bài", "Điểm số", "Chi tiết", "Thời gian nộp"]);
     }
     sheet.appendRow([p.name, p.stuClass || "", p.stuCode || "", p.examTitle || "", Number(p.score || 0), p.detail || "", p.time || ""]);
+    return ContentService.createTextOutput(JSON.stringify({ status: "OK" })).setMimeType(ContentService.MimeType.JSON);
   }
-  return ContentService.createTextOutput("OK").setMimeType(ContentService.MimeType.TEXT);
+  var rows = sheet.getDataRange().getValues();
+  var list = [];
+  for (var i = 1; i < rows.length; i++) {
+    if (rows[i][0]) {
+      list.push({
+        name: String(rows[i][0]),
+        stuClass: String(rows[i][1] || ""),
+        stuCode: String(rows[i][2] || ""),
+        examTitle: String(rows[i][3] || ""),
+        score: Number(rows[i][4] || 0).toFixed(2),
+        detail: String(rows[i][5] || ""),
+        time: String(rows[i][6] || "")
+      });
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ submissions: list })).setMimeType(ContentService.MimeType.JSON);
 }`;
   navigator.clipboard?.writeText(code).then(() => {
     showToast("Đã sao chép mã Google Apps Script (hỗ trợ cả POST & GET)! Dán vào Tiện ích mở rộng > Apps Script trong Google Sheets.");
